@@ -1,2 +1,0 @@
-integral assignments, max queries per target 74880 5
-first two-sum branch when 101 divides N, target rows, source rows 11520 5760

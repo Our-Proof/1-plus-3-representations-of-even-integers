@@ -1,1 +1,0 @@
-selftest: 0 mismatches (400000 random numbers, 18895 primes among them; 2e6 small numbers vs trial division; psi11 checks)

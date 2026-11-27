@@ -1,6 +1,0 @@
-N=20000 k=4 y=40 lam=2.315: pointwise violations=0; sum_p X = 794.171403; via moduli = 794.171403; good primes = 847 (>= sum - omega(N) - 1)
-N=60060 k=4 y=60 lam=2.313: pointwise violations=0; sum_p X = 5090.843041; via moduli = 5090.843041; good primes = 5133 (>= sum - omega(N) - 1)
-N=16384 k=4 y=50 lam=2.519: pointwise violations=0; sum_p X = 479.213686; via moduli = 479.213686; good primes = 501 (>= sum - omega(N) - 1)
-N=16384 k=3 y=50 lam=1.519: pointwise violations=0; sum_p X = 482.354488; via moduli = 482.354488; good primes = 501 (>= sum - omega(N) - 1)
-N=32768 k=3 y=31 lam=0.972: pointwise violations=0; sum_p X = 787.417571; via moduli = 787.417571; good primes = 797 (>= sum - omega(N) - 1)
-SELFTEST PASSED

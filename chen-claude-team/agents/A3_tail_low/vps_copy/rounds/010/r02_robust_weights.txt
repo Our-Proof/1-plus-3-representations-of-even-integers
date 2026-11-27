@@ -1,6 +1,0 @@
-primes, supported pairs 663 1493
-trial objective lower 0.4729475643476333
-all-real-weight residual loss upper 3.53306457e-14
-minimum lower fraction 0.47294756434759794 target 0.4717875698517486
-bill floor 4767076827873950 excess floor 11692169065830
-prime-only ideal optimum bill floor 4806910850998408 excess floor 51526192190288

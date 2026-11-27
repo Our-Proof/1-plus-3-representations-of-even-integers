@@ -1,3 +1,0 @@
-bin denominator, levels, prefix endpoints, full/old maxima at max_a 64 566 283 1056 1260
-old wheel 105 upper with new directed pi 392327704298064 full wheel 15015 upper 339580337735059 saving 52747366563005
-replacement M 10026756535672939

@@ -1,8 +1,0 @@
-T=5000000 S=32000000 primes=1625302
-max log-excess on [T,S] = 0.000024260240962935  (u=6690557, v just above 7105253)
-implied minimal 1/eps = 41219.206
-tail bound (v>S)        = 0.000021050946295952
-T=1500000 S=32000000 primes=1859660
-max log-excess on [T,S] = 0.000047125166027742  (u=1772201, v just above 2035097)
-implied minimal 1/eps = 21219.584
-tail bound (v>S)        = 0.000022000549531658

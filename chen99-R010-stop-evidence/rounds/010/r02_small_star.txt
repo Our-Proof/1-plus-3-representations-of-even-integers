@@ -1,4 +1,0 @@
-initial r02_refined_100001_112000.tsv 102500 223 39147625804592 candidate pair stars 231
-complete band saving 59976001174 joint upper 39087649803418 groups 38 frequencies 107
-initial r02_refined_1000001_1100000.tsv 1010000 535 15665375170274 candidate pair stars 383
-complete band saving 5286041736 joint upper 15660089128538 groups 93 frequencies 265

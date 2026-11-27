@@ -1,1 +1,0 @@
-H>=x/log^3(x) throughout 2e18<=x<=exp100: density > 0.07537601339 at (Fraction(42, 1), Fraction(421, 10), 5)

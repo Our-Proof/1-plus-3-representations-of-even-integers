@@ -1,5 +1,0 @@
-trial rows 664
-unsupported pairs 217960
-supported pairs 1493
-objective lower 0.47294756434763335 residual upper 3.53306117849e-14
-minimum lower bill 4767076827873951 excess floor 11692169065831

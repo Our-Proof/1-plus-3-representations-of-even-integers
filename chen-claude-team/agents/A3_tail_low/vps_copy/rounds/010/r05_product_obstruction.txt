@@ -1,6 +1,0 @@
-h, phi, target sign, factor coset 7429 6336 1 -1
-uniform class cap coefficient < 0.006483650552946328
-one pair lower contribution to dual moment 0.23554599470289697
-all pairwise marginals checked; E_h= 1
-signed kappa_h interval -4.624181810637253e-05 -4.624181810637253e-05
-actual Selberg pseudo bill lower/upper 4253582376784211 4253582376784212 budget 4755384658808120

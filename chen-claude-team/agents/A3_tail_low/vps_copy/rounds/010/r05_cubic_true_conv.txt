@@ -1,7 +1,0 @@
-prime populations (40869, 6326, 462770) raw distinct products 119643303544380
-base group units 12672 min/max 9441370894 9441708168
-wheel exclusion 5 max slice 2360493302
-wheel exclusion 7 max slice 1573693643
-wheel exclusion 11 max slice 944243377
-wheel exclusion 13 max slice 786877021
-h 7429 true simultaneous hit lower in slab 3776379321

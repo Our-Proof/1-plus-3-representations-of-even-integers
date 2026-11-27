@@ -1,5 +1,0 @@
-merged high moduli 742275
-positive beta, groups, distinct v 723396 61792 15287
-alall positive high cost 558700495041053
-Cubic refund needed, ideal refund ceil, ratio 792286400255973 843799532290748 0.9389509829486077
-margin if true cubic ideal 51513132034775

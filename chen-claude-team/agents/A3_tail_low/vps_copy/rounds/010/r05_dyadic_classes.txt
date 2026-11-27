@@ -1,4 +1,0 @@
-worst lower per exact even class; mask of divisible primes 0.081318779759 0
-with no fallback: 0.081318779759
-uniform 17-backup per b over all 5760 base-d residue classes 6
-worst lower per exact even class; mask of divisible primes 0.086197906544 0

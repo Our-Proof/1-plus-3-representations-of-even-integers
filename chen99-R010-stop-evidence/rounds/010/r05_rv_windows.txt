@@ -1,6 +1,0 @@
-X/r<=H<=X; r 10 minimum ratio 0.123699209674
-X/r<=H<=X; r 100 minimum ratio 0.115417961081
-X/r<=H<=X; r 1000 minimum ratio 0.102419810388
-X/r<=H<=X; r 10000 minimum ratio 0.087713879521
-X/r<=H<=X; r 100000 minimum ratio 0.0664762892
-X/r<=H<=X; r 1000000 minimum ratio 0.007670506753

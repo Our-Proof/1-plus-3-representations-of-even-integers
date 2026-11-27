@@ -1,8 +1,0 @@
-ordinary bijection, ordinary rows 5760
-unconditional qualifying primes in (A,B-span] 233365292658734
-layout, assigned target residues 0 14976
-layout, assigned target residues 1 14976
-layout, assigned target residues 2 14976
-layout, assigned target residues 3 14976
-layout, assigned target residues 4 14976
-unconditional hits on at most five tests 606749760912709

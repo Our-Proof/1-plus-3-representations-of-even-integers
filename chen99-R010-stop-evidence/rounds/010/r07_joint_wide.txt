@@ -1,4 +1,0 @@
-p, leaves, first and last, collision pairs 239 472 1181 4999 111156
-plain and three-factor intersection sums 13858517503536 5370334862841
-baseline, joint, refund, adverse folded leaves 26199280290944 16887725221135 9311555069809 0
-previous five-band remainder, current 25028276701242 8140551480107

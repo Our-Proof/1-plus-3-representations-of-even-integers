@@ -1,0 +1,19 @@
+name = "OnePlusThree"
+version = "0.1.0"
+defaultTargets = ["OnePlusThreePaper"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "LeanCert"
+git = "https://github.com/alerad/leancert"
+rev = "44b323a0d6af00211d5013f6e021432db032087c"
+
+[[lean_lib]]
+name = "OnePlusThree"
+
+[[lean_lib]]
+name = "OnePlusThreePaper"

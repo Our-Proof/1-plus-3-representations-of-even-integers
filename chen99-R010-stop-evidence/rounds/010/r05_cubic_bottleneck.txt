@@ -1,8 +1,0 @@
-prefix 29 triples 4 ideal 4772492385440 share 0.022708584983599345
-prefix 47 triples 84 ideal 39903099145995 share 0.18986786041403156
-prefix 73 triples 455 ideal 100109612356827 share 0.4763439008966346
-prefix 97 triples 969 ideal 143130420938215 share 0.6810465193259458
-prefix 149 triples 3654 ideal 247976868849793 share 1.1799293420397314
-minimum ideal share required 0.847508375604348
-preserve 3 only, union-bound wheel efficiency 128/165 ideal whole-prefix share 0.9153391259459736
-preserve 3 and 5, union-bound wheel efficiency 52/55 ideal whole-prefix share 1.1155695597466553

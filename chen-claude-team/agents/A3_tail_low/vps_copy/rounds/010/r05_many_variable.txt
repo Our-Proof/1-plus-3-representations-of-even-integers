@@ -1,4 +1,0 @@
-T/s² < 0.941620455908
-M/H > 38271943.096910894
-distinct prime addends 1000000 fraction > 0.053072297845
-distinct prime addends 10000000 fraction > 0.041179926651

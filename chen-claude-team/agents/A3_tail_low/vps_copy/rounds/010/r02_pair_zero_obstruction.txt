@@ -1,7 +1,0 @@
-primes; H, e2, t, max y 663 1.0783242386705 0.5724807407279249 0.02221241426178316 0.06851051921756982
-pair joint triple / ideal joint factor upper 0.2761827818900492
-triple joint / ideal factor upper 0.9738610972449224
-probabilities: void, exact one, exact two, exact three 0.4719440877956415 0 0.5058434979425753 0.02221241426178316
-void lower bill 4756962282036833 strict excess floor 1577623228713
-capacity model upper, original cap lower 0.004232503032650678 0.006915675194814162
-one rational dependent rounding path 662 [17, 103, 593]

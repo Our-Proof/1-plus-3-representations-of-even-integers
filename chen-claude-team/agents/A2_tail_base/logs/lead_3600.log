@@ -1,8 +1,0 @@
-3600
-M0 down; M1, M2, M3, AP, rectangles up; balance down (units 1e-8)
-1073433063 772201149 284333745 13315971 937216 637333 2007551
-3000
-T, k/16 numerator, log grid, occupied bins, accepted upper support bound
-1500000 72 5713 817 41966055277653217402549
-M0 down; M1, M2, M3, AP, rectangles up; balance down (units 1e-8)
-1073172024 772912428 284605220 13328163 360696 10700 1954719

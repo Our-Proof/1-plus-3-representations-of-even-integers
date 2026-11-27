@@ -1,7 +1,0 @@
-table exact prime count 57 pairs 1596 min ideal effective ratio 0.8992323695742569 at 17
-root base floor 4815319130188731 uniform extra ideal coefficient 0.32847525377649994
-margin floor conventional M/3 19439994832574 common tolerance 0.0011773198393545748
-sharp unknown T bound 0.02136572175405536 margin floor 24528944187274 tolerance 0.0014855154478595179
-min small effective surplus floor 22738382726174 p 307
-all-large mask margin floor 36292139419664 common relative tolerance 0.003988446894240405
-mask with a small prime margin floor 56708573166578 common relative tolerance 0.003434369650069542

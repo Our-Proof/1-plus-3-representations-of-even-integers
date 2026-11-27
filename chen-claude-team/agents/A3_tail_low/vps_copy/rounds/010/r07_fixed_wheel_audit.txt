@@ -1,3 +1,0 @@
-exact parameter changes [(4000000000000000000, 2097152, 1594323, 1196337), (4052547527426274248, 2097152, 4782969, 404017), (9223372036854775808, 4194304, 4782969, 459761)]
-wheel35 exact all unordered residue pair configurations 210
-all 78 residue-occurrence-length configurations and 200 toy shifted intervals pass

@@ -1,7 +1,0 @@
-radius, primes, supported pairs 30000 663 2349
-Gfull upper, model density upper, stored capacities lower 2.374687968560944 0.004232503032650678 0.006915675194814162
-trial objective lower 0.4721148466604542
-all-real-weight residual loss upper 3.23253946e-14
-minimum lower fraction 0.4721148466604219 target 0.4717875698517486
-bill floor 4758683446683429 excess floor 3298787875309
-prime-only ideal optimum bill floor 4806910850998408 excess floor 51526192190288

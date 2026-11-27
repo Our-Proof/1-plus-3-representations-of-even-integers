@@ -1,2 +1,0 @@
-k=4: cells with Q2 > 1e7: 686 (of which z1 < 1e7: 162); cells with z1 >= 1e7 (Q2 ignored by the code): 524; cells with Q2 > y: 0
-k=5: cells with Q2 > 1e7: 668 (of which z1 < 1e7: 144); cells with z1 >= 1e7 (Q2 ignored by the code): 524; cells with Q2 > y: 0

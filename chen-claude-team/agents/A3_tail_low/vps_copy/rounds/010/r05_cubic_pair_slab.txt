@@ -1,4 +1,0 @@
-geometry 5000 49942 50130 98637 98825 809729490 first two populations 4459 4321 third population lower 41578064
-h 7429 pair lower for every third prime 456 true triple hit lower 18959597184
-h 9367 pair lower for every third prime 336 true triple hit lower 13970229504
-combined distinct conductor hit contributions 32929826688

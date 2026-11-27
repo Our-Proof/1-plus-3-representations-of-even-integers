@@ -1,2 +1,0 @@
-den, boxes 128 413595
-unfiltered distinct triple upper 36817982516393685 relative M 3.6527573991474314

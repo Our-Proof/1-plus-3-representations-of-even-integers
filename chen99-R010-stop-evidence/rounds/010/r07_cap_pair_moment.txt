@@ -1,8 +1,0 @@
-degree coefficients [(0, 1.0), (1, -0.9194166833594234), (2, 0.4143785986049583), (3, -0.08371439102074056), (4, 0.010831986527097399), (5, -0.00012263214519463972), (6, 2.688951390338138e-08), (7, 0.0), (8, 0.0)]
-triple factor 3/20 valid True bill lower 4862400634159427 over L 107015975351307
-triple factor 1/5 valid True bill lower 4820210657544890 over L 64825998736770
-triple factor 1/4 valid True bill lower 4778020680930352 over L 22636022122232
-triple factor 1/3 valid True bill lower 4707704053239456 over L -47680605568664
-triple factor 1/2 valid True bill lower 4567070797857665 over L -188313860950455
-triple factor 3/4 valid True bill lower 4356120914784978 over L -399263744023142
-triple factor 9/10 valid True bill lower 4229550984941366 over L -525833673866754

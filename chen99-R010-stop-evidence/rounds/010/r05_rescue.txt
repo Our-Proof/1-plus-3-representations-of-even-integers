@@ -1,6 +1,0 @@
-integral assignments, max queries per target 74880 5
-directed prime count lower 2588928323117
-number of primary residue classes per achieved substitute capacity [(16, 5760)]
-minimum total images per large prime 276
-different certified targets 714544217180292
-scheduled (s,r), guaranteed failures from 19 across all 17 branches 1497600 259875598694400

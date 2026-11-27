@@ -1,7 +1,0 @@
-Q_inf=gamma-log(2C2)=0.299338782828 ; Q(4e10)=0.299338989221 ; Lee-Nosal tail bound at 4e10 = 1.4571e-05
-T=1500000: sup_{T<=u<w<=4e10}[Q(w)-Q(u)]=4.712517e-05 (near w~2000000) ; Qinf-minQ+tail=1.448523e-05 ; 2*tail=2.914185e-05
-   => required eps >= exp(max)-1 = 4.712628e-05 ; VPS99 EPS=4.712700e-05 ; OK (ratio 1.0000)
-T=750000: sup_{T<=u<w<=4e10}[Q(w)-Q(u)]=8.038048e-05 (near w~1000000) ; Qinf-minQ+tail=1.448523e-05 ; 2*tail=2.914185e-05
-   => required eps >= exp(max)-1 = 8.038371e-05 ; VPS99 EPS=8.038500e-05 ; OK (ratio 1.0000)
-T=500000: sup_{T<=u<w<=4e10}[Q(w)-Q(u)]=8.779528e-05 (near w~500000) ; Qinf-minQ+tail=1.448523e-05 ; 2*tail=2.914185e-05
-   => required eps >= exp(max)-1 = 8.779914e-05 ; VPS99 EPS=1.681950e-04 ; OK (ratio 0.5220)

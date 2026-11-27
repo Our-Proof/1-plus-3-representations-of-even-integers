@@ -1,2 +1,0 @@
-single, double, triple supported weights 663 1493 25
-all raw beta_h at degree 1 negative, degree 2 nonnegative, degree 3 nonpositive
