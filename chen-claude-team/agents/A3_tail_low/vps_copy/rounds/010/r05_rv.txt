@@ -1,0 +1,2 @@
+P1/P2 1 count 9590 weighted difference upper 4004801526648107/50000000 dyadic fraction > 0.120140298657
+P1/P2 2 count 27834 weighted difference upper 3868947107707333/6250000 dyadic fraction > 0.130983238227

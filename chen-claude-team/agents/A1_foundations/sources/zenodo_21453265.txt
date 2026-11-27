@@ -1,0 +1,268 @@
+
+
+ An Explicit Form of Chen's Theorem with Threshold exp(exp(29.28)) | Zenodo 
+
+ Skip to main 
+
+ You are using an outdated browser. Please upgrade your browser to improve your experience.
+
+ Communities 
+
+ My dashboard 
+
+ Log in
+
+ Sign up
+
+ Published July 20, 2026
+
+ | Version v4 
+
+ Preprint
+
+ Open
+
+ An Explicit Form of Chen's Theorem with Threshold exp(exp(29.28))
+
+ Authors/Creators
+
+ wang, xinjun 
+
+ Files
+
+ wang_explicit_chen_29_28_mb.pdf 
+
+ Files
+ (2.6 MB) 
+
+ Name 
+ Size 
+
+ c2928_v3.pdf 
+
+ md5:630862c4a43b1993be92cd1784ff714e
+
+ 559.5 kB 
+
+ Preview
+
+ Download
+
+ k2928.pdf 
+
+ md5:0d39d2ef6e1d2d07b3ee458910936c39
+
+ 434.9 kB 
+
+ Preview
+
+ Download
+
+ verify_K2928.cpp 
+
+ md5:880f952ad2a9eca517d3e803346cfb84
+
+ 46.0 kB 
+
+ Download
+
+ verify_K2928_v3.cpp 
+
+ md5:2624b6e7418a5ade9faa07f804830c36
+
+ 56.0 kB 
+
+ Download
+
+ Wang_Chen_29_28_master.pdf 
+
+ md5:e2441665c96f2a9e191c1d520760dd9e
+
+ 530.1 kB 
+
+ Preview
+
+ Download
+
+ wang_explicit_chen_29_28_mb.pdf 
+
+ md5:6d4495db4798ffaa308bc9288158b273
+
+ 474.9 kB 
+
+ Preview
+
+ Download
+
+ wang_explicit_chen_29_28_mb.rar 
+
+ md5:a6dd117dcf1af822d5f52d1da7cda60e
+
+ 483.8 kB 
+
+ Download
+
+ 59
+
+ Views
+
+ 73
+
+ Downloads
+
+ Show more details
+
+ All versions 
+ This version 
+
+ Views
+
+ Total views
+
+ 59
+
+ 32
+
+ Downloads
+
+ Total downloads
+
+ 73
+
+ 42
+
+ Data volume
+
+ Total data volume
+
+ 27.2 MB 
+ 17.5 MB 
+
+ More info on how stats are collected.... 
+
+ Versions
+
+ External resources
+
+ Indexed in 
+
+ OpenAIRE
+
+ Communities
+
+ Details
+
+ DOI
+
+ DOI Badge
+
+ DOI 
+
+ 10.5281/zenodo.21453265 
+
+ Markdown
+
+ [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21453265.svg)](https://doi.org/10.5281/zenodo.21453265) 
+
+ reStructuredText
+
+ .. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.21453265.svg
+ :target: https://doi.org/10.5281/zenodo.21453265 
+
+ HTML
+
+ <a href="https://doi.org/10.5281/zenodo.21453265"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21453265.svg" alt="DOI"></a> 
+
+ Image URL
+
+ https://zenodo.org/badge/DOI/10.5281/zenodo.21453265.svg 
+
+ Target URL
+
+ https://doi.org/10.5281/zenodo.21453265 
+
+ Resource type 
+ Preprint 
+
+ Publisher 
+ Zenodo 
+
+ Rights
+
+ License 
+
+ Creative Commons Attribution 4.0 International
+
+ Citation
+
+ Export
+
+ Technical metadata 
+
+ Created 
+
+ July 20, 2026 
+
+ Modified 
+
+ July 20, 2026 
+
+ Jump up
+
+ About
+
+ About 
+
+ Policies 
+
+ Infrastructure 
+
+ Principles 
+
+ Projects 
+
+ Roadmap 
+
+ Contact 
+
+ Blog
+
+ Blog 
+
+ Support
+
+ Help 
+
+ FAQ 
+
+ Developers
+
+ REST API 
+
+ OAI-PMH 
+
+ Contribute
+
+ GitHub
+
+ Donate
+
+ Funded by
+
+ Powered by
+ CERN Data Centre & InvenioRDM 
+
+ Status 
+
+ Privacy policy 
+
+ Cookie policy 
+
+ Terms of Use 
+
+ This site uses cookies. Find out more on how we use cookies 
+
+ Accept all cookies 
+ Accept only essential cookies 
+
+ 

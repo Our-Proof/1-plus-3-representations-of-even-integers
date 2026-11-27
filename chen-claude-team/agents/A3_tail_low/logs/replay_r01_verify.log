@@ -1,0 +1,6 @@
+usage: r01_verify.py [-h] [--step STEP] [--bonf] edges [edges ...]
+r01_verify.py: error: the following arguments are required: edges
+
+real	0m0.208s
+user	0m0.000s
+sys	0m0.030s

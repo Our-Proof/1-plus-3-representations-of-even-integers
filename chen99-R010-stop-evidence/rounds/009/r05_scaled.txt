@@ -1,0 +1,3 @@
+unit residues covered, largest least odd prime 576000 108763933
+integral assignments, max queries per target 74880 5
+large factor primes, one-test ordinary targets, at-most-five-test all targets 2588928323117 258892832311700 673121364010420

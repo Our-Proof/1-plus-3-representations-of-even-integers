@@ -1,0 +1,195 @@
+N = 1048576
+  N=1048576 (omega=1) k=4 y=42.4 z1=24.0 lam=1.3000 |Q|=4  V+=0.312500 bracket=0.64709
+     S=sum X = 16607.580   M=main = 16609.348   (S-M)/M = -0.00011   (S-M)/sqrt(N) = -0.002   [GRH bound/sqrt(N) ~ 319, #D=48]
+     good primes = 17911  (>= S - omega - 1 = 16605.580 : ok)   pi(N) = 82025
+  N=1048576 (omega=1) k=4 y=47.0 z1=30.0 lam=1.4000 |Q|=5  V+=0.225659 bracket=0.92538
+     S=sum X = 17166.974   M=main = 17151.783   (S-M)/M = +0.00089   (S-M)/sqrt(N) = +0.015   [GRH bound/sqrt(N) ~ 2298, #D=316]
+     good primes = 17272  (>= S - omega - 1 = 17164.974 : ok)   pi(N) = 82025
+  N=1048576 (omega=1) k=3 y=76.1 z1=48.0 lam=0.8000 |Q|=6  V+=0.185398 bracket=0.98602
+     S=sum X = 15038.659   M=main = 15014.991   (S-M)/M = +0.00158   (S-M)/sqrt(N) = +0.023   [GRH bound/sqrt(N) ~ 35712, #D=4684]
+     good primes = 15122  (>= S - omega - 1 = 15036.659 : ok)   pi(N) = 82025
+  N=1048576 (omega=1) k=5 y=23.4 z1=16.5 lam=1.6000 |Q|=3  V+=0.375000 bracket=0.64328
+     S=sum X = 19820.161   M=main = 19813.662   (S-M)/M = +0.00033   (S-M)/sqrt(N) = +0.006   [GRH bound/sqrt(N) ~ 106, #D=16]
+     good primes = 21186  (>= S - omega - 1 = 19818.161 : ok)   pi(N) = 82025
+N = 8388608
+  N=8388608 (omega=1) k=4 y=74.3 z1=24.0 lam=1.3000 |Q|=12  V+=0.312500 bracket=0.62812
+     S=sum X = 110711.240   M=main = 110786.978   (S-M)/M = -0.00068   (S-M)/sqrt(N) = -0.026   [GRH bound/sqrt(N) ~ 414, #D=48]
+     good primes = 122844  (>= S - omega - 1 = 110709.240 : ok)   pi(N) = 564163
+  N=8388608 (omega=1) k=4 y=83.8 z1=30.0 lam=1.4000 |Q|=13  V+=0.225659 bracket=0.90873
+     S=sum X = 115605.060   M=main = 115739.470   (S-M)/M = -0.00116   (S-M)/sqrt(N) = -0.046   [GRH bound/sqrt(N) ~ 3904, #D=316]
+     good primes = 118444  (>= S - omega - 1 = 115603.060 : ok)   pi(N) = 564163
+  N=8388608 (omega=1) k=3 y=145.8 z1=48.0 lam=0.8000 |Q|=19  V+=0.185398 bracket=0.96003
+     S=sum X = 100369.030   M=main = 100458.003   (S-M)/M = -0.00089   (S-M)/sqrt(N) = -0.031   [GRH bound/sqrt(N) ~ 79634, #D=4684]
+     good primes = 103691  (>= S - omega - 1 = 100367.030 : ok)   pi(N) = 564163
+  N=8388608 (omega=1) k=5 y=37.5 z1=16.5 lam=1.6000 |Q|=6  V+=0.375000 bracket=0.62727
+     S=sum X = 132651.380   M=main = 132763.365   (S-M)/M = -0.00084   (S-M)/sqrt(N) = -0.039   [GRH bound/sqrt(N) ~ 128, #D=16]
+     good primes = 145366  (>= S - omega - 1 = 132649.380 : ok)   pi(N) = 564163
+N = 67108864
+  N=67108864 (omega=1) k=4 y=130.4 z1=24.0 lam=1.3000 |Q|=22  V+=0.312500 bracket=0.60235
+     S=sum X = 745006.371   M=main = 745101.455   (S-M)/M = -0.00013   (S-M)/sqrt(N) = -0.012   [GRH bound/sqrt(N) ~ 592, #D=48]
+     good primes = 862709  (>= S - omega - 1 = 745004.371 : ok)   pi(N) = 3957809
+  N=67108864 (omega=1) k=4 y=149.3 z1=30.0 lam=1.4000 |Q|=25  V+=0.225659 bracket=0.88560
+     S=sum X = 791213.310   M=main = 791052.972   (S-M)/M = +0.00020   (S-M)/sqrt(N) = +0.020   [GRH bound/sqrt(N) ~ 7161, #D=316]
+     good primes = 831883  (>= S - omega - 1 = 791211.310 : ok)   pi(N) = 3957809
+  N=67108864 (omega=1) k=3 y=279.2 z1=48.0 lam=0.8000 |Q|=44  V+=0.185398 bracket=0.92225
+     S=sum X = 676934.865   M=main = 676807.409   (S-M)/M = +0.00019   (S-M)/sqrt(N) = +0.016   [GRH bound/sqrt(N) ~ 177916, #D=4684]
+     good primes = 727460  (>= S - omega - 1 = 676932.865 : ok)   pi(N) = 3957809
+  N=67108864 (omega=1) k=5 y=60.1 z1=16.5 lam=1.6000 |Q|=11  V+=0.375000 bracket=0.60624
+     S=sum X = 900007.568   M=main = 899886.415   (S-M)/M = +0.00013   (S-M)/sqrt(N) = +0.015   [GRH bound/sqrt(N) ~ 166, #D=16]
+     good primes = 1020703  (>= S - omega - 1 = 900005.568 : ok)   pi(N) = 3957809
+N = 536870912
+  N=536870912 (omega=1) k=4 y=228.8 z1=24.0 lam=1.3000 |Q|=40  V+=0.312500 bracket=0.57335
+     S=sum X = 5051136.486   M=main = 5051598.765   (S-M)/M = -0.00009   (S-M)/sqrt(N) = -0.020   [GRH bound/sqrt(N) ~ 885, #D=48]
+     good primes = 6141138  (>= S - omega - 1 = 5051134.486 : ok)   pi(N) = 28192750
+  N=536870912 (omega=1) k=4 y=266.1 z1=30.0 lam=1.4000 |Q|=46  V+=0.225659 bracket=0.85917
+     S=sum X = 5465706.724   M=main = 5466319.075   (S-M)/M = -0.00011   (S-M)/sqrt(N) = -0.026   [GRH bound/sqrt(N) ~ 12853, #D=316]
+     good primes = 5922738  (>= S - omega - 1 = 5465704.724 : ok)   pi(N) = 28192750
+  N=536870912 (omega=1) k=3 y=534.7 z1=48.0 lam=0.8000 |Q|=84  V+=0.185398 bracket=0.87776
+     S=sum X = 4587988.573   M=main = 4588213.893   (S-M)/M = -0.00005   (S-M)/sqrt(N) = -0.010   [GRH bound/sqrt(N) ~ 364815, #D=4684]
+     good primes = 5162312  (>= S - omega - 1 = 4587986.573 : ok)   pi(N) = 28192750
+  N=536870912 (omega=1) k=5 y=96.4 z1=16.5 lam=1.6000 |Q|=18  V+=0.375000 bracket=0.58237
+     S=sum X = 6156166.270   M=main = 6157343.016   (S-M)/M = -0.00019   (S-M)/sqrt(N) = -0.051   [GRH bound/sqrt(N) ~ 226, #D=16]
+     good primes = 7267328  (>= S - omega - 1 = 6156164.270 : ok)   pi(N) = 28192750
+N = 1073741824
+  N=1073741824 (omega=1) k=4 y=275.9 z1=24.0 lam=1.3000 |Q|=49  V+=0.312500 bracket=0.56320
+     S=sum X = 9575052.585   M=main = 9574595.927   (S-M)/M = +0.00005   (S-M)/sqrt(N) = +0.014   [GRH bound/sqrt(N) ~ 1020, #D=48]
+     good primes = 11848644  (>= S - omega - 1 = 9575050.585 : ok)   pi(N) = 54400028
+  N=1073741824 (omega=1) k=4 y=322.5 z1=30.0 lam=1.4000 |Q|=56  V+=0.225659 bracket=0.84987
+     S=sum X = 10433076.471   M=main = 10433186.632   (S-M)/M = -0.00001   (S-M)/sqrt(N) = -0.003   [GRH bound/sqrt(N) ~ 15538, #D=316]
+     good primes = 11427533  (>= S - omega - 1 = 10433074.471 : ok)   pi(N) = 54400028
+  N=1073741824 (omega=1) k=3 y=664.0 z1=48.0 lam=0.8000 |Q|=106  V+=0.185398 bracket=0.86209
+     S=sum X = 8695163.340   M=main = 8694991.918   (S-M)/M = +0.00002   (S-M)/sqrt(N) = +0.005   [GRH bound/sqrt(N) ~ 455388, #D=4684]
+     good primes = 9942581  (>= S - omega - 1 = 8695161.340 : ok)   pi(N) = 54400028
+  N=1073741824 (omega=1) k=5 y=112.8 z1=16.5 lam=1.6000 |Q|=23  V+=0.375000 bracket=0.57405
+     S=sum X = 11710600.815   M=main = 11710863.824   (S-M)/M = -0.00002   (S-M)/sqrt(N) = -0.008   [GRH bound/sqrt(N) ~ 252, #D=16]
+     good primes = 14023999  (>= S - omega - 1 = 11710598.815 : ok)   pi(N) = 54400028
+N = 9699690
+  N=9699690 (omega=8) k=4 y=77.3 z1=24.0 lam=1.3000 |Q|=12  V+=1.000000 bracket=0.92786
+     S=sum X = 599385.303   M=main = 599646.133   (S-M)/M = -0.00043   (S-M)/sqrt(N) = -0.084   [GRH bound/sqrt(N) ~ 26, #D=2]
+     good primes = 616595  (>= S - omega - 1 = 599376.303 : ok)   pi(N) = 646029
+  N=9699690 (omega=8) k=4 y=87.3 z1=30.0 lam=1.4000 |Q|=13  V+=0.920455 bracket=0.97688
+     S=sum X = 580872.608   M=main = 581107.803   (S-M)/M = -0.00040   (S-M)/sqrt(N) = -0.076   [GRH bound/sqrt(N) ~ 78, #D=4]
+     good primes = 594608  (>= S - omega - 1 = 580863.608 : ok)   pi(N) = 646029
+  N=9699690 (omega=8) k=3 y=152.5 z1=48.0 lam=0.8000 |Q|=21  V+=0.806375 bracket=0.96509
+     S=sum X = 502618.483   M=main = 502942.418   (S-M)/M = -0.00064   (S-M)/sqrt(N) = -0.104   [GRH bound/sqrt(N) ~ 1373, #D=64]
+     good primes = 520302  (>= S - omega - 1 = 502609.483 : ok)   pi(N) = 646029
+  N=9699690 (omega=8) k=5 y=38.7 z1=16.5 lam=1.6000 |Q|=4  V+=1.000000 bracket=0.99241
+     S=sum X = 641128.772   M=main = 641364.251   (S-M)/M = -0.00037   (S-M)/sqrt(N) = -0.076   [GRH bound/sqrt(N) ~ 9, #D=1]
+     good primes = 646021  (>= S - omega - 1 = 641119.772 : ok)   pi(N) = 646029
+N = 223092870
+  N=223092870 (omega=9) k=4 y=180.4 z1=24.0 lam=1.3000 |Q|=32  V+=1.000000 bracket=0.93276
+     S=sum X = 11457385.624   M=main = 11458613.817   (S-M)/M = -0.00011   (S-M)/sqrt(N) = -0.082   [GRH bound/sqrt(N) ~ 57, #D=1]
+     good primes = 12282172  (>= S - omega - 1 = 11457375.624 : ok)   pi(N) = 12283531
+  N=223092870 (omega=9) k=4 y=208.5 z1=30.0 lam=1.4000 |Q|=36  V+=0.964286 bracket=0.94023
+     S=sum X = 11136719.072   M=main = 11137879.443   (S-M)/M = -0.00010   (S-M)/sqrt(N) = -0.078   [GRH bound/sqrt(N) ~ 116, #D=2]
+     good primes = 11844310  (>= S - omega - 1 = 11136709.072 : ok)   pi(N) = 12283531
+  N=223092870 (omega=9) k=3 y=406.4 z1=48.0 lam=0.8000 |Q|=64  V+=0.844222 bracket=0.90517
+     S=sum X = 9387129.578   M=main = 9387439.688   (S-M)/M = -0.00003   (S-M)/sqrt(N) = -0.021   [GRH bound/sqrt(N) ~ 3520, #D=42]
+     good primes = 10340935  (>= S - omega - 1 = 9387119.578 : ok)   pi(N) = 12283531
+  N=223092870 (omega=9) k=5 y=79.0 z1=16.5 lam=1.6000 |Q|=12  V+=1.000000 bracket=0.97761
+     S=sum X = 12008501.325   M=main = 12009646.272   (S-M)/M = -0.00010   (S-M)/sqrt(N) = -0.077   [GRH bound/sqrt(N) ~ 19, #D=1]
+     good primes = 12283522  (>= S - omega - 1 = 12008491.325 : ok)   pi(N) = 12283531
+N = 100000000
+  N=100000000 (omega=2) k=4 y=145.3 z1=24.0 lam=1.3000 |Q|=25  V+=0.416667 bracket=0.59699
+     S=sum X = 1433128.834   M=main = 1433331.689   (S-M)/M = -0.00014   (S-M)/sqrt(N) = -0.020   [GRH bound/sqrt(N) ~ 319, #D=24]
+     good primes = 1674025  (>= S - omega - 1 = 1433125.834 : ok)   pi(N) = 5761455
+  N=100000000 (omega=2) k=4 y=166.8 z1=30.0 lam=1.4000 |Q|=28  V+=0.282074 bracket=0.94325
+     S=sum X = 1533090.166   M=main = 1533124.637   (S-M)/M = -0.00002   (S-M)/sqrt(N) = -0.003   [GRH bound/sqrt(N) ~ 4496, #D=168]
+     good primes = 1614322  (>= S - omega - 1 = 1533087.166 : ok)   pi(N) = 5761455
+  N=100000000 (omega=2) k=3 y=316.2 z1=48.0 lam=0.8000 |Q|=50  V+=0.247197 bracket=0.91406
+     S=sum X = 1301839.576   M=main = 1301992.918   (S-M)/M = -0.00012   (S-M)/sqrt(N) = -0.015   [GRH bound/sqrt(N) ~ 102899, #D=2342]
+     good primes = 1410874  (>= S - omega - 1 = 1301836.576 : ok)   pi(N) = 5761455
+  N=100000000 (omega=2) k=5 y=65.8 z1=16.5 lam=1.6000 |Q|=12  V+=0.500000 bracket=0.60182
+     S=sum X = 1733664.355   M=main = 1733920.296   (S-M)/M = -0.00015   (S-M)/sqrt(N) = -0.026   [GRH bound/sqrt(N) ~ 88, #D=8]
+     good primes = 1980508  (>= S - omega - 1 = 1733661.355 : ok)   pi(N) = 5761455
+N = 100000002
+  N=100000002 (omega=5) k=4 y=145.3 z1=24.0 lam=1.3000 |Q|=25  V+=0.625000 bracket=0.65255
+     S=sum X = 2350074.312   M=main = 2350074.255   (S-M)/M = +0.00000   (S-M)/sqrt(N) = +0.000   [GRH bound/sqrt(N) ~ 290, #D=20]
+     good primes = 2658401  (>= S - omega - 1 = 2350068.312 : ok)   pi(N) = 5761455
+  N=100000002 (omega=5) k=4 y=166.8 z1=30.0 lam=1.4000 |Q|=28  V+=0.446479 bracket=0.94684
+     S=sum X = 2435754.892   M=main = 2435932.831   (S-M)/M = -0.00007   (S-M)/sqrt(N) = -0.018   [GRH bound/sqrt(N) ~ 3141, #D=104]
+     good primes = 2563590  (>= S - omega - 1 = 2435748.892 : ok)   pi(N) = 5761455
+  N=100000002 (omega=5) k=3 y=316.2 z1=48.0 lam=0.8000 |Q|=50  V+=0.392058 bracket=0.91553
+     S=sum X = 2068490.792   M=main = 2068291.740   (S-M)/M = +0.00010   (S-M)/sqrt(N) = +0.020   [GRH bound/sqrt(N) ~ 79268, #D=1640]
+     good primes = 2241195  (>= S - omega - 1 = 2068484.792 : ok)   pi(N) = 5761455
+  N=100000002 (omega=5) k=5 y=65.8 z1=16.5 lam=1.6000 |Q|=11  V+=0.750000 bracket=0.61270
+     S=sum X = 2647766.850   M=main = 2647873.710   (S-M)/M = -0.00004   (S-M)/sqrt(N) = -0.011   [GRH bound/sqrt(N) ~ 83, #D=8]
+     good primes = 2970714  (>= S - omega - 1 = 2647760.850 : ok)   pi(N) = 5761455
+N = 100000004
+  N=100000004 (omega=4) k=4 y=145.3 z1=24.0 lam=1.3000 |Q|=24  V+=0.312500 bracket=0.68953
+     S=sum X = 1241245.676   M=main = 1241638.477   (S-M)/M = -0.00032   (S-M)/sqrt(N) = -0.039   [GRH bound/sqrt(N) ~ 553, #D=40]
+     good primes = 1369360  (>= S - omega - 1 = 1241240.676 : ok)   pi(N) = 5761455
+  N=100000004 (omega=4) k=4 y=166.8 z1=30.0 lam=1.4000 |Q|=28  V+=0.253893 bracket=0.88651
+     S=sum X = 1296723.502   M=main = 1296944.210   (S-M)/M = -0.00017   (S-M)/sqrt(N) = -0.022   [GRH bound/sqrt(N) ~ 3715, #D=116]
+     good primes = 1369360  (>= S - omega - 1 = 1296718.502 : ok)   pi(N) = 5761455
+  N=100000004 (omega=4) k=3 y=316.2 z1=48.0 lam=0.8000 |Q|=50  V+=0.208622 bracket=0.91959
+     S=sum X = 1105582.776   M=main = 1105466.741   (S-M)/M = +0.00010   (S-M)/sqrt(N) = +0.012   [GRH bound/sqrt(N) ~ 99619, #D=1908]
+     good primes = 1197175  (>= S - omega - 1 = 1105577.776 : ok)   pi(N) = 5761455
+  N=100000004 (omega=4) k=5 y=65.8 z1=16.5 lam=1.6000 |Q|=11  V+=0.375000 bracket=0.68968
+     S=sum X = 1489744.954   M=main = 1490284.609   (S-M)/M = -0.00036   (S-M)/sqrt(N) = -0.054   [GRH bound/sqrt(N) ~ 141, #D=12]
+     good primes = 1620156  (>= S - omega - 1 = 1489739.954 : ok)   pi(N) = 5761455
+N = 61616126
+  N=61616126 (omega=7) k=4 y=127.4 z1=24.0 lam=1.3000 |Q|=21  V+=0.312500 bracket=0.95901
+     S=sum X = 1094520.906   M=main = 1094727.569   (S-M)/M = -0.00019   (S-M)/sqrt(N) = -0.026   [GRH bound/sqrt(N) ~ 277, #D=8]
+     good primes = 1141314  (>= S - omega - 1 = 1094512.906 : ok)   pi(N) = 3652218
+  N=61616126 (omega=7) k=4 y=145.8 z1=30.0 lam=1.4000 |Q|=24  V+=0.333333 bracket=0.89374
+     S=sum X = 1088025.185   M=main = 1088230.081   (S-M)/M = -0.00019   (S-M)/sqrt(N) = -0.026   [GRH bound/sqrt(N) ~ 273, #D=8]
+     good primes = 1141314  (>= S - omega - 1 = 1088017.185 : ok)   pi(N) = 3652218
+  N=61616126 (omega=7) k=3 y=271.8 z1=48.0 lam=0.8000 |Q|=43  V+=0.273511 bracket=0.93230
+     S=sum X = 931247.953   M=main = 931458.670   (S-M)/M = -0.00023   (S-M)/sqrt(N) = -0.027   [GRH bound/sqrt(N) ~ 12432, #D=208]
+     good primes = 997998  (>= S - omega - 1 = 931239.953 : ok)   pi(N) = 3652218
+  N=61616126 (omega=7) k=5 y=58.9 z1=16.5 lam=1.6000 |Q|=6  V+=0.375000 bracket=0.82421
+     S=sum X = 1128822.218   M=main = 1129017.420   (S-M)/M = -0.00017   (S-M)/sqrt(N) = -0.025   [GRH bound/sqrt(N) ~ 74, #D=8]
+     good primes = 1141316  (>= S - omega - 1 = 1128814.218 : ok)   pi(N) = 3652218
+N = 190083134
+  N=190083134 (omega=6) k=4 y=172.8 z1=24.0 lam=1.3000 |Q|=25  V+=0.312500 bracket=0.61845
+     S=sum X = 2040680.229   M=main = 2040973.600   (S-M)/M = -0.00014   (S-M)/sqrt(N) = -0.021   [GRH bound/sqrt(N) ~ 593, #D=48]
+     good primes = 2300934  (>= S - omega - 1 = 2040673.229 : ok)   pi(N) = 10559833
+  N=190083134 (omega=6) k=4 y=199.4 z1=30.0 lam=1.4000 |Q|=31  V+=0.225659 bracket=0.90265
+     S=sum X = 2151089.883   M=main = 2151076.572   (S-M)/M = +0.00001   (S-M)/sqrt(N) = +0.001   [GRH bound/sqrt(N) ~ 7213, #D=316]
+     good primes = 2218918  (>= S - omega - 1 = 2151082.883 : ok)   pi(N) = 10559833
+  N=190083134 (omega=6) k=3 y=386.5 z1=48.0 lam=0.8000 |Q|=61  V+=0.211352 bracket=0.90312
+     S=sum X = 2015708.728   M=main = 2015733.898   (S-M)/M = -0.00001   (S-M)/sqrt(N) = -0.002   [GRH bound/sqrt(N) ~ 45659, #D=464]
+     good primes = 2214489  (>= S - omega - 1 = 2015701.728 : ok)   pi(N) = 10559833
+  N=190083134 (omega=6) k=5 y=76.1 z1=16.5 lam=1.6000 |Q|=10  V+=0.375000 bracket=0.60781
+     S=sum X = 2406584.216   M=main = 2407043.420   (S-M)/M = -0.00019   (S-M)/sqrt(N) = -0.033   [GRH bound/sqrt(N) ~ 166, #D=16]
+     good primes = 2722287  (>= S - omega - 1 = 2406577.216 : ok)   pi(N) = 10559833
+N = 1000000000
+  N=1000000000 (omega=2) k=4 y=270.7 z1=24.0 lam=1.3000 |Q|=48  V+=0.416667 bracket=0.56425
+     S=sum X = 11954488.418   M=main = 11954861.598   (S-M)/M = -0.00003   (S-M)/sqrt(N) = -0.012   [GRH bound/sqrt(N) ~ 503, #D=24]
+     good primes = 14766346  (>= S - omega - 1 = 11954485.418 : ok)   pi(N) = 50847534
+  N=1000000000 (omega=2) k=4 y=316.2 z1=30.0 lam=1.4000 |Q|=55  V+=0.282074 bracket=0.91333
+     S=sum X = 13099802.544   M=main = 13100198.183   (S-M)/M = -0.00003   (S-M)/sqrt(N) = -0.013   [GRH bound/sqrt(N) ~ 8614, #D=168]
+     good primes = 14241761  (>= S - omega - 1 = 13099799.544 : ok)   pi(N) = 50847534
+  N=1000000000 (omega=2) k=3 y=649.4 z1=48.0 lam=0.8000 |Q|=103  V+=0.247197 bracket=0.86373
+     S=sum X = 10857120.111   M=main = 10856856.897   (S-M)/M = +0.00002   (S-M)/sqrt(N) = +0.008   [GRH bound/sqrt(N) ~ 222556, #D=2342]
+     good primes = 12393729  (>= S - omega - 1 = 10857117.111 : ok)   pi(N) = 50847534
+  N=1000000000 (omega=2) k=5 y=111.0 z1=16.5 lam=1.6000 |Q|=23  V+=0.500000 bracket=0.57492
+     S=sum X = 14616782.013   M=main = 14617141.014   (S-M)/M = -0.00002   (S-M)/sqrt(N) = -0.011   [GRH bound/sqrt(N) ~ 125, #D=8]
+     good primes = 17478110  (>= S - omega - 1 = 14616779.013 : ok)   pi(N) = 50847534
+N = 1000000006
+  N=1000000006 (omega=2) k=4 y=270.7 z1=24.0 lam=1.3000 |Q|=48  V+=0.312500 bracket=0.56425
+     S=sum X = 8965983.690   M=main = 8966146.248   (S-M)/M = -0.00002   (S-M)/sqrt(N) = -0.005   [GRH bound/sqrt(N) ~ 1005, #D=48]
+     good primes = 11075253  (>= S - omega - 1 = 8965980.690 : ok)   pi(N) = 50847534
+  N=1000000006 (omega=2) k=4 y=316.2 z1=30.0 lam=1.4000 |Q|=55  V+=0.225659 bracket=0.85083
+     S=sum X = 9762463.571   M=main = 9762995.716   (S-M)/M = -0.00005   (S-M)/sqrt(N) = -0.017   [GRH bound/sqrt(N) ~ 15240, #D=316]
+     good primes = 10681368  (>= S - omega - 1 = 9762460.571 : ok)   pi(N) = 50847534
+  N=1000000006 (omega=2) k=3 y=649.4 z1=48.0 lam=0.8000 |Q|=103  V+=0.185398 bracket=0.86373
+     S=sum X = 8142564.838   M=main = 8142642.718   (S-M)/M = -0.00001   (S-M)/sqrt(N) = -0.002   [GRH bound/sqrt(N) ~ 445111, #D=4684]
+     good primes = 9295175  (>= S - omega - 1 = 8142561.838 : ok)   pi(N) = 50847534
+  N=1000000006 (omega=2) k=5 y=111.0 z1=16.5 lam=1.6000 |Q|=23  V+=0.375000 bracket=0.57492
+     S=sum X = 10963191.936   M=main = 10962855.822   (S-M)/M = +0.00003   (S-M)/sqrt(N) = +0.011   [GRH bound/sqrt(N) ~ 249, #D=16]
+     good primes = 13109065  (>= S - omega - 1 = 10963188.936 : ok)   pi(N) = 50847534
+N = 999999998
+  N=999999998 (omega=3) k=4 y=270.7 z1=24.0 lam=1.3000 |Q|=48  V+=0.312500 bracket=0.56425
+     S=sum X = 8964570.623   M=main = 8966146.182   (S-M)/M = -0.00018   (S-M)/sqrt(N) = -0.050   [GRH bound/sqrt(N) ~ 1005, #D=48]
+     good primes = 11073714  (>= S - omega - 1 = 8964566.623 : ok)   pi(N) = 50847534
+  N=999999998 (omega=3) k=4 y=316.2 z1=30.0 lam=1.4000 |Q|=55  V+=0.225659 bracket=0.85083
+     S=sum X = 9761360.760   M=main = 9762995.643   (S-M)/M = -0.00017   (S-M)/sqrt(N) = -0.052   [GRH bound/sqrt(N) ~ 15240, #D=316]
+     good primes = 10680460  (>= S - omega - 1 = 9761356.760 : ok)   pi(N) = 50847534
+  N=999999998 (omega=3) k=3 y=649.4 z1=48.0 lam=0.8000 |Q|=103  V+=0.185398 bracket=0.86373
+     S=sum X = 8140291.318   M=main = 8142642.657   (S-M)/M = -0.00029   (S-M)/sqrt(N) = -0.074   [GRH bound/sqrt(N) ~ 445111, #D=4684]
+     good primes = 9293592  (>= S - omega - 1 = 8140287.318 : ok)   pi(N) = 50847534
+  N=999999998 (omega=3) k=5 y=111.0 z1=16.5 lam=1.6000 |Q|=23  V+=0.375000 bracket=0.57492
+     S=sum X = 10961832.585   M=main = 10962855.740   (S-M)/M = -0.00009   (S-M)/sqrt(N) = -0.032   [GRH bound/sqrt(N) ~ 249, #D=16]
+     good primes = 13107370  (>= S - omega - 1 = 10961828.585 : ok)   pi(N) = 50847534

@@ -1,0 +1,17 @@
+target 4000000000000000012 whole true sample m 5481077 B,C pair slots 5069 K product cap 12
+prefix 29 prime count 4 K histogram [4466935, 939030, 72616, 2468, 28, 0, 0, 0, 0, 0, 0, 0, 0]
+prefix 47 prime count 9 K histogram [3908447, 1350799, 203434, 17425, 936, 35, 1, 0, 0, 0, 0, 0, 0]
+prefix 149 prime count 29 K histogram [3107477, 1791520, 488004, 83133, 9975, 918, 47, 3, 0, 0, 0, 0, 0]
+prefix 499 prime count 89 K histogram [2515452, 1982978, 757131, 186778, 33420, 4752, 503, 60, 3, 0, 0, 0, 0]
+prefix 5000 prime count 663 K histogram [1846774, 2027397, 1093780, 387256, 100497, 21427, 3417, 448, 80, 1, 0, 0, 0]
+moments 29 A1,A2 1091778 80188 actual mean 0.1991904145845789 ideal mean 0.19922438672438672 center variance per atom 0.18877353736709465 ideal variance 0.18889009106473933 mean deficiency 186.20391414141415 two-hit excess -263.41429924242425 P2 adverse cost 108.99352904040404
+moments 47 A1,A2 1813867 261690 actual mean 0.3309325886135152 ideal mean 0.33088415207980426 center variance per atom 0.3169047453900961 ideal variance 0.31700265715467735 mean deficiency -265.48437088274045 two-hit excess -313.2285749293313 P2 adverse cost -844.1973166948121
+moments 149 A1,A2 3061720 807201 actual mean 0.558598246293566 ideal mean 0.558555628309985 center variance per atom 0.5411072654723337 ideal variance 0.5418270319280268 mean deficiency -233.59244959274747 two-hit excess -1958.8695301813539 P2 adverse cost -2426.0544293668486
+moments 499 A1,A2 4218476 1574394 actual mean 0.7696436302573381 ideal mean 0.7695927068543611 center variance per atom 0.7517757607528659 ideal variance 0.7520237363391978 mean deficiency -279.11509281926214 two-hit excess -604.3392480057012 P2 adverse cost -1162.5694336442255
+moments 5000 A1,A2 5910135 3135739 actual mean 1.0782798709085823 ideal mean 1.0783242386705 center variance per atom 1.0597978108932233 ideal variance 1.060502556422036 mean deficiency 243.18311938915653 two-hit excess -2072.0209467920627 P2 adverse cost -1585.6547080137498
+prefix 149 with tail joint K histogram [((0, 0), 1846774), ((0, 1), 962065), ((0, 2), 249506), ((0, 3), 43038), ((0, 4), 5450), ((0, 5), 591), ((0, 6), 51), ((0, 7), 2), ((1, 0), 1065332), ((1, 1), 554333), ((1, 2), 143766), ((1, 3), 24035), ((1, 4), 3882), ((1, 5), 122), ((1, 6), 50), ((2, 0), 289941), ((2, 1), 151143), ((2, 2), 39220), ((2, 3), 6816), ((2, 4), 720), ((2, 5), 162), ((2, 6), 2), ((3, 0), 49309), ((3, 1), 25912), ((3, 2), 6487), ((3, 3), 1350), ((3, 4), 47), ((3, 5), 28), ((4, 0), 5880), ((4, 1), 3112), ((4, 2), 866), ((4, 3), 77), ((4, 4), 39), ((4, 5), 1), ((5, 0), 539), ((5, 1), 278), ((5, 2), 93), ((5, 3), 8), ((6, 0), 30), ((6, 1), 15), ((6, 2), 2), ((7, 0), 2), ((7, 1), 1)]
+actual cross A2 1591171 ideal 1591264.5356900813 error -93.53569008125316
+prefix-product capacity histogram [((0, 8), 3107477), ((1, 8), 1791520), ((2, 8), 341965), ((2, 9), 146039), ((3, 8), 18026), ((3, 9), 65107), ((4, 8), 367), ((4, 9), 9608), ((5, 8), 3), ((5, 9), 834), ((5, 10), 81), ((6, 9), 27), ((6, 10), 20), ((7, 9), 1), ((7, 10), 2)]
+same exact A1 constrained LP optimum variance 5.262573469764646 near-integral feasible variance 5.26257255753517 true 1.0597978108932233 gap from optimum 5.0
+same exact A1 relaxed worst P2 error 11516282.845291987 actual -1585.6547080137498 illustrative local quota 160028.0164111987 worst/quota 71.96416667254323
+bitset operations count per p, actual pair slots 5069 all auxiliaries 663 no triple enumeration

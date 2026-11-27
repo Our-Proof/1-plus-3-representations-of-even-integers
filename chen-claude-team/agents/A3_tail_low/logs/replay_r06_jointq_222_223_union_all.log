@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "E:/code/chen/chen-claude-team/agents/A3_tail_low/vps_copy/rounds/010/r06_jointq.py", line 108, in <module>
+    assert tuple(D(row[k]) for k in ('S','E','a','b'))==(args.low,args.hi,args.a,args.b)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m0.955s
+user	0m0.000s
+sys	0m0.000s

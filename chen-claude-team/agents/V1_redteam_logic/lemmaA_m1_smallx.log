@@ -1,0 +1,1 @@
+m=1, x in [2,400]: max |pi(x)-Li(x)| / (sqrt(x) c0(log x)) = 0.3072 ; violations 0

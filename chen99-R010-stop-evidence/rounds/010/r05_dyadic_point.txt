@@ -1,0 +1,3 @@
+integral assignments, max queries per target 74880 5
+sample s,r,t,k,d1,dq,p,N 2 1 1 3 6066061 15165151 39653465347501451 4005000000112811702
+Lucas generators for d1,dq,p 6 6 6

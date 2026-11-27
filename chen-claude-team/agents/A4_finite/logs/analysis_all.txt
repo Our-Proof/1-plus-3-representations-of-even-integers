@@ -1,0 +1,13 @@
+E0_gbsieve.sum           blocks=  133  (H+0, H+2231369728]  primes=52094170  li-estimate=52094851.9  diff=-681.9 (-0.09 sqrt)  maxminp=4801  STATUS mr_checks=2217280 mr_mismatch=0 goldbach_fail=0
+ext_part01.sum           blocks= 1522  (H+2231369728, H+1636466425856]  primes=38153802709  li-estimate=38153799307.5  diff=+3401.5 (0.02 sqrt)  maxminp=6073  STATUS mr_checks=49873024 mr_mismatch=0 goldbach_fail=0
+ext_part02.sum           blocks= 1580  (H+1636466425856, H+3332978507776]  primes=39607782357  li-estimate=39607754480.9  diff=+27876.1 (0.14 sqrt)  maxminp=6299  STATUS mr_checks=51773568 mr_mismatch=0 goldbach_fail=0
+ext_part03.sum           blocks= 1817  (H+3332978507776, H+5283967401984]  primes=45548661281  li-estimate=45548917168.1  diff=-255887.1 (-1.20 sqrt)  maxminp=5801  STATUS mr_checks=59539584 mr_mismatch=0 goldbach_fail=0
+----------------------------------------------------------------------------------------------------
+chain: (4000000000000000000, 4000005283967401984]  = (H+0, H+5283967401984]   length 5283967401984   blocks 5052   contiguous+clean: YES
+even numbers verified: 2641983700992   (= (B-A)/2: True)
+primes in (A,B): 123362340517   li-estimate int dt/ln t = 123362565808.4   difference -225291.4  = -0.641 * sqrt(estimate)
+per-block (count - li)/sqrt(li): min -2.65  max 2.44  rms 0.694  (n=5052)
+largest least-prime: p = 6299 at N = 4000002845098578118 (= H+2845098578118)
+top blocks by maxminp: 6299@H+2845098578118, 6073@H+402622391632, 5801@H+4860634996182, 5779@H+3014134832398, 5749@H+5174332835176, 5689@H+909801481126, 5669@H+345255502716, 5651@H+2135195262024
+Miller-Rabin bitmap comparisons (from STATUS lines): 163403456, mismatches 0: YES
+mean of group-max least prime (per 256 consecutive evens): 820.78

@@ -1,0 +1,4 @@
+cells: 780, cover log N in [42.8328, 100565.2681]; minimal log(LHS/RHS) = 4.4540 at cell 0 (La=42.8328)
+minimal bracket 1-eta over cells = 0.02067
+tail (log N >= 100000): bracket=0.03638  log(main*L^2)=-0.396  log(RHS*L^2)=-608.195  -> ok
+VERIFIED: T_4 holds for every even N >= 4*10^18 [assuming Dirichlet-GRH via Grenie-Molteni]

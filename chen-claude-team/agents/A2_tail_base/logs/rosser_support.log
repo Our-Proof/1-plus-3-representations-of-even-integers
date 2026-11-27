@@ -1,0 +1,2 @@
+T=1500000 p0=3 u=72/16 scale=64 mode=1 J=5909 : upper-sieve support count = 4.199001e+22
+T=1500000 p0=3 u=72/16 scale=256 mode=0 J=23636 : upper-sieve support count = 4.034839e+22

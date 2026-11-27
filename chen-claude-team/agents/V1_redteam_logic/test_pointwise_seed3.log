@@ -1,0 +1,57 @@
+N=8 Nb=8.0 k=3 y=7.39 lam=2.960 z1=7.24 blocks=[1, 2] a=[0, 0] |D|=4 |Q|=0 sumX=1.0000 good=0 cnt=2 viol=0
+N=32 Nb=32.0 k=5 y=5.29 lam=3.919 z1=4.46 blocks=[0, 0, 1] a=[0, 1, 0] |D|=2 |Q|=1 sumX=4.9659 good=4 cnt=9 viol=0
+N=64 Nb=64.0 k=4 y=8.54 lam=3.061 z1=8.30 blocks=[0, 1, 1, 1] a=[1, 1, 0, 0] |D|=6 |Q|=0 sumX=8.0000 good=8 cnt=17 viol=0
+N=64 Nb=128.0 k=3 y=3.56 lam=0.183 z1=3.46 blocks=[0, 0, 1] a=[3, 1, 3] |D|=2 |Q|=0 sumX=11.0000 good=10 cnt=17 viol=0
+N=512 Nb=512.0 k=4 y=8.54 lam=2.092 z1=3.91 blocks=[0, 0, 1] a=[2, 3, 3] |D|=2 |Q|=2 sumX=43.7344 good=46 cnt=94 viol=0
+N=1024 Nb=1024.1 k=2 y=38.29 lam=1.098 z1=13.13 blocks=[5] a=[2] |D|=32 |Q|=6 sumX=46.4512 good=48 cnt=109 viol=0
+N=2048 Nb=2048.0 k=4 y=8.05 lam=1.344 z1=4.44 blocks=[0, 1] a=[3, 0] |D|=2 |Q|=2 sumX=131.6828 good=152 cnt=298 viol=0
+N=4096 Nb=4096.0 k=1 y=120.57 lam=0.264 z1=24.48 blocks=[3, 2, 3] a=[1, 1, 3] |D|=256 |Q|=21 sumX=92.4024 good=102 cnt=106 viol=0
+N=2310 Nb=2310.0 k=1 y=180.71 lam=0.510 z1=19.14 blocks=[0, 1, 1, 1] a=[0, 0, 0, 0] |D|=4 |Q|=33 sumX=195.7474 good=226 cnt=228 viol=0
+N=4862 Nb=4862.0 k=5 y=8.42 lam=2.016 z1=7.31 blocks=[3] a=[1] |D|=8 |Q|=0 sumX=202.0000 good=200 cnt=640 viol=0
+N=4862 Nb=4862.5 k=3 y=15.50 lam=0.902 z1=4.26 blocks=[0, 0, 0, 1] a=[0, 0, 2, 0] |D|=2 |Q|=2 sumX=188.6184 good=316 cnt=553 viol=0
+N=4900 Nb=4900.0 k=5 y=13.83 lam=2.765 z1=9.44 blocks=[0, 0, 1] a=[1, 0, 0] |D|=2 |Q|=2 sumX=330.3907 good=331 cnt=647 viol=0
+N=686 Nb=686.0 k=5 y=5.75 lam=2.265 z1=3.39 blocks=[0, 0, 0, 1] a=[0, 1, 3, 1] |D|=2 |Q|=1 sumX=58.3317 good=58 cnt=122 viol=0
+N=3034 Nb=3034.0 k=3 y=17.72 lam=1.211 z1=6.25 blocks=[2] a=[1] |D|=4 |Q|=4 sumX=157.2681 good=167 cnt=367 viol=0
+N=6054 Nb=6054.6 k=4 y=6.52 lam=0.356 z1=3.50 blocks=[0, 0, 0] a=[0, 1, 2] |D|=1 |Q|=1 sumX=696.0084 good=779 cnt=786 viol=0
+N=9998 Nb=9998.0 k=4 y=21.37 lam=1.992 z1=9.19 blocks=[3] a=[0] |D|=4 |Q|=4 sumX=71.3884 good=380 cnt=1152 viol=0
+N=9998 Nb=9999.0 k=5 y=18.19 lam=2.825 z1=6.17 blocks=[2] a=[1] |D|=4 |Q|=4 sumX=441.9064 good=456 cnt=1208 viol=0
+N=1126 Nb=1463.8 k=5 y=12.97 lam=3.156 z1=7.64 blocks=[1, 1, 1] a=[2, 1, 2] |D|=8 |Q|=1 sumX=62.8775 good=61 cnt=185 viol=0
+N=3980 Nb=3980.0 k=4 y=16.34 lam=2.033 z1=12.98 blocks=[3] a=[1] |D|=8 |Q|=1 sumX=202.1538 good=202 cnt=531 viol=0
+N=3070 Nb=3991.0 k=3 y=11.78 lam=0.638 z1=5.49 blocks=[0, 1] a=[0, 2] |D|=2 |Q|=2 sumX=211.7263 good=224 cnt=395 viol=0
+N=2362 Nb=2362.2 k=4 y=5.13 lam=0.249 z1=3.04 blocks=[0, 0, 1] a=[3, 0, 0] |D|=2 |Q|=1 sumX=171.8518 good=177 cnt=333 viol=0
+N=4518 Nb=4518.0 k=3 y=27.83 lam=1.470 z1=3.18 blocks=[0, 0] a=[1, 3] |D|=1 |Q|=7 sumX=481.4263 good=594 cnt=594 viol=0
+N=116 Nb=116.0 k=4 y=9.95 lam=2.931 z1=6.92 blocks=[1, 0, 1] a=[0, 3, 3] |D|=4 |Q|=1 sumX=11.8433 good=12 cnt=28 viol=0
+N=4926 Nb=4926.5 k=1 y=97.78 lam=0.145 z1=38.05 blocks=[3, 7] a=[1, 0] |D|=57 |Q|=13 sumX=49.9845 good=230 cnt=234 viol=0
+N=60 Nb=120.0 k=5 y=5.90 lam=3.303 z1=3.32 blocks=[0, 0] a=[1, 2] |D|=1 |Q|=0 sumX=17.0000 good=13 cnt=13 viol=0
+N=6060 Nb=6060.6 k=4 y=17.79 lam=1.975 z1=10.39 blocks=[0, 0, 1, 0] a=[2, 0, 1, 2] |D|=2 |Q|=3 sumX=645.8770 good=653 cnt=786 viol=0
+N=502 Nb=652.6 k=3 y=8.72 lam=1.007 z1=8.27 blocks=[1, 1, 1] a=[1, 1, 1] |D|=8 |Q|=0 sumX=33.0000 good=32 cnt=83 viol=0
+N=52 Nb=52.0 k=3 y=7.76 lam=2.071 z1=6.75 blocks=[0, 2] a=[1, 1] |D|=4 |Q|=1 sumX=5.9516 good=6 cnt=13 viol=0
+N=12 Nb=12.0 k=2 y=6.46 lam=1.668 z1=4.31 blocks=[0, 0, 0, 0] a=[1, 1, 1, 1] |D|=1 |Q|=1 sumX=4.8352 good=2 cnt=2 viol=0
+N=830 Nb=830.0 k=3 y=7.55 lam=0.674 z1=4.63 blocks=[0, 1] a=[1, 0] |D|=2 |Q|=1 sumX=69.4582 good=70 cnt=131 viol=0
+N=272 Nb=272.0 k=2 y=14.24 lam=0.890 z1=11.24 blocks=[4] a=[1] |D|=15 |Q|=1 sumX=14.9226 good=14 cnt=41 viol=0
+N=2626 Nb=2626.0 k=4 y=7.06 lam=0.972 z1=6.22 blocks=[2] a=[0] |D|=3 |Q|=1 sumX=101.6618 good=146 cnt=362 viol=0
+N=314 Nb=314.0 k=4 y=10.65 lam=2.569 z1=6.36 blocks=[1, 1] a=[2, 0] |D|=4 |Q|=1 sumX=24.2410 good=23 cnt=61 viol=0
+N=3430 Nb=3430.3 k=4 y=6.97 lam=0.809 z1=6.19 blocks=[1] a=[1] |D|=2 |Q|=0 sumX=246.0000 good=244 cnt=466 viol=0
+N=5522 Nb=7178.6 k=3 y=17.01 lam=0.867 z1=4.61 blocks=[0, 0, 1] a=[0, 3, 1] |D|=2 |Q|=4 sumX=270.5776 good=347 cnt=604 viol=0
+N=4806 Nb=4806.5 k=4 y=23.69 lam=2.321 z1=15.47 blocks=[2, 2] a=[2, 2] |D|=16 |Q|=3 sumX=335.1139 good=334 cnt=643 viol=0
+N=100 Nb=100.0 k=4 y=5.27 lam=2.230 z1=3.39 blocks=[0, 0, 0, 1] a=[2, 3, 3, 3] |D|=2 |Q|=0 sumX=14.0000 good=12 cnt=23 viol=0
+N=598 Nb=598.0 k=1 y=60.55 lam=0.442 z1=40.71 blocks=[9] a=[0] |D|=10 |Q|=5 sumX=-26.4771 good=27 cnt=30 viol=0
+N=4836 Nb=6286.8 k=5 y=18.67 lam=3.012 z1=3.66 blocks=[0] a=[2] |D|=1 |Q|=4 sumX=600.5695 good=646 cnt=646 viol=0
+N=8520 Nb=17040.0 k=3 y=14.20 lam=0.328 z1=7.06 blocks=[1, 0] a=[3, 1] |D|=2 |Q|=2 sumX=849.6812 good=883 cnt=1052 viol=0
+N=7482 Nb=7482.0 k=3 y=26.08 lam=1.265 z1=13.60 blocks=[1, 0, 3, 0] a=[1, 0, 0, 1] |D|=8 |Q|=3 sumX=408.2361 good=480 cnt=906 viol=0
+N=1182 Nb=1182.0 k=3 y=10.46 lam=0.986 z1=7.52 blocks=[1, 0, 1] a=[1, 0, 1] |D|=4 |Q|=0 sumX=120.0000 good=118 cnt=188 viol=0
+N=20 Nb=26.0 k=2 y=12.75 lam=1.720 z1=11.84 blocks=[3] a=[1] |D|=8 |Q|=0 sumX=3.0000 good=2 cnt=5 viol=0
+N=26 Nb=26.0 k=1 y=15.33 lam=0.807 z1=13.63 blocks=[2, 0, 0, 2] a=[0, 1, 1, 0] |D|=5 |Q|=0 sumX=1.0000 good=2 cnt=4 viol=0
+N=4944 Nb=6427.2 k=4 y=14.00 lam=1.678 z1=8.63 blocks=[2, 0] a=[1, 0] |D|=4 |Q|=2 sumX=415.7485 good=416 cnt=656 viol=0
+N=238 Nb=476.0 k=4 y=3.98 lam=0.535 z1=3.72 blocks=[1] a=[1] |D|=2 |Q|=0 sumX=27.0000 good=25 cnt=48 viol=0
+N=60 Nb=60.0 k=2 y=4.77 lam=0.379 z1=3.62 blocks=[0] a=[3] |D|=1 |Q|=0 sumX=17.0000 good=13 cnt=13 viol=0
+N=3516 Nb=3516.0 k=4 y=8.41 lam=1.166 z1=5.97 blocks=[1, 0] a=[1, 0] |D|=2 |Q|=1 sumX=363.6021 good=366 cnt=487 viol=0
+N=18 Nb=18.0 k=3 y=3.85 lam=1.858 z1=3.84 blocks=[0, 0, 0, 0] a=[0, 0, 0, 1] |D|=1 |Q|=0 sumX=7.0000 good=4 cnt=4 viol=0
+N=696 Nb=696.0 k=1 y=73.37 lam=0.476 z1=37.71 blocks=[9] a=[2] |D|=382 |Q|=9 sumX=55.5799 good=55 cnt=60 viol=0
+N=586 Nb=1172.0 k=4 y=11.81 lam=2.138 z1=6.69 blocks=[2] a=[1] |D|=4 |Q|=2 sumX=41.0270 good=40 cnt=102 viol=0
+N=20 Nb=20.0 k=4 y=10.95 lam=3.748 z1=10.06 blocks=[0, 0, 1, 1] a=[0, 1, 1, 3] |D|=4 |Q|=0 sumX=3.0000 good=2 cnt=5 viol=0
+N=58 Nb=58.0 k=3 y=4.76 lam=1.397 z1=4.26 blocks=[0, 1] a=[2, 0] |D|=2 |Q|=0 sumX=10.0000 good=8 cnt=14 viol=0
+N=96 Nb=96.0 k=5 y=9.53 lam=3.976 z1=5.15 blocks=[1, 0] a=[3, 2] |D|=2 |Q|=1 sumX=18.8277 good=17 cnt=22 viol=0
+N=3614 Nb=7228.0 k=3 y=28.64 lam=1.351 z1=18.93 blocks=[1, 1, 3] a=[1, 0, 1] |D|=30 |Q|=2 sumX=132.7081 good=134 cnt=425 viol=0
+stats: {'configs': 1986, 'viol': 0, 'n_checked': 12683568, 'near_tie': 0, 'tight': 141951}
+RESULT: NO VIOLATION

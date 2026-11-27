@@ -1,0 +1,19 @@
+N=8 Nb=10.4 k=3 y=8.58 lam=2.911 z1=8.42 blocks=[2, 1] a=[3, 3] |D|=8 |Q|=0 sumX=1.0000 good=0 cnt=2 viol=0
+N=8 Nb=10.4 k=2 y=4.16 lam=1.357 z1=3.41 blocks=[1] a=[2] |D|=2 |Q|=0 sumX=2.0000 good=1 cnt=2 viol=0
+N=32 Nb=32.0 k=3 y=7.78 lam=2.311 z1=5.24 blocks=[0, 1, 1] a=[1, 3, 3] |D|=4 |Q|=1 sumX=4.0000 good=3 cnt=9 viol=0
+N=32 Nb=32.0 k=5 y=3.61 lam=3.303 z1=3.10 blocks=[0, 1] a=[0, 0] |D|=2 |Q|=0 sumX=5.0000 good=4 cnt=9 viol=0
+N=256 Nb=332.8 k=3 y=7.19 lam=1.057 z1=5.47 blocks=[0, 1, 1] a=[1, 1, 2] |D|=4 |Q|=1 sumX=21.9610 good=21 cnt=50 viol=0
+N=2048 Nb=2048.0 k=2 y=16.64 lam=0.289 z1=12.57 blocks=[1, 0, 1, 2] a=[1, 3, 0, 3] |D|=16 |Q|=1 sumX=79.3462 good=83 cnt=181 viol=0
+N=2310 Nb=2310.2 k=2 y=58.69 lam=1.098 z1=19.05 blocks=[3] a=[2] |D|=8 |Q|=8 sumX=266.0857 good=270 cnt=336 viol=0
+N=1334 Nb=1334.0 k=3 y=26.07 lam=1.793 z1=3.19 blocks=[0, 1] a=[0, 1] |D|=2 |Q|=6 sumX=88.7691 good=104 cnt=186 viol=0
+N=1334 Nb=1334.0 k=3 y=14.78 lam=1.328 z1=12.94 blocks=[2, 1, 1] a=[0, 1, 1] |D|=12 |Q|=1 sumX=59.6769 good=61 cnt=186 viol=0
+N=1334 Nb=2668.0 k=5 y=5.31 lam=1.272 z1=3.76 blocks=[0, 0, 0, 1] a=[1, 0, 0, 2] |D|=2 |Q|=1 sumX=105.1348 good=106 cnt=214 viol=0
+N=486 Nb=486.0 k=1 y=63.79 lam=0.511 z1=26.45 blocks=[0, 7] a=[1, 0] |D|=8 |Q|=9 sumX=17.8656 good=43 cnt=46 viol=0
+N=4900 Nb=9800.0 k=4 y=8.98 lam=0.814 z1=5.91 blocks=[0, 0, 1] a=[3, 0, 0] |D|=2 |Q|=0 sumX=333.0000 good=331 cnt=636 viol=0
+N=4900 Nb=4900.5 k=4 y=8.79 lam=1.090 z1=4.74 blocks=[0, 0, 0, 1] a=[0, 2, 3, 3] |D|=2 |Q|=0 sumX=333.0000 good=331 cnt=636 viol=0
+N=9998 Nb=19996.0 k=4 y=13.08 lam=1.148 z1=9.15 blocks=[0, 1, 0, 2] a=[1, 1, 1, 1] |D|=8 |Q|=2 sumX=378.2885 good=380 cnt=1152 viol=0
+N=9998 Nb=19996.0 k=2 y=39.88 lam=0.313 z1=10.69 blocks=[0, 1, 0, 2] a=[0, 3, 0, 1] |D|=8 |Q|=8 sumX=250.7477 good=329 cnt=632 viol=0
+N=58 Nb=58.0 k=3 y=5.89 lam=1.710 z1=3.30 blocks=[1] a=[3] |D|=2 |Q|=1 sumX=9.8378 good=8 cnt=14 viol=0
+N=3816 Nb=3816.0 k=4 y=10.95 lam=1.554 z1=5.23 blocks=[1] a=[3] |D|=2 |Q|=1 sumX=390.8601 good=397 cnt=525 viol=0
+stats: {'configs': 546, 'viol': 0, 'n_checked': 1989534, 'near_tie': 0, 'tight': 22429}
+RESULT: NO VIOLATION

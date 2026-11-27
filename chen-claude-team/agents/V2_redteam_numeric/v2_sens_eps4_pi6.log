@@ -1,0 +1,20 @@
+cells: 780 from E:/code/chen/chen-claude-team/agents/V2_redteam_numeric/../A5_pk_fullrange/cells_k4.json
+log(4e18) in [42.832826035012712931158310427234908872970827064038, 42.832826035012712931158310427234908872970827064039]
+first La = 42.8328  (log(4e18) - La = 0.000026035012712931158310427234908872970827064038)
+adjacent La(i+1)==Lb(i) mismatches: 0
+last Lb = 100565.26811786716
+coverage ok: True
+odd primes < 1e7: 664578 (pi(1e7)=664579)  sieve 0.4s
+table prefix sums at 878 snapshot points: 94.8s
+sum_{p<1e7} 1/p = 3.041449381279711
+cells checked: 780  passed: 780  failed: 0
+min margin log(LHS/RHS) = 4.453983 at cell 0 (La=42.8328);  A5 says 4.453983
+min 1-eta = 0.01419811 at cell 217 (La=371.12018515989195); A5 says 0.02067364
+max |margin - A5margin| = 4.162e+00 at cell 734 (mine 58.181049, A5 54.018614)
+max |margin_mirror - A5margin| = 4.162e+00 at cell 734
+max |brk - A5bracket| = 1.133e-02 at cell 257 (mine 0.0187838696, A5 0.0301157195)
+min (margin - A5margin) = -4.152e+00 ; min (brk - A5bracket) = -1.133e-02
+max relative width of LHS interval: 9.455e+01 ; max width of eta: 9.188e-01
+total time 98.9s
+VERDICT k=4: ALL CELLS PASS + COVERAGE OK
+exit=0

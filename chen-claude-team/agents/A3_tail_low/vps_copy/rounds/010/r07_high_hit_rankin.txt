@@ -1,0 +1,35 @@
+k 8 best bound, exponent (215730843887071, '1') s=1 215730843887071
+k 9 best bound, exponent (11646138304293, '5/4') s=1 22819883702420
+k 10 best bound, exponent (114134383714, '7/4') s=1 2146140523100
+k 11 best bound, exponent (90567244, '9/4') s=1 181310326188
+k 12 best bound, exponent (179, '4') s=1 13877680229
+max hits, last product, next product 12 3905707004975257109 261682369333342226303
+ideal H, e2, e3 1.0783242386705 0.5724807407279249 0.19959935639114323
+r,D 1 7 coeff ('1', '-1', '1', '-3/7') penalty ceil 647192531661213 needed triple ceil 2036207300145494 ideal ratio 1.0121006308451785 ideal margin floor -10433488011708
+r,D 1 8 coeff ('1', '-1', '1', '-3/8') penalty ceil 79869592958470 needed triple ceil 814232887435153 ideal ratio 0.40471597315711666 ideal margin floor 449111102756133
+r,D 1 9 coeff ('1', '-1', '1', '-1/3') penalty ceil 8584562092397 needed triple ceil 702156905766330 ideal ratio 0.3490083977341706 ideal margin floor 436568529672837
+r,D 1 10 coeff ('1', '-1', '1', '-3/10') penalty ceil 815896467843 needed triple ceil 754278787658519 ideal ratio 0.3749156762024057 ideal margin floor 377275112137897
+r,D 1 11 coeff ('1', '-1', '1', '-3/11') penalty ceil 69388401141 needed triple ceil 826969470179798 ideal ratio 0.411046715331426 ideal margin floor 323152643074103
+r,D 1 12 coeff ('1', '-1', '1', '-1/4') penalty ceil 0 needed triple ceil 901870959318852 ideal ratio 0.4482766400072993 ideal margin floor 277497883866497
+r,D 2 7 coeff ('1', '-5/7', '3/7', '-1/7') penalty ceil 154093459919337 needed triple ceil 1313587698757350 ideal ratio 0.652921212141703 ideal margin floor 99753542289641
+r,D 2 8 coeff ('1', '-17/24', '5/12', '-1/8') penalty ceil 19967398239618 needed triple ceil 396250288487647 ideal ratio 0.19695694388399226 ideal margin floor 201951525787149
+r,D 2 9 coeff ('1', '-19/27', '11/27', '-1/9') penalty ceil 2225627209140 needed triple ceil 258119370701682 ideal ratio 0.12829871393834294 ideal margin floor 194860347120351
+r,D 2 10 coeff ('1', '-7/10', '2/5', '-1/10') penalty ceil 217572391425 needed triple ceil 241842072982383 ideal ratio 0.1202080527915236 ideal margin floor 177002042180245
+r,D 2 11 coeff ('1', '-23/33', '13/33', '-1/11') penalty ceil 18924109403 needed triple ceil 241452137520273 ideal ratio 0.1200142346438516 ideal margin floor 160946396114960
+r,D 2 12 coeff ('1', '-25/36', '7/18', '-1/12') penalty ceil 0 needed triple ceil 242821595565564 ideal ratio 0.12069492631579277 ideal margin floor 147420074934939
+r,D 3 7 coeff ('1', '-4/7', '11/42', '-1/14') penalty ceil 51364486639779 needed triple ceil 9462832187407306 ideal ratio 4.703518362679803 ideal margin floor -532212120901605
+r,D 3 8 coeff ('1', '-9/16', '1/4', '-1/16') penalty ceil 7131213657007 needed triple ceil 10560534545937412 ideal ratio 5.249133364388704 ideal margin floor -534292003197036
+r,D 3 9 coeff ('1', '-5/9', '13/54', '-1/18') penalty ceil 834610203428 needed triple ceil 12164163864061917 ideal ratio 6.0462203036211015 ideal margin floor -564016742737616
+r,D 3 10 coeff ('1', '-11/20', '7/30', '-1/20') penalty ceil 84611485555 needed triple ceil 13853538863086213 ideal ratio 6.8859272932406705 ideal margin floor -592083818415069
+r,D 3 11 coeff ('1', '-6/11', '5/22', '-1/22') penalty ceil 7569643761 needed triple ceil 15554718918512780 ideal ratio 7.731502008131162 ideal margin floor -615584382896725
+r,D 3 12 coeff ('1', '-13/24', '2/9', '-1/24') penalty ceil 0 needed triple ceil 17257258139324952 ideal ratio 8.57775229870793 ideal margin floor -635224818522505
+rankin r,D 1 7 high count 215730843887071 penalty ceil 647192531661213 need triple 2036207300145494 ratio 1.0121006308451785 margin floor -10433488011708
+rankin r,D 1 8 high count 11646138304293 penalty ceil 40761484065026 need triple 709944597052636 ratio 0.352879284192114 margin floor 488219211649577
+rankin r,D 1 9 high count 114134383714 penalty ceil 456537534856 need triple 677772832093707 ratio 0.3368882485013922 margin floor 444696554230378
+rankin r,D 1 10 high count 90567244 penalty ceil 407552598 need triple 751560491274370 ratio 0.373564541922009 margin floor 378090601053141
+rankin r,D 1 11 high count 2 penalty ceil 10 need triple 826715046042318 ratio 0.41092025334004256 margin floor 323222031475234
+rankin r,D 2 7 high count 215730843887071 penalty ceil 154093459919337 need triple 1313587698757351 ratio 0.6529212121417031 margin floor 99753542289641
+rankin r,D 2 8 high count 11646138304293 penalty ceil 10190371016257 need triple 318034070700760 ratio 0.1580794271602403 margin floor 211728553010510
+rankin r,D 2 9 high count 114134383714 penalty ceil 118361583111 need triple 239153980067420 ratio 0.11887193120173753 margin floor 196967612746380
+rankin r,D 2 10 high count 90567244 penalty ceil 108680693 need triple 239667435875065 ratio 0.11912714536720627 margin floor 177219505890977
+rankin r,D 2 11 high count 2 penalty ceil 3 need triple 241243972316880 ratio 0.11991076574181059 margin floor 160965320224360

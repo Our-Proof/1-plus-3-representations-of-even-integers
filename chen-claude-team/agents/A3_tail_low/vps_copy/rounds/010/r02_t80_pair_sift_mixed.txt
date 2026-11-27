@@ -1,0 +1,18 @@
+radius, support, density cap, additive cap 2000 376 0.014948719027493462 1328516
+radius, support, density cap, additive cap 5000 945 0.013003294830541736 7303865
+radius, support, density cap, additive cap 10000 1889 0.012026582375015589 21782628
+radius, support, density cap, additive cap 20000 3775 0.011124974535492937 74825387
+radius, support, density cap, additive cap 40000 7542 0.010300894663427188 274842779
+radius, support, density cap, additive cap 80000 15094 0.009543844723422488 1047773680
+radius, support, density cap, additive cap 120000 22638 0.00914938477641329 2236679475
+radius, support, density cap, additive cap 200000 37729 0.008700760069767624 5715150042
+radius, support, density cap, additive cap 300000 56599 0.008377840681503256 11947195705
+radius, support, density cap, additive cap 500000 94331 0.008004080927539549 30326839560
+radius, support, density cap, additive cap 800000 150931 0.007687217001595781 71937768983
+radius, support, density cap, additive cap 1200000 226397 0.007430999403006681 152676563497
+radius, support, density cap, additive cap 1600000 301857 0.00725799564559797 261262108910
+radius, support, density cap, additive cap 2000000 377320 0.007128555896685615 396787941389
+radius, support, density cap, additive cap 3000000 565973 0.006903901045512288 848287905170
+radius, support, density cap, additive cap 4000000 754635 0.0067525376845864364 1453641748868
+best delta, epsilon, log cap, chosen radius, population cap, cumulative debit (Fraction(9, 50), Fraction(521, 100000), Fraction(42609683, 1000000), 4000000, 4759998586186422, Fraction(245971406973558908763, 500000))
+lower 4769543485441859 gain 14158826633739 over ideal void ceiling 12581203405025

@@ -1,0 +1,6 @@
+den, qmax, cmax, grid sizes, nonzero boxes 128 28281443 159936019194 1113 2224 412114 of 412484
+unfiltered triple lower 35782875855120323 relative to M 3.5500631922014225
+ideal wheel lower ratio relative to M 0.9152506667394292
+3 then first order ideal lower ratio vs M 0.7100126384402845
+3,5 then first order ideal lower ratio vs M 0.8653279030990968
+3,5,7 then first order ideal lower ratio vs M 0.9060057105097381

@@ -1,0 +1,5 @@
+Part A: primes <= 10000000: 664579;  min (upper margin)*log^2 x = 0.0361 (x>=286), min (lower margin)*log^2 x = 0.5023, min RS-b margin/(x/log^2 x) = 0.2239;  violations: 0
+   primes p < 420 at which the UPPER bound fails (expect all < 286): [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 103, 107, 109, 113, 139, 181, 197, 199, 283]
+   (2.1)/(B7) on 4000 random intervals: violations 0; max |sum - main|/eps = 0.7741; max (B7 excess)/(allowed) = 0.0906
+Part B: odd moduli tested: 145, x-grid up to 2000000: max |pi(x;m,a)-Li/phi|/E(x,m) = 0.2846 at (m,x)=(1, 562); violations: 0
+RESULT: NO VIOLATION

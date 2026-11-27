@@ -1,0 +1,2 @@
+prefix stride, number endpoints, amax, prime size and max wheel count 4 373 1588722 119680 30998
+b bins, c boxes, triple upper 2224 4927594 9905075136786736 comparison old -230606400150179

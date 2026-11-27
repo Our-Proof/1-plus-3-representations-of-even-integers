@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Vp}{V^{+}}
+\newcommand{\Vm}{V^{-}}
+
+\title{Under GRH for Dirichlet $L$-functions, every even number is\\ the sum of a prime and a product of at most four primes}
+\author{The Claude research team\thanks{This paper was produced by a multi-agent team of Anthropic's Claude models and checked by two independent red-team members within the team. \textbf{It has not been peer reviewed.} All numerical certificates and verification programs accompany the paper; see Appendix~A.}}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions, we prove that for every even $N\ge4$ there is a prime $p$ with $m=N-p\ge2$ and $\Omega(m)\le4$, where $\Omega$ counts prime factors with multiplicity. The best previous explicit result valid for all even numbers under the same hypothesis is $\Omega(m)\le31$, due to Johnston and Starichkova. The proof has three ranges. For $N\le4\times10^{18}$ we quote the published verification of the binary Goldbach conjecture. The range $42.83\le\log N\le100565$ is covered by 780 closed intervals; on each we use a weighted sieve with fixed parameters, and a single numerical inequality guarantees the conclusion. The range $\log N\ge10^5$ is handled by one scale-invariant inequality together with a monotonicity argument. The sieve itself is elementary: Bonferroni truncation on blocks of small primes, Richert-type logarithmic weights on medium primes, and a Weierstrass-type product inequality combining them into a lower-bound sieve. GRH enters only through the explicit Chebotarev density theorem of Grenié and Molteni, specialised to cyclotomic fields. All numerical inequalities have been verified by two independent implementations, one of them using 50-digit decimal interval arithmetic with outward rounding.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+
+Chen's theorem states that every sufficiently large even $N$ can be written as $N=p+m$ with $p$ prime and $m$ either a prime or a product of two primes. The best unconditional explicit form is $N>\exp(\exp(32.7))$, due to Bordignon, Johnston and Starichkova~\cite{BJS}; under GRH, the journal version of Bordignon and Starichkova~\cite{BS} gives $N>\exp(\exp(14))$. On the other hand, the binary Goldbach conjecture has been verified up to $4\times10^{18}$~\cite{OHP}. The gap between the two is enormous, so for \emph{all} even numbers one has to allow more prime factors in $m$. Johnston and Starichkova~\cite{JS} proved that every even $N\ge4$ is the sum of a prime and a product of at most $395$ primes; under GRH, $395$ can be replaced by $31$.
+
+In this paper we reduce $31$ to $4$ under GRH.
+
+\begin{theorem}\label{thm:main}
+Assume GRH (including RH) for all Dirichlet $L$-functions. Then for every even $N\ge4$ there is a prime $p$ such that
+\[
+  m=N-p\ge2\qquad\text{and}\qquad\Omega(m)\le4 .
+\]
+\end{theorem}
+
+The same method gives $\Omega(m)\le5$ with much larger margins; see Section~\ref{sec:numerics}.
+
+\paragraph{On the hypothesis.} What we actually use is that, for every odd $m\ge1$, the Dedekind zeta function of the cyclotomic field $\Q(\zeta_m)$ satisfies the Riemann Hypothesis. Since $\zeta_{\Q(\zeta_m)}(s)$ is the product of the primitive $L$-functions induced by all Dirichlet characters modulo $m$, this is equivalent to GRH for Dirichlet $L$-functions. On 20 November 2026, Alpöge released a Lean~4 formalisation claiming proofs of RH and of GRH for all Dirichlet $L$-functions. Sutherland~\cite{Suth} and Rubinstein carried out independent kernel checks, but at the time of writing there is no peer-reviewed paper. The result of this paper should therefore be read as conditional on Dirichlet-GRH.
+
+\paragraph{Method and difficulty.} The classical Chen argument needs a level of distribution close to $1/2$ and relies on the switching principle to handle complements with three large prime factors; no method is currently known for making it explicit down to $\log N\approx43$ (we quantify this in the team's reports). Our target is weaker ($\Omega\le4$), so we avoid switching altogether and use only a lower-bound sieve with Richert weights. The difficulty then becomes controlling the main term uniformly in $N$, since the small prime factors of $N$ change the set of primes being sifted. We resolve this with Lemma~\ref{lem:Vplus} (monotonicity of truncated inclusion--exclusion under passing to subsets). For small $\log N$ the sieve is shallow (the first interval uses exact inclusion--exclusion over $3,5,7$ and a first-order truncation over $11$ to $23$), and the GRH error terms are actually easy to control; the real bottleneck is the limiting value of the main-term bracket as $N\to\infty$, see Section~\ref{sec:tail}.
+
+\paragraph{Outline.} Section~\ref{sec:inputs} lists the external inputs. Section~\ref{sec:comb} proves five combinatorial lemmas. Section~\ref{sec:sieve} builds the sieve and derives the basic lower bound (Proposition~\ref{prop:basic}). Section~\ref{sec:cells} treats the middle range, Section~\ref{sec:tail} the tail, Section~\ref{sec:numerics} reports the numerical verification, and Section~\ref{sec:disc} discusses the obstruction to $\Omega\le3$ and the limitations of this work.
+
+%======================================================================
+\section{Notation and external inputs}\label{sec:inputs}
+
+Throughout, $N$ is even and $L=\log N$. For an odd prime $q$ write $g(q)=1/(q-1)$. For a finite set $B$ of odd primes, $e_j(B)$ denotes the $j$-th elementary symmetric polynomial in $\{g(q):q\in B\}$ (with $e_0=1$), and
+\[
+V(B)=\prod_{q\in B}(1-g(q)),\qquad
+\Vp_{2a}(B)=\sum_{j\le2a}(-1)^je_j(B),\qquad
+\Vm_{2a-1}(B)=\sum_{j\le2a-1}(-1)^je_j(B).
+\]
+$\pi(x;m,a)$ is the number of primes $\le x$ congruent to $a$ modulo $m$, and $\Li(x)=\int_2^xdt/\log t$. For odd $m$ put
+\[
+\ell(m)=\log m-\sum_{p\mid m}\frac{\log p}{p-1}.
+\]
+Always $0\le\ell(m)\le\log m$, and $\ell(q^jd)\le j\log q+\ell(d)$ for a prime $q\nmid d$. Further let
+\[
+c_0(L)=\frac{L}{8\pi}+\frac1{4\pi}+\frac6L,\qquad c_1(L)=\frac1{2\pi}+\frac3L .
+\]
+
+\paragraph{E1 (explicit Chebotarev theorem under GRH).} Grenié and Molteni~\cite[Cor.~1.2]{GM}: let $\mathbb L/\mathbb K$ be Galois, $C$ a conjugacy class of the Galois group $G$, and assume RH for $\zeta_{\mathbb L}$. Then for all $x\ge2$,
+\[
+\Bigl|\frac{|G|}{|C|}\pi_C(x)-\Li(x)\Bigr|\le\sqrt x\Bigl[\Bigl(\frac1{2\pi}+\frac3{\log x}\Bigr)\log\Delta_{\mathbb L}+\Bigl(\frac{\log x}{8\pi}+\frac1{4\pi}+\frac6{\log x}\Bigr)n_{\mathbb L}\Bigr],
+\]
+where $\pi_C(x)$ counts prime ideals of $\mathbb K$ of norm at most $x$, unramified in $\mathbb L$, with Artin symbol in $C$.
+
+Take $\mathbb K=\Q$, $\mathbb L=\Q(\zeta_m)$ ($m$ odd, $m\ge3$), $\gcd(a,m)=1$ and $C=\{\sigma_a\}$. Then $|G|=n_{\mathbb L}=\varphi(m)$ and $|C|=1$; the ramified primes are exactly $p\mid m$; and $\mathrm{Frob}_p=\sigma_a$ if and only if $p\equiv a\pmod m$, so $\pi_C(x)=\pi(x;m,a)$. The discriminant of the cyclotomic field is $\Delta=m^{\varphi(m)}/\prod_{p\mid m}p^{\varphi(m)/(p-1)}$, i.e.\ $\log\Delta_{\mathbb L}=\varphi(m)\ell(m)$. Dividing by $\varphi(m)$ gives:
+
+\begin{lemma}\label{lem:A}
+Under Dirichlet-GRH, for odd $m\ge1$, $\gcd(a,m)=1$ and $x\ge4\times10^{18}$,
+\[
+\Bigl|\pi(x;m,a)-\frac{\Li(x)}{\varphi(m)}\Bigr|\le E(x,m):=\sqrt x\,\bigl[c_1(\log x)\,\ell(m)+c_0(\log x)\bigr].
+\]
+\end{lemma}
+
+\begin{remark}
+(i) The Hecke $L$-functions $L(s,\chi,\mathbb L/E)$ appearing in the proof of Grenié--Molteni (with $E$ the fixed field of a cyclic subgroup) all divide $\zeta_{\mathbb L}$, so Dirichlet-GRH suffices. (ii) The lemma places no restriction on the size of $m$; both sides remain valid for $m\ge x$. (iii) For $m=1$ ($\mathbb L=\Q$), the written proof in Section~6 of~\cite{GM} uses $n_{\mathbb L}\ge2$ in two places; for $x\ge4\times10^{18}$ these two steps also hold with $n_{\mathbb L}=1$, and we use this case only at such $x$. This is why the lemma is restricted to $x\ge4\times10^{18}$. (iv) The lemma agrees algebraically with the specialisation of the same corollary in~\cite{JS}.
+\end{remark}
+
+\paragraph{E2 (explicit prime estimates).} Dusart~\cite[Theorem ``Rosser:th:InvP'' and eq.~(pi\_ordre1)]{Dusart}: let $B_M$ be the Mertens constant. For $x>1$,
+\[
+-\Bigl(\frac1{10\log^2x}+\frac4{15\log^3x}\Bigr)\le\sum_{p\le x}\frac1p-\log\log x-B_M ;
+\]
+for $x\ge10372$ the same expression is $\le\frac1{10\log^2x}+\frac4{15\log^3x}$; and for $x>1$, $\pi(x)\le\frac x{\log x}\bigl(1+\frac{1.2762}{\log x}\bigr)$.
+
+E2 is used only for primes $x\ge W:=10^7$ (all quantities below $W$ are computed exactly from a table of primes). When $\log x\ge2/3$ we have $\frac1{10\log^2x}+\frac4{15\log^3x}\le\frac1{2\log^2x}$, so for $W\le a<b$ (with the sum taken up to the left limit at $b$)
+\begin{equation}\label{eq:RS}
+\Bigl|\sum_{a\le q<b}\frac1q-\log\frac{\log b}{\log a}\Bigr|\le\varepsilon(a,b):=\frac1{2\log^2a}+\frac1{2\log^2b},
+\qquad
+\pi(x)<\frac x{\log x}\Bigl(1+\frac3{2\log x}\Bigr).
+\end{equation}
+These are exactly the forms of Theorems~5 and~1 of Rosser--Schoenfeld~\cite{RS}; we cite instead a source whose text we could read and whose conclusions are stronger.
+
+\paragraph{E3 (binary Goldbach verification).} Oliveira e Silva, Herzog and Pardi~\cite{OHP}: every even $4\le N\le4\times10^{18}$ is the sum of two primes.
+
+%======================================================================
+\section{Combinatorial lemmas}\label{sec:comb}
+
+The lemmas in this section are elementary and independent of GRH.
+
+\begin{lemma}[Bonferroni]\label{lem:bonf}
+For integers $m\ge0$, $J\ge0$: $\sum_{j\le J}(-1)^j\binom mj=(-1)^J\binom{m-1}J$ if $m\ge1$, and $=1$ if $m=0$. Hence for a positive integer $n$, a finite set of primes $B$ and an integer $a\ge0$, writing $\nu_B(n)=\#\{q\in B:q\mid n\}$ and $P(B)=\prod_{q\in B}q$,
+\[
+x_B(n):=\sum_{\substack{d\mid P(B),\ d\mid n\\ \nu(d)\le2a+1}}\mu(d)\ \le\ \one[\nu_B(n)=0]\ \le\ y_B(n):=\sum_{\substack{d\mid P(B),\ d\mid n\\ \nu(d)\le2a}}\mu(d),
+\]
+with $y_B(n)\ge0$ and $y_B(n)-x_B(n)=\#\{d\mid P(B):d\mid n,\ \nu(d)=2a+1\}\ge0$.
+\end{lemma}
+\begin{proof}
+The identity follows by induction on $J$ using Pascal's rule. Let $m=\nu_B(n)$. If $m\ge1$ then $x_B(n)=-\binom{m-1}{2a+1}\le0$ and $y_B(n)=\binom{m-1}{2a}\ge0$; if $m=0$ both equal $1$.
+\end{proof}
+
+Taking expectations under the product measure (each $q$ ``divides'' independently with probability $g(q)$), the pointwise bound $|\one[m=0]-\sum_{j\le J}(-1)^j\binom mj|=\binom{m-1}J\one[m\ge1]\le\binom m{J+1}$ gives
+\begin{equation}\label{eq:bonfV}
+\Vm_{2a-1}(B)\le V(B)\le\Vp_{2a}(B),\qquad\Bigl|V(B)-\sum_{j\le J}(-1)^je_j(B)\Bigr|\le e_{J+1}(B).
+\end{equation}
+
+\begin{lemma}[Combining products]\label{lem:weier}
+Let $0\le\delta_i\le y_i$ and $x_i\le\delta_i$ be real ($i=1,\dots,r$). Then
+\[
+\prod_i\delta_i\ \ge\ \prod_iy_i-\sum_i(y_i-x_i)\prod_{j\ne i}y_j .
+\]
+\end{lemma}
+\begin{proof}
+First assume $x_i=\delta_i$ and induct on $r$:
+\[
+\prod_{i\le r}\delta_i=\delta_r\prod_{i<r}\delta_i\ge\delta_r\Bigl[\prod_{i<r}y_i-\sum_{i<r}(y_i-\delta_i)\prod_{\substack{j<r\\ j\ne i}}y_j\Bigr]
+\ge\delta_r\prod_{i<r}y_i-y_r\sum_{i<r}(y_i-\delta_i)\prod_{\substack{j<r\\ j\ne i}}y_j ,
+\]
+since the subtracted sum in brackets is non-negative and $\delta_r\le y_r$; then write $\delta_r\prod_{i<r}y_i=\prod_{i\le r}y_i-(y_r-\delta_r)\prod_{i<r}y_i$. The general case follows from $y_i-\delta_i\le y_i-x_i$ and $\prod_{j\ne i}y_j\ge0$.
+\end{proof}
+
+\begin{lemma}[Uniform lower bound for truncated inclusion--exclusion over subsets]\label{lem:Vplus}
+Let $B$ be a finite set of odd primes and $a\ge1$. If $e_{2a}(B)\le V(B)$, then $\Vp_{2a}(S)\ge\Vp_{2a}(B)$ for every $S\subseteq B$. Unconditionally, $\Vp_{2a}(S)\ge V(S)\ge V(B)>0$; and $\Vp_0(S)=1$ when $a=0$.
+\end{lemma}
+\begin{proof}
+From $e_j(S\cup\{q\})=e_j(S)+g(q)e_{j-1}(S)$ we get $\Vp_{2a}(S\cup\{q\})=\Vp_{2a}(S)-g(q)\Vm_{2a-1}(S)$. For any $S\subseteq B$, by~\eqref{eq:bonfV},
+$\Vm_{2a-1}(S)\ge V(S)-e_{2a}(S)\ge V(B)-e_{2a}(B)\ge0$. Hence $\Vp_{2a}$ does not increase as the primes of $B\setminus S$ are added to $S$ one at a time. The remaining assertions follow from~\eqref{eq:bonfV} and $V(S)\ge V(B)$.
+\end{proof}
+
+The condition $e_{2a}(B)\le V(B)$ cannot be dropped: in exhaustive tests on random blocks of primes, most examples violating it do exhibit $\Vp_{2a}(S)<\Vp_{2a}(B)$.
+
+\begin{lemma}[Bounds for $e_j$]\label{lem:ej}
+Let $\Lambda=e_1(B)$ and $s_2=\sum_{q\in B}g(q)^2$. Then $e_j(B)\le\Lambda^j/j!$, and for $j\ge2$, $e_j(B)\ge\Lambda^j/j!-s_2\Lambda^{j-2}/(2\,(j-2)!)$.
+\end{lemma}
+\begin{proof}
+$\Lambda^j$ is the sum of the products over all ordered $j$-tuples; tuples with distinct indices contribute $j!\,e_j$, and those with some pair of equal indices contribute at most $\binom j2s_2\Lambda^{j-2}$.
+\end{proof}
+
+\begin{lemma}[Weighted block]\label{lem:weight}
+Let $y>1$, $\lambda>0$, an integer $k\ge1$, and $N_b$ with $k+1-\log N_b/\log y\ge\lambda$. Let $\cQ$ be a set of primes and $w(q)=1-\log q/\log y$. For a positive integer $n$ define
+\[
+x_{\rm top}(n)=1-\frac1\lambda\sum_{\substack{q\in\cQ\\ q<y}}\ \sum_{j\ge1,\ q^j\mid n}w(q).
+\]
+Then $x_{\rm top}(n)\le1$. If $1\le n<N_b$, all prime factors of $n$ lie in $\cQ$, and $x_{\rm top}(n)>0$, then $\Omega(n)\le k$.
+\end{lemma}
+\begin{proof}
+For $q<y$ we have $w(q)>0$, so $x_{\rm top}\le1$. If all prime factors of $n$ lie in $\cQ$, then
+$\sum_{q\in\cQ,q<y}v_q(n)w(q)\ge\sum_{q\mid n}v_q(n)(1-\log q/\log y)=\Omega(n)-\log n/\log y$ (the terms with $q\ge y$ are non-positive). Thus $x_{\rm top}(n)>0$ gives $\Omega(n)<\lambda+\log n/\log y<\lambda+\log N_b/\log y\le k+1$.
+\end{proof}
+
+%======================================================================
+\section{The sieve and the basic lower bound}\label{sec:sieve}
+
+\paragraph{Parameters.} An integer $k$; reals $3<z_1<y$; $N_b\ge N$; $\lambda:=k+1-\log N_b/\log y>0$; break points $z_1=b_2>b_3>\dots>b_{r+1}=3$ (the last one \emph{exactly} $3$) and integers $a_i\ge0$ ($i=2,\dots,r$); an integer $Q_2\ge0$. Let
+\begin{itemize}[nosep]
+\item the lower blocks be $B_i=\{$odd primes $q:b_{i+1}\le q<b_i\}$ ($i=2,\dots,r$); they partition the odd primes $q<z_1$;
+\item the weighted block be $\cQ_0=\{$primes $q:z_1\le q<y\}$, with $w(q)=1-\log q/\log y\in(0,1)$;
+\item $G=\{(q,1):q\in\cQ_0\}\cup\{(q,2):q\in\cQ_0,\ q\le\min(Q_2,W-1)\}$, the prime powers treated with GRH.
+\end{itemize}
+
+\paragraph{For a given $N\le N_b$.} Let $S_i=\{q\in B_i:q\nmid N\}$, $\cQ=\{q\in\cQ_0:q\nmid N\}$ and $P_i=\prod_{q\in S_i}q$. For a positive integer $n$, let $x_i(n),y_i(n)$ be the functions of Lemma~\ref{lem:bonf} for $(S_i,a_i)$, let $x_{\rm top}(n)$ be the function of Lemma~\ref{lem:weight} for $\cQ$, and define
+\[
+X(n)=x_{\rm top}(n)\prod_{i\ge2}y_i(n)-\sum_{i\ge2}\bigl(y_i(n)-x_i(n)\bigr)\prod_{j\ge2,\ j\ne i}y_j(n).
+\]
+
+\begin{proposition}\label{prop:pointwise}
+For every positive integer $n$, $X(n)\le\one[{\rm good}(n)]$, where ${\rm good}(n)$ means that $n$ is divisible by no $q\in\bigcup_iS_i$ and $x_{\rm top}(n)>0$.
+\end{proposition}
+\begin{proof}
+Take $\delta_i=\one[\nu_{S_i}(n)=0]$ ($i\ge2$), $\delta_1=\one[x_{\rm top}(n)>0]$, $y_1=1$ and $x_1=x_{\rm top}(n)$. By Lemmas~\ref{lem:bonf} and~\ref{lem:weight}, $x_i\le\delta_i\le y_i$ and $\delta_i\ge0$. Lemma~\ref{lem:weier} gives $\prod\delta_i\ge X(n)$.
+\end{proof}
+
+\begin{proposition}\label{prop:good}
+Let $p$ be a prime with $p\le N$, $p\nmid N$, $n:=N-p\ne1$, and ${\rm good}(n)$. Then $n\ge2$ and $\Omega(n)\le k$.
+\end{proposition}
+\begin{proof}
+$N\ge4$ is even and not prime, so $1\le n<N$, and $n\ne1$ gives $n\ge2$. Since $\gcd(n,N)=\gcd(p,N)=1$, $n$ is odd and has no prime factor dividing $N$; ${\rm good}(n)$ says $n$ has no odd prime factor below $z_1$ not dividing $N$. Hence every prime factor of $n$ is $\ge z_1$ and does not divide $N$. Applying Lemma~\ref{lem:weight} to the set $\{q\ge z_1:q\nmid N\}$ (whose part below $y$ is exactly $\cQ$) with $n<N\le N_b$ gives $\Omega(n)\le k$.
+\end{proof}
+
+Hence, discarding the at most $\omega(N)$ primes $p$ dividing $N$ and possibly $p=N-1$ (for which we only use $\one[{\rm good}]\le1$),
+\begin{equation}\label{eq:count}
+\#\{p\le N:\ p\nmid N,\ N-p\ge2,\ \Omega(N-p)\le k\}\ \ge\ \sum_{p\le N}X(N-p)-\log_2N-1 .
+\end{equation}
+
+\paragraph{Expansion.} Let $\cD_0=\{d=\prod_{i\ge2}d_i:\ d_i\mid P_i,\ \nu(d_i)\le2a_i\}$, $\cD_i=\{d:\nu(d_i)=2a_i+1,\ \nu(d_j)\le2a_j\ (j\ne i)\}$ and $\cD=\cD_0\sqcup\bigsqcup_i\cD_i$. By the expansion in Lemma~\ref{lem:bonf},
+\begin{equation}\label{eq:expand}
+X(n)=\sum_{d\in\cD,\ d\mid n}\mu(d)-\frac1\lambda\sum_{q\in\cQ}\sum_{j\ge1}w(q)\sum_{\substack{d\in\cD_0\\ q^jd\mid n}}\mu(d),
+\end{equation}
+using $\prod_iy_i(n)=\sum_{d\in\cD_0,d\mid n}\mu(d)$ and $-(y_i-x_i)\prod_{j\ne i}y_j=\sum_{d\in\cD_i,d\mid n}\mu(d)$ (as $\nu(d_i)$ is odd). Every modulus $m$ that occurs ($m=d$ or $q^jd$) is odd and coprime to $N$, so $\sum_{p\le N}\one[m\mid N-p]=\pi(N;m,N)$, which vanishes for $m\ge N$.
+
+\paragraph{Main term.} For the terms with $(q,j)\in G$ and $d\in\cD$ we apply Lemma~\ref{lem:A}: $\pi(N;m,N)=\Li(N)/\varphi(m)+r_m$ with $|r_m|\le E(N,m)$. Using $\sum_{d\in\cD_0}\mu(d)/\varphi(d)=\prod_{i\ge2}\Vp_{2a_i}(S_i)=:\Vp>0$, $\sum_{d\in\cD_i}\mu(d)/\varphi(d)=-e_{2a_i+1}(S_i)\prod_{j\ne i}\Vp_{2a_j}(S_j)$ and $\varphi(q^jd)=q^{j-1}(q-1)\varphi(d)$, the main term equals
+\[
+\Li(N)\,\Vp\,\Bigl[1-\sum_{i\ge2}\frac{e_{2a_i+1}(S_i)}{\Vp_{2a_i}(S_i)}-\frac1\lambda\sum_{\substack{(q,j)\in G\\ q\in\cQ}}\frac{w(q)}{q^{j-1}(q-1)}\Bigr].
+\]
+
+\paragraph{Uniformity in $N$.} For each block choose $V^{\rm lb}_i>0$ with $\Vp_{2a_i}(S)\ge V^{\rm lb}_i$ for all $S\subseteq B_i$. By Lemma~\ref{lem:Vplus} one may take $V^{\rm lb}_i=1$ if $a_i=0$, $V(B_i)$ in general, and $\max(V(B_i),\Vp_{2a_i}(B_i))$ if $e_{2a_i}(B_i)\le V(B_i)$. Moreover $e_j(S_i)\le e_j(B_i)$ and $\sum_{j\ge1}1/(q^{j-1}(q-1))=q/(q-1)^2$. Put
+\[
+A_1=\sum_{q\in\cQ_0}\frac{w(q)\,q}{(q-1)^2},\qquad
+\eta=\frac{A_1}\lambda+\sum_{i\ge2}\frac{e_{2a_i+1}(B_i)}{V^{\rm lb}_i},\qquad
+V^{\rm lb}=\prod_{i\ge2}V^{\rm lb}_i .
+\]
+If $\eta<1$, the bracket is $\ge1-\eta>0$ and $\Vp\ge V^{\rm lb}>0$, so the main term is $\ge\Li(N)\,V^{\rm lb}(1-\eta)$. Neither $\eta$ nor $V^{\rm lb}$ depends on $N$.
+
+\paragraph{GRH error term.} Bounding over the full sets of primes (independently of $N$), the error is at most $\sqrt N\,[c_0(L)\cT+c_1(L)\cW]$, where
+\[
+\cT=\#\cD^*+\frac{C_1+C_2}\lambda T_0,\qquad
+\cW=\sum_{d\in\cD^*}\ell(d)+\frac1\lambda\bigl[(C_1+C_2)W_0+(WL_1+WL_2)T_0\bigr];
+\]
+here $\cD^*,\cD_0^*$ are obtained by replacing $S_i$ with $B_i$, $T_0=\#\cD_0^*$, $W_0=\sum_{d\in\cD_0^*}\ell(d)$; $C_1=\sum_{q\in\cQ_0}w(q)$, $WL_1=\sum_{q\in\cQ_0}w(q)\log q$; and $C_2$, $WL_2/2$ are the same sums over $(q,2)\in G$. We used $\ell(q^jd)\le j\log q+\ell(d)$.
+
+\paragraph{Trivial part.} For $(q,j)\notin G$ ($j\ge2$) we use $\pi(N;m,N)\le N/m$ and keep only the $d$ with $\mu(d)=+1$:
+\[
+-\frac1\lambda w(q)\sum_{d\in\cD_0}\mu(d)\pi(N;q^jd,N)\ \ge\ -\frac N\lambda w(q)q^{-j}\sum_{d\in\cD_0}\frac1d\ \ge\ -\frac N\lambda w(q)q^{-j}\exp\Bigl(\sum_{3\le q'<z_1}\frac1{q'}\Bigr).
+\]
+Let ${\rm Triv}=\sum_{(q,j)\notin G,\ q\in\cQ_0,\ j\ge2}w(q)q^{-j}$ and $\mathsf B=\lambda^{-1}\exp(\sum_{3\le q'<z_1}1/q')\,{\rm Triv}$.
+
+\begin{proposition}[Basic lower bound]\label{prop:basic}
+If $\eta<1$, then for every even $N\le N_b$ with $N\ge4\times10^{18}$,
+\begin{equation}\label{eq:basic}
+\sum_{p\le N}X(N-p)\ \ge\ \Li(N)\,V^{\rm lb}(1-\eta)-N\,\mathsf B-\sqrt N\,\bigl[c_0(L)\cT+c_1(L)\cW\bigr].
+\end{equation}
+\end{proposition}
+
+%======================================================================
+\section{The middle range: 780 closed intervals}\label{sec:cells}
+
+Given $L_a\le L_b$ and the parameters of the previous section, take $N_b=e^{L_b}$. For $L_a\le\log N\le L_b$:
+\begin{itemize}[nosep]
+\item from $\Li(x)=x/\log x-2/\log2+\int_2^xdt/\log^2t$ and $\int_2^xdt/\log^2t\ge(x-2)/\log^2x$ we get $\Li(N)\ge N(1/L+1/L^2)-3$ whenever $\log x\ge4.18$, hence $\Li(N)/N\ge1/L_b+1/L_b^2-3e^{-L_a}$;
+\item $c_0(L)e^{-L/2}$, $c_1(L)e^{-L/2}$ and $(L/\log2+1)e^{-L}$ are decreasing for $L\ge42$.
+\end{itemize}
+By~\eqref{eq:count} and~\eqref{eq:basic}, every even $N$ in the interval has the required prime $p$ provided $\eta<1$ and
+\begin{equation}\tag{I}\label{eq:I}
+V^{\rm lb}(1-\eta)\Bigl(\frac1{L_b}+\frac1{L_b^2}-3e^{-L_a}\Bigr)-\mathsf B\ >\ \bigl[c_0(L_a)\cT+c_1(L_a)\cW\bigr]e^{-L_a/2}+\Bigl(\frac{L_a}{\log2}+1\Bigr)e^{-L_a}.
+\end{equation}
+
+\paragraph{Computing the quantities in (I).} The table of primes goes up to $W=10^7$. Quantities inside the table are summed exactly; outside it we use E2.
+\begin{enumerate}[label=(B\arabic*),nosep]
+\item $\Lambda=e_1(B)$ for a block $B=[lo,hi)$: exact if $hi\le W$; if $lo\ge W$, by~\eqref{eq:RS} and $\sum_{q\ge lo}(\frac1{q-1}-\frac1q)\le\frac1{lo-1}$, $\log\frac{\log hi}{\log lo}-\varepsilon\le\Lambda\le\log\frac{\log hi}{\log lo}+\varepsilon+\frac1{lo-2}$; blocks straddling $W$ are split. $s_2\le$ (exact table value) $+1/(\max(lo,W)-2)$.
+\item $e_{2a+1}(B)$: computed exactly by dynamic programming if $B$ lies in the table and has at most 400 primes; otherwise the upper bound of Lemma~\ref{lem:ej}.
+\item $-\log V(B)\le\sum(g+g^2)$ (since $-\log(1-g)\le g+g^2$ for $0<g\le1/2$); exact inside the table.
+\item $V^{\rm lb}$: as in Lemma~\ref{lem:Vplus}; the lower bound for $\Vp_{2a}(B)$ is the exact alternating sum in the exact case and comes from Lemma~\ref{lem:ej} otherwise; the condition $e_{2a}(B)\le V(B)$ is checked via $\Lambda^{2a}_{\rm up}/(2a)!\le\exp(-(\text{B3}))$.
+\item Counts: exact inside the table, $\#B\le\pi(hi)$ via~\eqref{eq:RS} outside; counts of type $\#\cD$ are sums of binomial coefficients.
+\item $\ell$: for blocks in the table, $\sum_{\nu(d_i)\le2a}\ell(d_i)=\Lambda_\ell\sum_{1\le j\le2a}\binom{n-1}{j-1}$ with $\Lambda_\ell=\sum_{q\in B}\ell(q)$; outside, $\ell(d_i)\le\nu(d_i)\log hi$.
+\item The part of the weighted block inside the table is exact (prefix sums). For the part $[a',y)$ outside, $a'=\max(z_1,W)$: $\sum w(q)/q\le\log\frac{\log y}{\log a'}-1+\frac{\log a'}{\log y}+\frac{w(a')}{\log^2a'}$ (Stieltjes summation by parts); $q/(q-1)^2\le1/q+3/q^2$; $\sum_{a'\le q<y}w(q)\le\frac1{\log y}\bigl[\frac y{\log y}+\frac{2.5y}{\log^2y}+\frac{40y}{\log^3y}+\frac{5\sqrt y}{\log^3a'}\bigr]$ (summation by parts and~\eqref{eq:RS}); $\sum w(q)\log q\le\log y\sum w(q)$.
+\item ${\rm Triv}$: the terms with $q\le Q_2$, $j\ge3$ are $\le\sum1/(q^2(q-1))$; the other terms with $j\ge2$ inside the table are exact; those with $q\ge W$, $j\ge2$ total at most $1/(W-1)$.
+\end{enumerate}
+
+\paragraph{The certificate.} The file \texttt{cells\_k4.json} lists, for each of the 780 cells, $(L_a,L_b,\log y,Q_2)$ and $(\log b_i,\log b_{i+1},a_i)$ for every block. The first cell has $L_a=42.8328<\log(4\times10^{18})=42.83282603\ldots$; the decimal literals of consecutive endpoints coincide; the last cell has $L_b=100565.268\ldots\ge10^5$. The parameters of the first cell are $y\approx90251.67$, $z_1\approx23.83$, blocks $\{3,5,7\}$ ($a=4$, i.e.\ exact inclusion--exclusion) and $\{11,\dots,23\}$ ($a=0$), a weighted block of 8732 primes, $\lambda\approx1.2086$, $V^{\rm lb}=0.3125$ and $1-\eta\approx0.2258$.
+
+\begin{proposition}\label{prop:cells}
+Under Dirichlet-GRH, every even $N$ with $42.8328\le\log N\le100565.26$ has a prime $p\nmid N$ with $N-p\ge2$ and $\Omega(N-p)\le4$.
+\end{proposition}
+\begin{proof}
+Verify $\eta<1$ and~\eqref{eq:I} for each of the 780 cells; the verification is described in Section~\ref{sec:numerics}.
+\end{proof}
+
+%======================================================================
+\section{The tail: $\log N\ge10^5$}\label{sec:tail}
+
+\paragraph{Parameters ($k=4$).} $u=3.5$, $v=25$, $c_1=2.3$, $c_2=2.9$, $c_3=3.8$, $\theta=5.66$ ($e^\theta>286.5$). For $L=\log N\ge L_3:=10^5$ take $y=N^{1/u}$, $z_1=N^{1/v}$, $\zeta=L/v=\log z_1$ and $N_b=N$, so $\lambda=k+1-u=1.5$. Let $\beta_0=\zeta$, $\beta_1=\zeta/c_1$, $\beta_2=\beta_1/c_2$, $\beta_i=\beta_{i-1}/c_3$ ($i\ge3$), and $m=\max\{i:\beta_i\ge\theta\}$. The blocks are $B_i=\{q:e^{\beta_i}\le q<e^{\beta_{i-1}}\}$ with $a_i=i$ ($1\le i\le m$), plus a final block $B_F=\{$odd primes $q<e^{\beta_m}\}$ with $a_F=m+3$; and $G=\{(q,1)\}$. For $L\ge L_3$ we have $\zeta\ge4000$ and $\beta_5\ge10.9\ge\theta$, so $m\ge5$; $m$ is non-decreasing in $L$; $\theta\le\beta_m<c_3\theta$; and $m\le\bar m(L):=2+\log(\zeta/(\theta c_1c_2))/\log c_3$.
+
+\paragraph{Uniform bounds.} The following hold for all $L\ge L_3$; numerical values are taken at $L=L_3$.
+\begin{enumerate}[label=(T\arabic*),nosep]
+\item $A_1\le I+\varepsilon_{\rm top}$ with $I=\log(v/u)-1+u/v$ and $\varepsilon_{\rm top}=(1-u/v)/\zeta^2+3/(e^\zeta-1)$, decreasing in $L$. Loss $(I+\varepsilon_{\rm top})/\lambda=0.737409$.
+\item For $i=1,2$: $\Lambda_i\in[\log c_i-\varepsilon_i,\ \log c_i+\varepsilon_i+\tau_i]$ with $\varepsilon_i=\frac1{2\beta_i^2}+\frac1{2\beta_{i-1}^2}$, $\tau_i=1/(e^{\beta_i}-2)$, and $s_2\le\tau_i$. The loss $e_{2i+1}(B_i)/V^{\rm lb}_i$ is monotone in $(\Lambda_{\rm up}\!\uparrow,\Lambda_{\rm lo}\!\downarrow,s_2\!\uparrow)$, as is the condition of Lemma~\ref{lem:Vplus}, so the values at $L_3$ may be used. The losses are $0.187376$ and $0.032166$.
+\item For $3\le i\le m$: $\Lambda_i\le\bar\Lambda:=\log c_3+\frac1{2\theta^2}(1+c_3^{-2})+\frac1{e^\theta-2}$; the loss is $\le t_i:=\frac{\bar\Lambda^{2i+1}}{(2i+1)!}\exp(\bar\Lambda+\frac1{e^\theta-2})$, and $\sum_{i\ge3}t_i\le t_3+t_4+t_5/(1-\bar\Lambda^2/156)=0.006649$.
+\item Final block: $e_1(B_F)\le\Lambda_F:=\sum_{3\le q<W}g(q)+[\log\frac{c_3\theta}{\log W}+\frac1{2\log^2W}+\frac1{2(c_3\theta)^2}+\frac1{W-2}]$ (since $\log\beta+1/(2\beta^2)$ is increasing for $\beta>1$, $c_3\theta$ may replace $\beta_m$; when $\beta_m\le\log W$ the bracket can be dropped); $-\log V(B_F)$ has the analogous upper bound $lV_F$; $J=2a_F+1\ge17>\Lambda_F$, and the loss is $\le\Lambda_F^{17}/17!\cdot e^{lV_F}=1.9\times10^{-5}$.
+\item $\eta\le\bar\eta:=0.96362$, so $1-\bar\eta=0.03638$.
+\item $V^{\rm lb}\ge V(z_1)=\prod_{3\le q<z_1}(1-g(q))\ge C_V/\zeta$ with $C_V=0.73988$.
+\item $\Li(N)/N\ge1/L$, so main term$/N\ge C_Vv(1-\bar\eta)/L^2$.
+\item $\mathsf B\le\lambda^{-1}(\zeta/\log W)e^{g_{\rm tab}+\kappa}/(e^\zeta-1)$, where $g_{\rm tab}$ and $\kappa$ are a table constant and a small correction.
+\item Every modulus $m$ satisfies $\log m\le L(1/u+(\rho+1)/v)+2(\bar m(L)+3)c_3\theta\le L$, where $\rho=\sum_{i\ge1}2i/\Pi_{i-1}=5.1053$ ($\Pi_0=1$, $\Pi_1=c_1$, $\Pi_i=c_1c_2c_3^{i-2}$); the ``$+1$'' absorbs the case of one extra prime from the final block ($c_3\theta\le\zeta$). The last inequality holds for all $L\ge L_3$, because the derivative of $(1-1/u-(\rho+1)/v)L-2(\bar m(L)+3)c_3\theta$ is $0.47-32.2/L>0$. Hence $E(N,m)/\sqrt N\le0.2L+4$. The sum of absolute values of the coefficients is $\le T_0\,y\,(2+1/\lambda)$, and $\log T_0\le\rho\zeta+2(\bar m+3)c_3\theta$, so
+\[
+\frac{\text{error}}N\le(0.2L+4)(2+\lambda^{-1})\exp\bigl(-\delta_EL+2(\bar m(L)+3)c_3\theta\bigr),\qquad\delta_E:=\frac12-\frac1u-\frac\rho v=0.010074.
+\]
+\item The discarded terms contribute $(\log_2N+1)/N$.
+\end{enumerate}
+It therefore suffices that
+\begin{equation}\tag{T}\label{eq:T}
+C_Vv(1-\bar\eta)>L^2\Bigl[(0.2L+4)(2+\lambda^{-1})e^{-\delta_EL+2(\bar m(L)+3)c_3\theta}+\Bigl(\frac L{\log2}+1\Bigr)e^{-L}+\frac{\zeta e^{g_{\rm tab}+\kappa}}{\lambda\log W\,(e^\zeta-1)}\Bigr].
+\end{equation}
+The three terms on the right are decreasing in $L$ on $[L_3,\infty)$: the logarithmic derivative of the first is at most $(3+2c_3\theta/\log c_3)/L-\delta_E$, which equals $-0.00972$ at $L_3$; the second is obvious; the third is proportional to $L^3e^{-L/v}$. The left-hand side is constant. At $L=L_3$, $\log(\text{LHS})=-0.396$ and $\log(\text{RHS})=-608.19$.
+
+\begin{proposition}\label{prop:tail}
+Under Dirichlet-GRH, every even $N$ with $\log N\ge10^5$ has a prime $p\nmid N$ with $N-p\ge2$ and $\Omega(N-p)\le4$.
+\end{proposition}
+
+\paragraph{Proof of Theorem~\ref{thm:main}.} E3 covers $4\le N\le4\times10^{18}$ (with $\Omega(m)=1$); Proposition~\ref{prop:cells} covers $e^{42.8328}\le N\le e^{100565.26}$, which contains $4\times10^{18}$; Proposition~\ref{prop:tail} covers $N\ge e^{10^5}$. Their union is the set of all even $N\ge4$.\qed
+
+%======================================================================
+\section{Numerical verification}\label{sec:numerics}
+
+Inequality~\eqref{eq:I} for the 780 cells and all constants in~\eqref{eq:T} were verified by two independent implementations:
+\begin{enumerate}[nosep]
+\item The original implementation: double precision, with every upper bound multiplied by $1+10^{-9}$ and absolute padding added to prefix sums. The review found that this is \emph{not rigorous a priori} (the padding of one lgamma-based binomial is short by $6\times10^{-10}$, and some prefix-sum paddings are smaller than worst-case rounding bounds), although all observed errors lie well within the padding.
+\item The reference implementation: written by another team member from the formulas in this paper, without reading the original code, using Python's \texttt{decimal} module with 50 significant digits and outward-rounded interval arithmetic for the four basic operations; prime counts and binomial coefficients are exact integers, and $e_j$ for small blocks inside the table is computed by dynamic programming with directed rounding.
+\end{enumerate}
+The two implementations agree; intermediate quantities differ by at most about $10^{-8}$ per cell, with the original always on the conservative side.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& $k=4$ & $k=5$\\
+\midrule
+cells / range of $\log N$ & 780 / $[42.8328,\,100565.27]$ & 780 / same\\
+min.\ $\log(\text{LHS}/\text{RHS})$ over cells & $4.453983$ (first cell) & $7.118821$ (first cell)\\
+min.\ $1-\eta$ over cells & $0.02067364$ (cell 217) & $0.02156811$ (cell 268)\\
+tail $1-\bar\eta$ & $0.03638124$ & $0.3313447$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Sensitivity.} Multiplying the constants $c_0,c_1$ of Lemma~\ref{lem:A} by $80$, all 780 cells still pass; so do they after multiplying the $\varepsilon$ in~\eqref{eq:RS} by $4$ and replacing $3/2$ by $6$. The proof is therefore insensitive to the constants of the GRH input; its thinnest points are the main-term brackets ($0.0207$ for the cells, $0.036$ for the tail).
+
+\paragraph{Empirical checks (not part of the proof).} For 15 even $N$ with $10^4\le N\le10^7$ and 67 parameter sets, $\sum_pX(N-p)$ was computed directly; Propositions~\ref{prop:pointwise}, \ref{prop:good}, \ref{prop:basic} and~\eqref{eq:count} all held. Lemma~\ref{lem:A} showed no violation on about 24.7 million residue classes with $x\le10^8$, the ratio never exceeding $0.17$ (for $m\ge3$). Sampling 600{,}000 primes near $N\approx4\times10^{18}$ with the first cell's parameters, the sample mean of $X(N-p)$ matched the true main-term density for that $N$ to within $2\sigma$; the uniform lower bound $V^{\rm lb}(1-\eta)=0.0706$ is attained at $N=2^{62}$ (no small odd prime factors). The combinatorial core was further checked pointwise on about 27.15 million $n$ and, in exact rational arithmetic, on 1.568 million subsets, with no violation.
+
+%======================================================================
+\section{Discussion}\label{sec:disc}
+
+\paragraph{Why we do not get $\Omega\le3$.} A parameter search with the same evaluator (not a proof) shows that $k=3$ fails at both ends. At the low end ($\log N\in[43,100]$) the error exceeds the main term by a factor of $1.3$ to $1.6$; the bottleneck is the number of moduli in the weighted block, about $\pi(y)/\lambda$, times the GRH error per modulus. At the high end, the optimal main-term bracket $1-\eta$ tends to about $-0.88$ as $N\to\infty$ (for $k=4$ it is $+0.075$), i.e.\ a block-Bonferroni sieve at level $N^{1/2}$ cannot give $k=3$ at all. Possible improvements: at the low end, smoothed GRH error bounds; at the high end, a genuine linear sieve ($\beta=2$) with Richert weights, which asymptotically needs only level of distribution $>0.361$.
+
+\paragraph{Limitations.}
+\begin{enumerate}[nosep]
+\item Everything depends on Dirichlet-GRH, whose formal proof does not yet have a peer-reviewed paper.
+\item The theorems of Grenié--Molteni~\cite{GM} and Dusart~\cite{Dusart} are quoted; we checked their statements and hypotheses, and for the former also the reduction structure of the proof. E3 was not recomputed.
+\item The reference numerical verification relies on the correctness of \texttt{exp} and \texttt{log} in Python's \texttt{decimal} module; it is not a formal proof.
+\item This paper has not been peer reviewed. The review records and all programs are listed in Appendix~A.
+\end{enumerate}
+
+%======================================================================
+\appendix
+\section{Certificates, programs and reproduction}
+
+All paths are relative to the workspace directory \texttt{chen-claude-team/agents/}.
+
+\begin{center}
+\begin{tabular}{>{\ttfamily}l p{8.5cm}}
+\toprule
+\textrm{File} & Contents\\
+\midrule
+A5\_pk\_fullrange/cells\_k4.json & parameters of the 780 cells for $k=4$; \texttt{cells\_k5.json} for $k=5$\\
+A5\_pk\_fullrange/verify.py, tail.py & original verifier (double precision)\\
+V2\_redteam\_numeric/v2\_verify.py & reference verifier (50-digit interval arithmetic) for~\eqref{eq:I}, coverage and all side conditions\\
+V2\_redteam\_numeric/v2\_tail.py & interval-arithmetic verification of the tail~\eqref{eq:T}\\
+V1\_redteam\_logic/ & logic review: exhaustive and exact-rational tests of the lemmas, a verifier rewritten from the text\\
+A5\_pk\_fullrange/THEOREM.md & original proof draft with the revision record in its Section~12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Reproduction (Python~3 standard library, single-threaded, about 1--2 minutes each):
+\begin{verbatim}
+cd V2_redteam_numeric
+python v2_verify.py 4      # 780 cells, k=4
+python v2_tail.py 4        # tail
+python v2_verify.py 5 ; python v2_tail.py 5
+cd ../A5_pk_fullrange
+python verify.py 4         # original verifier; exit code 0 means pass
+\end{verbatim}
+
+\paragraph{Certificate format.} Each cell gives $L_a$, $L_b$, $\log y$, $Q_2$ and, for each block, $(\log b_i,\log b_{i+1},a_i)$. The lower end of the last block is \emph{exactly} $3$ (the JSON literal $1.0986122886681098$ exceeds $\log3$ by $1.1\times10^{-16}$; the verifiers read it as $3$). When $Q_2>W$ it is to be read as $\min(Q_2,W-1)$. The fields \texttt{margin} and \texttt{bracket} in the file are stale values left by the generator and are not used by the verifiers.
+
+\begin{thebibliography}{99}
+\bibitem{BJS} M. Bordignon, D. R. Johnston, V. Starichkova, An explicit version of Chen's theorem and the linear sieve, \emph{Int. J. Number Theory} 21 (2025), 2497--2572; arXiv:2207.09452.
+\bibitem{BS} M. Bordignon, V. Starichkova, An explicit version of Chen's theorem assuming the Generalized Riemann Hypothesis, \emph{Ramanujan J.} 64 (2024), 1213--1242; arXiv:2211.08844.
+\bibitem{JS} D. R. Johnston, V. Starichkova, Some explicit results on the sum of a prime and an almost prime, \emph{Acta Math. Hungar.} 177 (2025), 163--192; arXiv:2208.01229.
+\bibitem{OHP} T. Oliveira e Silva, S. Herzog, S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, \emph{Math. Comp.} 83 (2014), 2033--2060.
+\bibitem{GM} L. Grenié, G. Molteni, An explicit Chebotarev density theorem under GRH, \emph{J. Number Theory} (2019), doi:10.1016/j.jnt.2018.12.005; arXiv:1709.07609.
+\bibitem{Dusart} P. Dusart, Estimates of some functions over primes without R.H., arXiv:1002.0442 (2010).
+\bibitem{RS} J. B. Rosser, L. Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} 6 (1962), 64--94.
+\bibitem{HR} H. Halberstam, H.-E. Richert, \emph{Sieve Methods}, Academic Press, 1974.
+\bibitem{Suth} A. V. Sutherland, Verification of the Lean formalization of RH and GRH for Dirichlet $L$-functions, \url{https://math.mit.edu/~drew/grh/} (2026).
+\end{thebibliography}
+
+\end{document}

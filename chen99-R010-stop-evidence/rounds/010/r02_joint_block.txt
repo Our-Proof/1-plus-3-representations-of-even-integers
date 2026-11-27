@@ -1,0 +1,2 @@
+band, support, old_cell_only, optimized_separately, jointly, gain_from_coupling 30900000 30999999 1489 5265483511833 5045848404432 5030761261740 15087142692
+number groups, jointly covered, max group size 67 396 12

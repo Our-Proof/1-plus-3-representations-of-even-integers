@@ -1,0 +1,69 @@
+{
+  "drive_folder_id": "1fDE-yEPZ8-HpRK3fYUryH47cJSIbGJqj",
+  "drive_filename": "VPS99_快速研究笔记.md",
+  "drive_file_id": null,
+  "last_verified_period_end": null,
+  "timezone": "Asia/Shanghai",
+  "interval_hours": 3,
+  "next_period_end": null,
+  "reminder_registration": "disabled_in_project_host_cron_unverified",
+  "pending": [
+    {
+      "period_start": "2026-11-26T18:24:54+08:00",
+      "period_end": "2026-11-26T18:35:00+08:00",
+      "local_file": "quicknotes/baseline.md",
+      "sha256": "77b6437f8246c5d52123e359fff6f40586a567416f40cbdaf5b516bb1eb4d572",
+      "status": "upload_requires_approval_policy_never"
+    },
+    {
+      "period_start": "2026-11-26T18:35:00+08:00",
+      "period_end": "2026-11-26T21:07:00+08:00",
+      "local_file": "quicknotes/2026-11-26_2107.md",
+      "sha256": "5435fcbad374b198d0f4b0ca53558e40de93d024b5fede140b35c4b03ac73c83",
+      "status": "upload_requires_approval_policy_never",
+      "drive_error": "MCP tool call requires approval, but approval policy is never"
+    },
+    {
+      "period_start": "2026-11-26T21:07:00+08:00",
+      "period_end": "2026-11-26T21:35:00+08:00",
+      "local_file": "quicknotes/2026-11-26_2135.md",
+      "sha256": "9dfc074ce12a52df40c495be436efbe627a8c89c417c096255bd2559f0461884",
+      "status": "upload_requires_approval_policy_never",
+      "drive_error": "MCP tool call requires approval, but approval policy is never"
+    },
+    {
+      "period_start": "2026-11-26T21:35:00+08:00",
+      "period_end": "2026-11-27T00:13:00+08:00",
+      "local_file": "quicknotes/2026-11-27_0013.md",
+      "sha256": "f081a89fb7e45686163fa91bd97c4e521e2da733bb4e70f7b4c5673463b3efd9",
+      "status": "upload_requires_approval_policy_never",
+      "drive_error": "MCP tool call requires approval, but approval policy is never"
+    },
+    {
+      "period_start": "2026-11-27T00:13:00+08:00",
+      "period_end": "2026-11-27T00:35:00+08:00",
+      "local_file": "quicknotes/2026-11-27_0035.md",
+      "sha256": "0791bda50848e1fb4babfe6d795b8d3ebffa54906fcd24491ee90416ab8bcf3d",
+      "status": "upload_requires_approval_policy_never",
+      "drive_error": "MCP tool call requires approval, but approval policy is never"
+    },
+    {
+      "period_start": "2026-11-27T00:35:00+08:00",
+      "period_end": "2026-11-27T01:11:00+08:00",
+      "local_file": "quicknotes/2026-11-27_0111.md",
+      "sha256": "355ebe8ba9ea679725e749fb644926882a798c759afc35cfab28b4243325da37",
+      "status": "upload_requires_approval_policy_never",
+      "drive_error": "MCP tool call requires approval, but approval policy is never"
+    },
+    {
+      "period_start": "2026-11-27T01:11:00+08:00",
+      "period_end": "2026-11-27T02:05:00+08:00",
+      "local_file": "quicknotes/2026-11-27_0205.md",
+      "sha256": "529a273cf07ebd0b60c30e71e9857380263fcd75c4e049acb4c35ee91deb7887",
+      "status": "upload_requires_approval_policy_never",
+      "drive_error": "MCP tool call requires approval, but approval policy is never"
+    }
+  ],
+  "last_local_period_end": "2026-11-27T02:05:00+08:00",
+  "automatic_retry": false
+}

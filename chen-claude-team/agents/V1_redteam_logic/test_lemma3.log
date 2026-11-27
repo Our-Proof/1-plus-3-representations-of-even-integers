@@ -1,0 +1,2 @@
+stats: {'sets': 2242, 'subsets': 1568266, 'hyp_true': 6239, 'hyp_false': 487, 'concl_fail_when_hyp_false': 398, 'viol': 0}
+RESULT: NO VIOLATION

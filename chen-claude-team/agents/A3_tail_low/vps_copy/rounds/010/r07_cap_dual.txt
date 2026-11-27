@@ -1,0 +1,12 @@
+C012, ideal negative cubic, positive fourth-through-sixth weight-pairs 0.4949619152455349 0.08371439102074056 0.012789747456167094
+ideal second-or-lower bill, cubic refund, high ideal positive pairs 4988970564003040 843799532290748 128914309595310
+minimal cubic refund no higher payment 233585905214920 ratio of ideal 0.27682630325805035
+high positive inflation 0 required cubic refund 233585905214920 relative ideal 0.27682630325805035
+high positive inflation 1 required cubic refund 362500214810230 relative ideal 0.42960466430469985
+high positive inflation 2 required cubic refund 491414524405540 relative ideal 0.5823830253513493
+high positive inflation 3 required cubic refund 620328834000850 relative ideal 0.7351613863979989
+high positive inflation 4 required cubic refund 749243143596159 relative ideal 0.8879397474446483
+high positive inflation 9/2 required cubic refund 813700298393814 relative ideal 0.9643289279679731
+high positive inflation 47/10 required cubic refund 839483160312876 relative ideal 0.994884600177303
+high positive inflation 5 required cubic refund 878157453191469 relative ideal 1.0407181084912978
+max high positive inflation if cubic ideal 4.733482489193185

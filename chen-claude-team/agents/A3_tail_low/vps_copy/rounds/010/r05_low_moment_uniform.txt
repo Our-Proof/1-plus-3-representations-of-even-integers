@@ -1,0 +1,15 @@
+whole true slab raw mass 119643303544380
+true ordinary-wheel mass bounds 30827608394077 30863469995994
+direct conductor 17 absolute deviation upper 28813128995 relative hat 0.014954454397633047
+direct conductor 19 absolute deviation upper 30417045127 relative hat 0.017760275311460322
+direct conductor 23 absolute deviation upper 31633521982 relative hat 0.0225751370229727
+direct conductor 29 absolute deviation upper 33411439144 relative hat 0.030346833398970145
+direct conductor 323 absolute deviation upper 45778164871 relative hat 0.4276722123320658
+direct conductor 391 absolute deviation upper 47047229656 relative hat 0.5372010902417869
+direct conductor 493 absolute deviation upper 48252444968 relative hat 0.7012251832610324
+direct conductor 437 absolute deviation upper 47616443805 relative hat 0.6116631399189453
+direct conductor 551 absolute deviation upper 48942841133 relative hat 0.8001656053050079
+direct conductor 667 absolute deviation upper 49967158332 relative hat 0.9984481812057635
+partial A1 deficiency upper 124275135247 partial A2 excess upper 287604282763
+combined partial P2 error <= 536154553255 entire updated tolerance fraction 0.005111192533049232
+distinct moduli actually histogrammed 352

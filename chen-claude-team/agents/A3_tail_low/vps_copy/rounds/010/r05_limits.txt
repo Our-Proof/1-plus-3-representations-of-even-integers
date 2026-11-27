@@ -1,0 +1,9 @@
+range for fixed-success count at multiplicity 276 714544217180292 715426326190380
+remaining possible targets excluded by this one test 4284573673809620
+tests, CRT period, minimum misses per cell and over ordinary cells 1 51561510 193943117 111711235392000
+tests, CRT period, minimum misses per cell and over ordinary cells 2 979668690 10207532 5879538432000
+tests, CRT period, minimum misses per cell and over ordinary cells 3 22532379870 443805 255631680000
+tests, CRT period, minimum misses per cell and over ordinary cells 4 653439016230 15303 8814528000
+tests, CRT period, minimum misses per cell and over ordinary cells 5 20256609503130 493 283968000
+tests, CRT period, minimum misses per cell and over ordinary cells 6 749494551615810 13 7488000
+independently verified Lucas primes for the ordinary failed probe 23 4005000000792210422 4005000000792210223 199

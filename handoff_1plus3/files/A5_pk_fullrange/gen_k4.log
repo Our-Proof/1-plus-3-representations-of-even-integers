@@ -1,0 +1,20 @@
+cell 50: La=69.7467 Lb=70.4442 margin=7.760 tau=0.0100  (2s)
+cell 100: La=114.7077 Lb=115.8547 margin=14.390 tau=0.0100  (4s)
+cell 150: La=188.6519 Lb=190.5384 margin=22.978 tau=0.0100  (7s)
+cell 200: La=310.2629 Lb=313.3655 margin=33.173 tau=0.0100  (9s)
+cell 250: La=510.2682 Lb=515.3709 margin=45.401 tau=0.0100  (9s)
+cell 300: La=839.2034 Lb=847.5954 margin=60.116 tau=0.0100  (9s)
+cell 350: La=1380.1806 Lb=1393.9824 margin=76.060 tau=0.0100  (9s)
+cell 400: La=2269.8889 Lb=2292.5878 margin=89.094 tau=0.0100  (9s)
+cell 450: La=3733.1315 Lb=3770.4629 margin=103.133 tau=0.0100  (9s)
+cell 500: La=6139.6269 Lb=6201.0232 margin=106.765 tau=0.0100  (9s)
+cell 550: La=10097.4258 Lb=10198.4001 margin=87.308 tau=0.0100  (9s)
+cell 600: La=16606.5478 Lb=16772.6133 margin=35.278 tau=0.0100  (9s)
+cell 650: La=27311.6570 Lb=27584.7736 margin=41.807 tau=0.0100  (10s)
+cell 700: La=44917.6203 Lb=45366.7965 margin=63.357 tau=0.0100  (10s)
+cell 750: La=73872.9477 Lb=74611.6772 margin=29.174 tau=0.0100  (11s)
+done: 780 cells, covering log N in [42.832800, 100565.268118]; min margin 4.4540; min bracket 0.02067
+
+real	0m13.052s
+user	0m0.000s
+sys	0m0.000s

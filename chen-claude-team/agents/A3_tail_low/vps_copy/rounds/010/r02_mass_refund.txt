@@ -1,0 +1,3 @@
+band r02_refined_5001_6500.tsv cut 5075 n 5 masscoef sign True original 15792354345387 reproduction 15792354345385 mass-only 15792354345385 allco 16195478761106 transformed 15792354345385 refund 2
+band r02_refined_100001_112000.tsv cut 102500 n 223 masscoef sign True original 39147625804592 reproduction 39147625804506 mass-only 39147625804506 allco 39663689273882 transformed 39147625804506 refund 86
+band r02_refined_1000001_1100000.tsv cut 1010000 n 535 masscoef sign True original 15665375170274 reproduction 15665375170089 mass-only 15665375170089 allco 15679671355534 transformed 15665375170089 refund 185

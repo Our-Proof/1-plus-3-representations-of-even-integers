@@ -1,0 +1,7 @@
+geometry 5000 1525361 1525361 1573028 1589221 1601636 prime counts 115296 3312 863 ordered triple mass 329545483776
+true ordinary-wheel population uniform in N 84945107963 84976782109 base discrepancy relative to raw mass 4.805732229648291e-05
+q 17 pointwise deviation <= 50347641 relative delta <= 0.009483327062588675 normalized E <= 8.993349217602676e-05 dual (phi-1)E <= 0.0013490023826404013 beta -237491143351/250000000000 absolute Selberg cost <= 47828475
+q 19 pointwise deviation <= 53209800 relative delta <= 0.011275238952094271 normalized E <= 0.00012713101342682392 dual (phi-1)E <= 0.0021612272282560065 beta -944347887351/1000000000000 absolute Selberg cost <= 50248562
+q 23 pointwise deviation <= 57706467 relative delta <= 0.01494544297522377 normalized E <= 0.00022336626572566553 dual (phi-1)E <= 0.004690691580238976 beta -912354331/976562500 absolute Selberg cost <= 53912315
+q 29 pointwise deviation <= 62544073 relative delta <= 0.020616067058745732 normalized E <= 0.00042502222097070094 dual (phi-1)E <= 0.011475599966208925 beta -9223318839/10000000000 absolute Selberg cost <= 57686393
+four actual lcm-conductor terms paid for this genuine box 209675744 fraction of whole ideal surplus 7.653742381924297e-07

@@ -1,0 +1,6 @@
+integral assignments, max queries per target 74880 5
+all groups verified or first failure: #colors, cap, failures 18 13 0
+all groups verified or first failure: #colors, cap, failures 22 10 0
+all groups verified or first failure: #colors, cap, failures 28 7 0
+all groups verified or first failure: #colors, cap, failures 30 7 0
+all groups verified or first failure: #colors, cap, failures 31 6 0

@@ -1,0 +1,33 @@
+D, support, lcm modes, full grouped error 1 1 1 208768664000
+D, support, lcm modes, full grouped error 17 2 2 458606256000
+D, support, lcm modes, full grouped error 19 3 4 1233267650458
+D, support, lcm modes, full grouped error 23 4 7 2404950062035
+D, support, lcm modes, full grouped error 29 5 11 3924177577993
+D, support, lcm modes, full grouped error 31 6 16 5734847241891
+D, support, lcm modes, full grouped error 37 7 22 7844557081692
+D, support, lcm modes, full grouped error 43 9 37 12830433577067
+D, support, lcm modes, full grouped error 47 10 46 15681945528999
+D, support, lcm modes, full grouped error 53 11 56 18791491716750
+D, support, lcm modes, full grouped error 61 13 79 25728104082171
+D, support, lcm modes, full grouped error 73 16 121 37815611990897
+D, support, lcm modes, full grouped error 89 19 172 51874656743895
+D, support, lcm modes, full grouped error 107 23 254 73720859531226
+D, support, lcm modes, full grouped error 127 26 326 92237604444317
+D, support, lcm modes, full grouped error 149 30 436 120055297400808
+D, support, lcm modes, full grouped error 179 36 631 168013505321507
+D, support, lcm modes, full grouped error 199 41 821 213528062941865
+D, support, lcm modes, full grouped error 223 43 904 233243029246371
+D, support, lcm modes, full grouped error 251 49 1177 297134455465170
+D, support, lcm modes, full grouped error 277 54 1432 355883997537401
+D, support, lcm modes, full grouped error 299 57 1597 393422572621051
+D, support, lcm modes, full grouped error 331 63 1951 476561032357197
+D, support, lcm modes, full grouped error 367 69 2344 564543473822586
+D, support, lcm modes, full grouped error 401 76 2843 678084319898287
+D, support, lcm modes, full grouped error 449 85 3557 836999419467331
+D, support, lcm modes, full grouped error 499 94 4351 1011622278558022
+D, support, lcm modes, full grouped error 600 111 6055 1384558456054215
+D, support, lcm modes, full grouped error 700 130 8301 1864298044213071
+D, support, lcm modes, full grouped error 850 157 12062 2659909894187463
+D, support, lcm modes, full grouped error 1000 185 16712 3623102501037658
+best (Fraction(157, 500), Fraction(293, 31250), Fraction(5303907, 125000), 277, Fraction(9, 10), 4732410780157380, Fraction(976858041202691505089, 1000000))
+lower 4778171561599241 gain 22786902791121 over ideal void ceiling 21209279562407

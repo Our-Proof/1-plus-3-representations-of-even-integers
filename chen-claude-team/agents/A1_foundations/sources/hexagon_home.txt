@@ -1,0 +1,125 @@
+ Hexagon 
+ Skip to main content HEXAGON beta Submit About Who we are Sign in 
+ Hexagon is a repository for the preservation, dissemination, study, and evaluation of research-level works in the mathematical sciences and theoretical computer science, including both original and expository texts. Hexagon does not perform peer review. Every deposit is screened automatically and, during the beta, also reviewed by a human moderator before it appears; acceptance is not a judgment of correctness, quality, or novelty.
+
+ Search Hexagon ⌕ Search All works Works by month Advanced search 
+ Browse by subject
+
+ Mathematics Select a subject math.AC — Commutative Algebra math.AG — Algebraic Geometry math.AP — Analysis of PDEs math.AT — Algebraic Topology math.CA — Classical Analysis and ODEs math.CO — Combinatorics math.CT — Category Theory math.CV — Complex Variables math.DG — Differential Geometry math.DS — Dynamical Systems math.FA — Functional Analysis math.GM — General Mathematics math.GN — General Topology math.GR — Group Theory math.GT — Geometric Topology math.HO — History and Overview math.IT — Information Theory math.KT — K-Theory and Homology math.LO — Logic math.MG — Metric Geometry math.NA — Numerical Analysis math.NT — Number Theory math.OA — Operator Algebras math.OC — Optimization and Control math.PR — Probability math.QA — Quantum Algebra math.RA — Rings and Algebras math.RT — Representation Theory math.SG — Symplectic Geometry math.SP — Spectral Theory math.ST — Statistics Theory Theoretical computer science Select a subject cs.AI — Artificial Intelligence cs.CC — Computational Complexity cs.CG — Computational Geometry cs.DM — Discrete Mathematics cs.DS — Data Structures and Algorithms cs.FL — Formal Languages and Automata Theory cs.IT — Information Theory cs.LO — Logic in Computer Science cs.MS — Mathematical Software cs.NA — Numerical Analysis cs.SC — Symbolic Computation Related fields Select a subject math-ph — Mathematical Physics quant-ph — Quantum Physics stat.TH — Statistics Theory 
+
+ Newest works
+ To replace this with a different default view, perform an advanced search for the parameters you want, then select “Set this search as my default view.”
+ hexagon: 2611.01131 v 1 
+ math.OA — Operator Algebras
+ On norm attainment, the absolute value and polar decomposition of bounded functionals on a $C^*$ C ∗ -algebra 
+ Contributed by Gahin Maiti, Soumyashant Nayak
+ The absolute value of a bounded linear functional $\phi$ ϕ on a $C^*$ C ∗ -algebra $\mathfrak{A}$ A is the noncommutative counterpart of the total variation of a complex measure. In the literature, it is usually constructed by considering the normal extension of $\phi$ ϕ to the bidual of $\mathfrak{A}$ A , and applying Sakai's polar decomposition to this extension. In this article, we provide a direct construction. As our main result, we prove that there is a unique functional $\rho$ ρ on $\mathfrak{A}$ A such that $\|\phi(\,\cdot\,B)-\rho\|^2\le 2\|\phi\| \left( \|\phi\| - \Re\phi(B) \right) \; \textrm{ for every contraction } B \in \mathfrak{A},$ ∥ ϕ ( ⋅ B ) − ρ ∥ 2 ≤ 2∥ ϕ ∥ ( ∥ ϕ ∥ − ℜ ϕ ( B ) )  for every contraction  B ∈ A , and moreover, $\rho$ ρ is positive. We refer to $\rho$ ρ as the absolute value of $\phi$ ϕ , and denote it by $\abs{\phi}$. We further show that our definition agrees with the classical one. The right-hand side of the above inequality may be viewed as a measure of the failure of $\phi$ ϕ to attain its norm at $B$ B . When $\phi$ ϕ attains its norm at $A$ A , we get $|\phi|=\phi(\,\cdot\,A)$ ∣ ϕ ∣ = ϕ ( ⋅ A ) and further show that $\phi=|\phi|(\,\cdot\,A^*)$ ϕ = ∣ ϕ ∣ ( ⋅ A ∗ ) . In general, we obtain an approximate polar decomposition of $\phi$ ϕ with the help of norming sequences. From this we deduce Sakai's theorem, the Banach-space identification of $\mathfrak{A}^{**}$ A ∗∗ with the enveloping von Neumann algebra, and the Jordan decomposition of a hermitian functional. The organizing principle is an elementary fact about discs in the unit ball of $\mathfrak{A}$ A : if $Z+\lambda D$ Z + λ D lies in the unit ball whenever $|\lambda|\le1$ ∣ λ ∣ ≤ 1 , then $|\phi(Z)|+ |\phi(D)|\le \|\phi\|$ ∣ ϕ ( Z ) ∣ + ∣ ϕ ( D ) ∣ ≤ ∥ ϕ ∥ . In particular, a functional which attains its norm at $Z$ Z vanishes at $D$ D . We use four explicit discs: two of them lead to the results above, and the other two give a new proof of Kadison's characterization of the extreme points of the unit ball of $\mathfrak{A}$ A . To the best of our knowledge, the above characterization of the absolute value without the bidual, and the polar factorization at arbitrary norming contractions, do not appear in this form in the literature. We hope that the elementary approach taken here may be of use in a first course on operator algebras. 
+ Primarily human-written text Human understanding: all parts Jordan decomposition Norm attainment absolute value of a functional discs in the unit ball polar decomposition of functionals 
+
+ Nov 26, 2026 23 pages 
+ PDF View work 
+ hexagon: 2611.01130 v 1 
+ math.NT — Number Theory
+ Local Capacity and Thresholds for Simultaneous Egyptian Fraction Packings 
+ Contributed by pengcheng chen
+ We study pairwise disjoint sets of denominators in a common interval whose reciprocal sums are prescribed rational numbers.
+Put $L=\log N$ L = lo g N and $U=\log L$ U = lo g L . For targets in a fixed compact subinterval of $(1/d,\infty)$ ( 1/ d , ∞ ) satisfying a common denominator condition, our sufficient and necessary bounds give the same first two terms in the loss from the harmonic mass of $[d,N]$ [ d , N ] , namely $U^2/(2L)+U\log U/L$ U 2 / ( 2 L ) + U lo g U / L . The construction also bounds the number of terms in each group.
+For unit targets, let $\mathfrak C_N$ C N ​ be the maximum reciprocal mass compatible with the zero-residue conditions at the primes above $\sqrt N$ N ​ .
+For all but $O(X^{11/12})$ O ( X 11/12 ) integers $N\le X$ N ≤ X , both the maximum number of disjoint unit sums and the largest integer representable by a single subset are equal to $\lfloor\mathfrak C_N\rfloor$ ⌊ C N ​ ⌋ .
+If $X_j$ X j ​ denotes either the least height permitting $j$ j disjoint unit sums or the least height permitting one representation of $j$ j , then
+ $
+ \log X_j=j-\gamma+\frac{(\log j)^2}{2j}
+ +\frac{\log j\,\log\log j}{j}
+ +O\!\left(\frac{\log j\,\log\log\log j}{j}\right).
+$ lo g X j ​ = j − γ + 2 j ( lo g j ) 2 ​ + j lo g j lo g lo g j ​ + O ( j lo g j lo g lo g lo g j ​ ) . 
+ Primarily AI-generated text Human understanding: some parts disjoint packings egyptian fractions modular subset sums reciprocal sums smooth numbers 
+
+ Nov 26, 2026 21 pages 
+ PDF View work 
+ hexagon: 2611.01129 v 1 
+ math.CO — Combinatorics
+ Eventual interlacing of large-block set-partition polynomials 
+ Contributed by Chengyi Fang
+ Let $P_n(t)$ P n ​ ( t ) count set partitions of $[n]$ [ n ] by the number of blocks of size at least four. For all sufficiently large $n$ n , its $\lfloor n/4\rfloor$ ⌊ n /4 ⌋ zeros are simple and negative, and $P_n$ P n ​ interlaces $P_{n+j}$ P n + j ​ strictly in the prescribed direction for $1\le j\le4$ 1 ≤ j ≤ 4 . The proof matches absolute zero counts at a reciprocal-polynomial limit and an Airy limit, using uniform saddle estimates between them. The global angular minimum on a bounded range of radii is certified with outward-rounded interval arithmetic. We give the limiting empirical zero distribution, fixed-rank asymptotics and adjacent-row displacement at the Airy edge, and effective bounds at both ends. Integer and interval computations certify every nonconstant row through $2004$ 2004 . We also prove a coefficient-order inequality valid for every block-size threshold. 
+ Author comments: Verification programs, root-isolation certificates and research records are archived with the first public release at https://github.com/F1Justin/MathLab/releases/tag/v1.0.0. The eventual threshold is not explicit, and the all-row conjecture remains open.
+ Primarily AI-generated text Human understanding: no parts 
+
+ Nov 26, 2026 17 pages 
+ PDF View work 
+ hexagon: 2611.01128 v 1 
+ math.CA — Classical Analysis and ODEs
+ Finite attainment in Révész's cosine extremal problem 
+ Contributed by Mingon Kim
+ Among nonnegative continuous cosine series with constant term $1$ 1 , first coefficient $a$ a , and nonnegative higher coefficients, consider the infimum of the value at zero. A trigonometric polynomial attains this infimum exactly when $|a|\leq 4/3$ ∣ a ∣ ≤ 4/3 . Outside this interval every admissible polynomial can be improved by introducing one higher frequency, chosen by simultaneous approximation at its zeros. This answers the finite-degree question of Révész, including the case $a=1.85$ a = 1.85 . As a consequence, every admissible polynomial has objective strictly above Landau's infimum $V$ V . An explicit sum of two squared moduli of degree $126$ 126 gives $V<34.488157$ V < 34.488157 . 
+ Author comments: The original preprint and its Lean formalization and integer verifier are available at https://doi.org/10.6084/m9.figshare.35124661.v1. This version adds references to Arestov and Kondrat'ev (1990) and Arestov (1992).
+ Primarily AI-generated text Human understanding: some parts 
+
+ Nov 26, 2026 5 pages 
+ PDF View work 
+ hexagon: 2611.01127 v 1 
+ quant-ph — Quantum Physics
+ Formally Verified Asymptotic Optimality of Parallel Find-Any Search and Machine-Checked Benchmark Improvements in Lean 4 
+ Contributed by Robert Kadlec
+ A general finite-n query lower bound and an exact asymptotic optimality theorem are proved in Lean 4.35.0 for parallel GroverFindAny under the frozen specifications of DeepMind's formal-quantum-computation benchmark suite (arXiv:2611.09822v3). While the restricted single-checkpoint infimum rho_* = 1/2 + 1/pi was previously established by Fang and Heunen (2026), it is proved here that inf{R in R : Feasible(m,k,R)} = 1/2 + 1/pi across all OracleDynamicCircuit programs--permitting arbitrary finite workspace, adaptive intermediate measurements, and nested qWhile loops under uniform k-subset averaging, probability-one success, and expected parallel rounds--on all 121 dyadic grid cells.
+
+Two supplementary verified constructions are presented: a 5/16-module rewrite by which ArcsinK25ConstCost is reduced from 369,800 to 366,200 (3,662 T x 100 Q, TOFF=0, -0.9735%, with exact compiled counts and a 100-qubit non-vacuity witness), and single-cell (1024, 512) GroverFindAll bounds lowered by 0.038% (sign-only walk) and 0.946% (to 26,768,771,052/10^12 via 14 Kraus filters with restarts, proved uniformly for all n >= 80,000 above the inherited cutoff, exact fallback below); partial THCFactorization foundations are documented in Appendix B. All new derivations, formalizations, audits, and prose were produced purely by AI systems under human supervision; formal claims are machine-checked in Lean 4.35.0 against frozen libraries using standard axioms only, with the flagship FindAny theorems also accepted by two third-party kernels (nanoda, con-ron). 
+ Primarily AI-generated text Human understanding: some parts Lean 4 arcsin formal verification parallel Grover search pure AI-generated mathematics quantum Hoare logic quantum algorithms quantum arithmetic weak measurement 
+
+ Nov 26, 2026 26 pages 
+ PDF View work 
+ hexagon: 2611.01126 v 1 
+ math.AG — Algebraic Geometry
+ Nested-Ovals Fewnomial Systems: A Universal Two-Parameter Disproof of Kouchnirenko's Conjecture for All (t_1, t_2) >= (3, 3) 
+ Contributed by Ivan BESEVIC
+ For positive integers $t_1, \dots, t_n \ge 2$ t 1 ​ , … , t n ​ ≥ 2 , let $\mathcal{S}_n(t_1, \dots, t_n)$ S n ​ ( t 1 ​ , … , t n ​ ) denote the maximum number of nondegenerate strictly positive real solutions of a square polynomial system $f_1(x) = \cdots = f_n(x) = 0$ f 1 ​ ( x ) = ⋯ = f n ​ ( x ) = 0 where each $f_i$ f i ​ has at most $t_i$ t i ​ monomials, and write $\mathcal{S}(t_1, t_2) := \mathcal{S}_2(t_1, t_2)$ S ( t 1 ​ , t 2 ​ ) := S 2 ​ ( t 1 ​ , t 2 ​ ) . Kouchnirenko's 1975 conjecture posited $\mathcal{S}_n(t_1, \dots, t_n) \le \prod_{i=1}^n (t_i - 1)$ S n ​ ( t 1 ​ , … , t n ​ ) ≤ ∏ i = 1 n ​ ( t i ​ − 1 ) . We introduce a nested-ovals curve family $f_1(u, v) = u + v - 1 + \sum_{k=1}^{t_1-3} (-1)^{k-1} L^{-k^2} (uv)^{-k} = 0$ f 1 ​ ( u , v ) = u + v − 1 + ∑ k = 1 t 1 ​ − 3 ​ ( − 1 ) k − 1 L − k 2 ( uv ) − k = 0 coupled to an inductively constructed lower-envelope $t_2$ t 2 ​ -nomial $F_{t_2}(u, v) = 0$ F t 2 ​ ​ ( u , v ) = 0 with an asymmetric tail. We prove four results, all completely formalized in Lean 4 (v4.36.0, Mathlib4, 7,575 lines) with zero sorry, zero native_decide, and only the three standard axioms [propext, Classical.choice, Quot.sound]: (1) $\mathcal{S}(t_1, t_2) \ge t_1 t_2 - t_1 - 2 = (t_1 - 1)(t_2 - 1) + (t_2 - 3)$ S ( t 1 ​ , t 2 ​ ) ≥ t 1 ​ t 2 ​ − t 1 ​ − 2 = ( t 1 ​ − 1 ) ( t 2 ​ − 1 ) + ( t 2 ​ − 3 ) for all $t_1 \ge 4, t_2 \ge 3$ t 1 ​ ≥ 4 , t 2 ​ ≥ 3 (and $\mathcal{S}(3, t_2) \ge 3t_2 - 4$ S ( 3 , t 2 ​ ) ≥ 3 t 2 ​ − 4 ), raising the asymptotic slope in $t_2$ t 2 ​ from $t_1 - 1$ t 1 ​ − 1 to $t_1$ t 1 ​ for every fixed $t_1 \ge 3$ t 1 ​ ≥ 3 ; (2) $\mathcal{S}(t, t) \ge t^2 - t - 2 = (t - 1)^2 + (t - 3) > (t - 1)^2$ S ( t , t ) ≥ t 2 − t − 2 = ( t − 1 ) 2 + ( t − 3 ) > ( t − 1 ) 2 for every $t \ge 4$ t ≥ 4 ; (3) $\mathcal{S}_n(t, \dots, t) \ge (t^2 - t - 2)^{\lfloor n/2 \rfloor} (t - 1)^{n \bmod 2}$ S n ​ ( t , … , t ) ≥ ( t 2 − t − 2 ) ⌊ n /2 ⌋ ( t − 1 ) n mod 2 for all $n \ge 2$ n ≥ 2 and $t \ge 4$ t ≥ 4 , yielding an exponential disproof of Kouchnirenko's conjecture for every fixed $t \ge 4$ t ≥ 4 ; (4) An explicit symmetric integer quadrinomial record $\mathcal{S}(4, 4) \ge 10$ S ( 4 , 4 ) ≥ 10 and $B(2, 4) \ge 10$ B ( 2 , 4 ) ≥ 10 (7 distinct shared monomials, degrees 12 and 47), certified via exact rational 2D Newton-Banach contraction in Lean 4, simultaneous Pandrosion-residue complex root certification (pandsysroots v0.34.0), and 520-digit verification, alongside 520-digit certified systems for $\mathcal{S}(4,5) \ge 14$ S ( 4 , 5 ) ≥ 14 , $\mathcal{S}(4,6) \ge 18$ S ( 4 , 6 ) ≥ 18 , $\mathcal{S}(5,5) \ge 17$ S ( 5 , 5 ) ≥ 17 , and $\mathcal{S}(5,6) \ge 22$ S ( 5 , 6 ) ≥ 22 . 
+ Author comments: 8 pages. Complete Lean 4.36.0 formalization (7,575 lines, zero sorry, standard axioms only), Rust pandsysroots v0.34.0 certification, and 520-digit Python verification: https://github.com/ivan-fr/fewnomial-bivariate-kouchnirenko | Zenodo archive: https://doi.org/10.5281/zenodo.24557840
+ A mix of human-written and AI-generated text Human understanding: some parts 
+
+ Nov 26, 2026 8 pages 
+ PDF View work 
+ hexagon: 2611.01125 v 1 
+ math.RT — Representation Theory
+ A counterexample to a folklore conjecture on Gelfand pairs 
+ Contributed by Rui Chen, Jiewen Wang
+ We construct a connected symmetric pair over $\Q_5$ for which every irreducible unramified principal series has at most one invariant linear form, whereas an explicit irreducible admissible representation has exactly
+two. The ambient group is the subgroup of $\GL_2\times\GL_2$ defined by $\det(g_1)\det(g_2)=1$ det ( g 1 ​ ) det ( g 2 ​ ) = 1 , and the symmetric subgroup is a twisted diagonal copy of $\SL_2$. The construction uses the two constituents of the
+restriction to $\SL_2(\Q_5)$ of a quadratic principal series of $\GL_2(\Q_5)$. It gives a counterexample to the formulation of a folklore conjecture on Gelfand pairs recorded by Aizenbud and Sayag in terms of generic unramified principal series. 
+ Primarily human-written text Human understanding: all parts 
+
+ Nov 26, 2026 5 pages 
+ PDF View work 
+ hexagon: 2611.01124 v 1 
+ math.LO — Logic
+ Working Backwards from the Formal Proof of the Riemann Hypothesis: Mathematical Discovery by Navigating Evolving Relational Topologies 
+ Contributed by Andy E Williams
+ The AI-assisted formal proof of the Riemann hypothesis released in 2026 raises fundamental questions about the future of mathematics. Mathematical proofs may increasingly exceed the length, complexity, and other limits within which human mathematicians can independently validate, reconstruct, or understand them using existing tools. Could AI eventually produce mathematics faster than humans can meaningfully contribute to it? Could the proliferation of mathematical objects whose generative relationships cannot be reconstructed threaten the functional coherence of mathematics as a collectively navigable body of knowledge? Or could these developments instead signal the beginning of a fundamentally different mathematics? This paper investigates these questions by proposing a general functional model of mathematical information and identifying a potential systematic blind spot in mathematical discovery. The central hypothesis is that any human or artificial mathematical observer lacking a model of information with adequate functional and energetic closure may be unable to systematically distinguish between two classes of mathematical operations: local coherence (L) operations, composed through direct relationships among sufficiently known functions and operands using functional information that is complete with respect to the targeted problem; and global coherence (G) operations, composed or generated through potentially indirect relationships among partially known functions and operands using partial functional information and recursive assessment. Where discovering a mathematical object requires generating or correcting relationships outside an observer's existing operative closure, that observer may correctly execute its available mathematics while remaining systematically unable to discover the object. The distinction concerns two different mathematical capabilities: navigating relationships that are already operable, and discovering the dynamics through which new relationships become operable. The proposed functional model represents mathematical information within an evolving mathematical information space (M-space), in which mathematical objects, operators, assessments, histories, corrections, and their functional work requirements become operands of further mathematical operations. Functional and energetic closure provide the proposed conditions for recursively navigating and correcting these relationships under finite available work. Mathematical discovery can consequently be investigated as navigation through a target-relative fitness landscape whose operative topology may itself change through discovery. A further M-Tower conjecture investigates whether embedding the same representation of mathematical information into every dimension N (collectively the M-Tower of M-space) creates a series of representations capable of together representing any geometric, topological, algebraic, and calculational relationships through recursively composable mathematical structures across dimensions. The model predicts that a second-order model of information (one with an explicit model of itself through which it can correct itself) can combinatorially with each use and exponentially in total, expand the navigability and discoverability of mathematical information, as well as capacity to make mathematics understandable to humans. Prior work has developed representation-changing and operator-generating methods for substantial classes of problems; the additional conjecture here is that a single recursively correctable, functionally and energetically closed infrastructure can support these discovery dynamics across mathematical and other functional domains. Working backwards from the documented Riemann hypothesis proof, this paper investigates these predictions. The established bounded results demonstrate conditions under which mathematical information is lost or recovered and previously unavailable mathematical continuations become operable. Finally, the model identifies and strongly types mathematical contributions humans can currently make, including cross-domain functional-pattern discovery, generation of mathematical relationships, global-coherence assessment, and transmission of reconstructible mathematical understanding. It also identifies functional and energetic conditions under which future human contributions may remain unavailable to particular artificial systems. The resulting implication is not that mathematics is ending for humans, but that a new and very different mathematics may be beginning. 
+ Primarily human-written text Human understanding: some parts 
+
+ Nov 26, 2026 122 pages 
+ PDF View work 
+ hexagon: 2611.01123 v 1 
+ math.GT — Geometric Topology
+ Algebraic Comparison of Torus Boundary States and an Obstruction to Completion 
+ Contributed by Hao-Yu Sun
+ Torus boundary states admit both root-of-unity coordinates and formal-series descriptions, but identifying finite states need not identify their completions. We construct an injective algebraic comparison between compatible Newton interpolation and Hopf-pairing data and the coefficient models of Gukov--Manolescu and Guicardi--Jagadale. The common domain is $\mathbb Z[A,A^{-1}][v]$ Z [ A , A − 1 ] [ v ] , with three copies indexed by the nonzero mod-two residues of half-integral exponent lattices. A chosen filling functional takes value one on its normalized reference state and zero on an independent state. The domain exhausts the finite states generated from the reference state by the specified spectral coordinate over the common coefficient ring. We then impose uniform formal convergence together with discrete root coordinates on the first model and specified uniform Laurent-series topologies on the other two. A cyclotomic interpolation sequence converges to zero in the first model and to the reference state in the other two. Every coordinate projection of the resulting closed relation is therefore noninjective. The obstruction persists in extensions retaining these topologies and the scalar multiples of the reference state. The same sequence produces a zero-framed trefoil limit, whose relation to a negative-definite plumbing retains an explicitly computed framing scalar in the target coefficient field. 
+ A mix of human-written and AI-generated text Human understanding: some parts Hopf pairing completion obstruction cyclotomic interpolation torus boundary state 
+
+ Nov 26, 2026 22 pages 
+ PDF View work 
+ hexagon: 2611.01121 v 1 
+ math.GT — Geometric Topology
+ Heegaard realizations of unified WRT invariants and radial comparisons with $\widehat Z$ Z : The Poincaré sphere and completion obstructions 
+ Contributed by Hao-Yu Sun
+ We compare Heegaard realizations of the Witten--Reshetikhin--Turaev (WRT) invariant, Habiro's unified invariant, and homological-block $\widehat Z$ Z series, keeping their distinct coefficient and convergence domains. For the Poincar\'e sphere, a genus-two gluing adapted to an open-book page computes the canonical extended Reshetikhin--Turaev scalar
+at every root order $k\ge2$ k ≥ 2 . An explicit lift to a joint cyclotomic and power-series completion then recovers the oriented block, including its exceptional additive term. For Heegaard gluings with unimodular meridian-to-longitude block, finite Gram-matrix sewing and capping realize Habiro's known unified invariant in arbitrary genus. Composing this realization with Murakami's theorem gives a radial comparison on its stated class of negative-definite unimodular plumbings satisfying its leaf condition. Completion and nonuniqueness obstructions explain why root values alone do not determine a disk series; in particular, the matched-order Bailey polynomials for $\Sigma(2,3,7)$ Σ ( 2 , 3 , 7 ) do not form the required compatible cyclotomic sequence. A separate rank-one calculation identifies the refined scalar vacuum and its shifted
+refinement parameter. 
+ A mix of human-written and AI-generated text Human understanding: some parts Habiro ring Heegaard splitting Ohtsuki series radial limit unified WRT invariant 
+
+ Nov 26, 2026 36 pages 
+ PDF View work 
+
+ Browse all works → 
+
+ © 2026 Hexagon Mathematics Foundation 
+ API RSS feeds Report a problem Contact 
+ 

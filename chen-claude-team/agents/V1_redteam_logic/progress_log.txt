@@ -1,0 +1,68 @@
+V1_redteam_logic progress log (intermediate findings; final report goes in the reply to the lead)
+=====================================================================================
+
+[stage 1] read THEOREM.md, wsieve.py, tail.py, verify.py, selftest.py, gen_cells.py (A5), all read-only.
+
+[stage 2] Lemma A vs local Grenie-Molteni TeX (agents/A1_foundations/sources/src_1709.07609v3/main_single.tex)
+  - Corollary 1.2 is at lines 326-339.  Statement (second display, for pi_C):
+      | |G|/|C| pi_C(x) - int_2^x du/log u | <= sqrt(x) [ (1/(2pi) + 3/log x) log Delta_L
+                                                        + (log x/(8pi) + 1/(4pi) + 6/log x) n_L ],  all x >= 2.
+    -> constants in THEOREM.md section 2 (E1) are transcribed correctly.
+  - pi_C definition: lines 206-212: #{p non-ramified in L/K, Norm p <= x, Artin symbol = C}.  matches.
+  - hypothesis: abstract line 179-180 "Riemann hypothesis for the Dedekind zeta functions"; the proof (lines 442-494)
+    reduces to Hecke L-functions L(s,chi,L/E), E = fixed field of <g>, whose product is zeta_L.  So for L = Q(zeta_m)
+    Dirichlet-GRH suffices.
+  - L = Q (m = 1): Theorem 1.1 covers it (line 2474-2475, via Schoenfeld + direct computation on [1,59]).
+    Proof of Cor 1.2 (section 6, line 3331-3469): for x in [2,193) it uses  log Delta_L / n_L >= (1/2) log 3
+    (line 3341) and a check for 2 <= n_L <= 20 only (GP code line 3370: "if(nL>1, ...)"), i.e. the range x<193 is
+    NOT argued for L = Q; for x >= 193 the proof is partial summation from Theorem 1.1 and is valid for L = Q.
+    T_4 only uses x = N >= 4e18, so this is harmless (wording issue only: Lemma A "m >= 1, x >= 2").
+  - discriminant of Q(zeta_m): standard formula m^phi(m) / prod_{p|m} p^{phi(m)/(p-1)}, valid for all m.
+
+[stage 3] hand check of Lemma 1,2,3,4,5, Prop 1,2, (4.1), (5.1), main term, uniformisation, (b), cell inequality (I),
+  (B1)-(B8) derivations, tail (T1)-(T10): no error found by hand so far (details in final report).
+
+[stage 4] test_lemma3.py (exact Fractions): 2242 prime sets, 1,568,266 subsets, a=1..3: (3.1), Lemma 3 (cond + uncond),
+  Lemma 4: NO VIOLATION.  Hypothesis e_{2a}(B)<=V(B) is not vacuous: when it fails the conclusion failed in 398/487 cases.
+  log: test_lemma3.log
+[stage 5] test_pointwise.py quick run (546 configs, 1,989,534 n): Prop 1, Prop 2, Lemma 5, (4.1), (5.1), main-term
+  coefficient identities, trivial bound (b): NO VIOLATION. bigger runs (seed 2,3) in background.
+[stage 6] tail_indep.py (own code, no import of A5): eta_bar = 0.96361876, 1-eta_bar = 0.03638124, CV = 0.73987562,
+  rho = 5.10528409, deltaE = 0.01007435, log RHS(T) at L3 = -608.1947  -> identical to A5 tail_k4.log.
+  L-specific evaluation on a grid L in [1e5, 1e31]: eta(L) <= 0.96281025 < eta_bar; RHS decreasing; all side
+  conditions hold (m>=5, theta <= beta_m < c3 theta, m <= mbar, Lemma-3 cond for blocks 1,2, log modulus <= L).
+  analytic (T2)-type bounds vs exact block data inside the table: all consistent.  logs: tail_indep_k4.log, _k5.log
+[stage 7] test_pointwise.py seeds 2,3: 1985+1986 configs, 12.5M + 12.7M integers n: NO VIOLATION
+  (logs test_pointwise_seed2.log, _seed3.log).
+[stage 8] E2 (Rosser-Schoenfeld): original Project Euclid PDF is a scan (not machine readable through the fetch tool).
+  Secondary confirmation: Axler, arXiv:1703.08032, sect. 5.1 quotes RS Theorem 5 exactly as used
+  (lower bound x>1, upper bound x>=286, error 1/(2 log^2 x)).  Dusart arXiv:1002.0442 Thm 6.10 / Thm 6.9 (6.5) give
+  stronger statements (|.| <= 1/(10 ln^2 x)+4/(15 ln^3 x), x>=10372;  pi(x) <= x/ln x (1+1.2762/ln x), x>1).
+  Numerics (test_inputs.py, primes <= 1e7): no violation; the upper bound of Theorem 5 fails at p=283 and at many
+  smaller primes, never for x >= 286  -> the threshold 286 is consistent.  (2.1) and the (B7) Stieltjes/count bounds:
+  0 violations on 4000 random intervals.
+[stage 9] Lemma A numerics (145 odd moduli incl. non-squarefree and m > x, x <= 2e6): max |err|/E = 0.2846 (m=1,x=562).
+[stage 10] cell_spot.py: first 38 cells (all with y < 1e7) recomputed by brute-force enumeration of D*, exact ell(m),
+  and exhaustive maximisation over all subsets S_i: brackets agree with A5 to 6 digits, our margins are slightly larger
+  (cell 0: 4.5568 vs A5 4.4540) -> A5 on the safe side.  log: cell_spot_k4.log
+[stage 11] mainterm_check.c: 15 values of N (2^20 .. 1e9, incl. primorials and N divisible by block/weight primes)
+  x 4 configurations: direct sum_p X(N-p) agrees with Li(N) V+(S) [bracket(S)] to relative 1e-4..1e-5,
+  |S-M|/sqrt(N) <= 0.11; (4.1) holds in every case.  log: mainterm_check.log
+[stage 12] Johnston-Starichkova (arXiv:2208.01229v3, local TeX main.tex lines 621-637, Lemma "epilem") specialise the
+  same GM corollary to K=Q, L=Q[e^{2 pi i/q}] and obtain c_pi = 3/(8pi) + (6+1/pi)/(4 log X) + 6/log^2 X, which is
+  exactly  c0(log x) + c1(log x) * (1/2) log x  divided by log x  -> independent published confirmation of Lemma A's form
+  (error NOT divided by phi(q); log Delta <= phi(q) log q).
+[stage 13] a5_copy/: A5's verify.py 4, verify.py 5 and A5_NO_VPLUS=1 verify.py 4 rerun in a private copy: all exit 0,
+  numbers identical to A5's logs (a5_verify_rerun.log).
+[stage 14] cells_indep.py (second implementation of (I) written from the text (B1)-(B8)): all 780 cells of k=4 and of
+  k=5 confirmed; brackets agree with the stored ones to 5e-9 (= A5's outward rounding), margins >= A5's.
+  min bracket 0.020674 (cell 217), min margin 4.4540 (cell 0).  Note: the trivial part B is up to 54% of the main term
+  (cell 57) -> sensitivity point, but rigorous.   logs: cells_indep_k4.log, cells_indep_k5.log
+[stage 15] test_misc.py: Lemma 2 (200k random), Prop 1 abstract form (200k), Lemma 1 identity, (T9) counting
+  inequalities, elementary inequalities, l(m) vs known discriminants (m=3,5,9,15,45): no violation.
+  (Li(N) >= N/L + N/L^2 - 3 fails at N=4, outside the range L>=42 where it is used.)
+[stage 16] Lemma A, m = 1, x in [2,400] checked directly: max ratio 0.3072 (lemmaA_m1_smallx.log).
+[stage 17] wording-level finding: certificate has Q2 > 1e7 in many cells; wsieve.top_data effectively uses
+  Q2_eff = min(Q2, 1e7) (squares of q >= 1e7 are bounded trivially via 1/(W-1)); for z1 >= 1e7 Q2 is ignored
+  (G = {(q,1)}).  Valid, but section 4's definition of G should be stated with the truncated Q2.
+FINAL: no fatal or repair-needed mathematical error found in T_4 (nor T_5); see final reply for the full review record.

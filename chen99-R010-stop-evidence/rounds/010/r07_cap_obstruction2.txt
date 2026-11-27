@@ -1,0 +1,11 @@
+N, support primes 4000000000000000012 663
+G star, min weighted reciprocal mass 2.75952635 0.3859206447688726
+all CRT class density upper (model), lower (all stored upper caps) 0.004232503032650678 0.006915675194814162
+29 surviving weights 15 moment 0.8203576674941865 bill floor 8268798323710241 over coarse lower floor 3513413664902121
+47 surviving weights 68 moment 0.7233395070199945 bill floor 7290903395088592 over coarse lower floor 2535518736280472
+73 surviving weights 146 moment 0.6613962888030626 bill floor 6666546484374384 over coarse lower floor 1911161825566264
+97 surviving weights 216 moment 0.6339037417529837 bill floor 6389435248665932 over coarse lower floor 1634050589857812
+149 surviving weights 459 moment 0.5884644441645099 bill floor 5931429670589458 over coarse lower floor 1176045011781338
+239 surviving weights 830 moment 0.5461172711026189 bill floor 5504591173793774 over coarse lower floor 749206514985654
+499 surviving weights 1318 moment 0.49829953951976885 bill floor 5022612160952160 over coarse lower floor 267227502144040
+997 surviving weights 1647 moment 0.4668970307345277 bill floor 4706090450614714 over coarse lower floor -49294208193406

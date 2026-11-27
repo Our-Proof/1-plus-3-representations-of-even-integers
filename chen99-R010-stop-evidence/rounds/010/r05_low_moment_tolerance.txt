@@ -1,0 +1,37 @@
+H,E2,E3 1.0783242386705 0.5724807407279249 0.19959935639114323
+positive mass slack coefficients P2,D9 1.4158322633869245 12.80912761326767
+P2 strict lower margin 104898132830595 D9 strict lower margin 269217082988368
+D9 A3 demand negative upper -89739027662789.5
+P2 e1 only fractional tolerance 0.004825576854413082 e2 only 0.018178904956923213 common 0.0038133309725531333
+  e1 fraction 0 max e2 fraction 0.018178904956923213
+  e1 fraction 1/1000 max e2 fraction 0.014411706649782327
+  e1 fraction 1/500 max e2 fraction 0.010644508342641438
+  e1 fraction 3/1000 max e2 fraction 0.006877310035500549
+  e1 fraction 1/250 max e2 fraction 0.003110111728359661
+D9 (A3>=0) e1 only fractional tolerance 0.001303648435843431 e2 only 0.004241406428714026 common 0.000997159269227645
+  e1 fraction 0 max e2 fraction 0.004241406428714026
+  e1 fraction 1/1000 max e2 fraction 0.0009879169816378035
+  e1 fraction 1/500 max e2 fraction -0.0022655724654384187
+  e1 fraction 3/1000 max e2 fraction -0.005519061912514641
+  e1 fraction 1/250 max e2 fraction -0.008772551359590862
+P2 rectangle 0.0038 0.0038 slack 366711974309
+P2 rectangle 0.004 0.003 slack 635380114206
+P2 rectangle 0.003 0.006 slack 5062361283895
+P2 rectangle 0.002 0.010 slack 3719020584409
+P2 rectangle 0.001 0.014 slack 2375679884923
+ordinary arbitrary mask, u=sum 1/(p-1), v=sum 1/(p-1)^2
+mask u cap 1/200 conservative P2 error margin 58195972995181
+mask u cap 1/125 conservative P2 error margin 29932768999899
+mask u cap 1/100 conservative P2 error margin 10989837963864
+mask u cap 11/1000 conservative P2 error margin 1488133934092
+mask u cap 3/250 conservative P2 error margin -8033729103516
+smallest single divisor with positive ideal P2 margin 97 remainder floor 7033244497550
+reduced actual mass upper 10000000000000000 margin 217462345071852 common relative tolerance 0.00796819526287305
+reduced actual mass upper 9900000000000000 margin 359045571410544 common relative tolerance 0.01328893816946876
+reduced actual mass upper 9800000000000000 margin 500628797749237 common relative tolerance 0.018718267665994996
+reduced actual mass upper 9700000000000000 margin 642212024087929 common relative tolerance 0.024259542100593934
+reduced actual mass upper 9500000000000000 margin 925378476765314 common relative tolerance 0.03569206619724017
+updated L,M 4813336234953901 10079503918050280 P2 slack 169121858691201 common relative tolerance 0.00614803719075169 D9 slack 847230615733822 A3 demand -282410205244607.5
+mean-variance admissible; ideal mean variance excess 0.03164308813674858 ideal V mean relative shortfall 0.010944871285523813
+updated L,M 4813336234953901 10026756535672939 P2 slack 243803304470248 common relative tolerance 0.008909534603162076 D9 slack 1522878567871009 A3 demand -507626189290336.5
+mean-variance admissible; ideal mean variance excess 0.04585612935610743 ideal V mean relative shortfall 0.015860949831633483

@@ -1,0 +1,9 @@
+(M1) Lemma 2: 200000 random tests, violations so far 0; with x_1 > delta_1 the inequality fails as expected: True
+      Prop 1 abstract form: 200000 random tests done, total violations 0
+(M2) Lemma 1 identity: checked m<40, J<45; violations 0
+(M3) (T9) counting inequalities: violations 0
+      (informational, outside the range where the theorem uses it: Li bound N/L+N/L^2-3 fails at N=4)
+(M4) Li lower bounds: violations 0
+(M5) elementary inequalities / monotonicity: violations 0
+(M6) ell(m): violations 0
+RESULT: NO VIOLATION

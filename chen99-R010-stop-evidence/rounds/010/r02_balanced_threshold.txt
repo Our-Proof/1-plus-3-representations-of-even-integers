@@ -1,0 +1,5 @@
+small-factor cutoff 47 mask count 16384 Euler total residual cap 1703673/250000000
+deldelta 1/20 density > 26583/500000 threshold 8/3
+delta 1/10 density > 9213/200000 threshold 8/3
+delta 1/5 density > 31909/1000000 threshold 320/117
+delta 1/4 density > 3133/125000 threshold 48/17

@@ -1,0 +1,1866 @@
+% !TeX program = xelatex
+% UTF-8. Compile with XeLaTeX (re-run for references), or with Tectonic.
+% The document contains all chapters and references in this single source.
+\documentclass[UTF8,11pt,fontset=fandol]{ctexart}
+\xeCJKsetup{CJKecglue={\hskip 0pt plus .16em},CJKglue={\hskip 0pt plus .10em minus .04em}}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=26mm,right=26mm,
+            headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,tabularx,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks=true]{hyperref}
+\definecolor{rhlink}{HTML}{154D78}
+\definecolor{rhmuted}{HTML}{586876}
+\hypersetup{linkcolor=rhlink,urlcolor=rhlink,citecolor=rhlink,pdflang={zh-CN},
+            pdftitle={黎曼假设证明研读·第二轮},pdfsubject={周期、整格与相邻尺度}}
+\IfFileExists{cmmib7.pfb}{}{\AtBeginDocument{\DeclareFontShape{OML}{cmm}{b}{it}{<->cmmib10}{}}}
+\newcommand{\sourcefile}[3]{\href{https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/#1\##2}{#3}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{1.5pt plus 0.4pt}
+\fancyhf{}
+\fancyhead[L]{\small\color{rhmuted}黎曼假设证明研读·第二轮}
+\fancyhead[R]{\small\color{rhmuted}\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\pagestyle{fancy}
+\ctexset{section={format=\Large\bfseries\raggedright},
+         subsection={format=\large\bfseries\raggedright}}
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\vspace*{0.19\textheight}
+\noindent{\fontsize{28}{38}\selectfont\bfseries 黎曼假设证明研读·第二轮\par}
+\vspace{1.0em}
+\noindent{\Large 周期、整格与相邻尺度\par}
+\vspace{2.8em}
+\begin{abstract}
+原证明把素数幂上的斜坡权同时解释为Mellin核与整除重数。我们从复乘周期的常数项、Rallis内积、局部Galois参数和整Hodge--Tate映射重建这两种解释之间的算术比较，并算出宿主域改变时一项平均周期的精确差值。对第40题，平方根尺度上的相邻差与\((\psi(x)-x)/\sqrt{x}\)在同一点只差有界量。它在每个零点上的作用可以精确计算。结合第40题项目此前的纸笔估计，检验位置可固定为同一二幂层内的整数对\(n^2,n(n+1)\)，整层共用一份算术预算。尚待控制的是这些位置上两个实际周期的有符号差。
+\end{abstract}
+
+\vfill
+\noindent{\large\color{rhmuted}研读报告\,·\,2026年11月23日\par}
+\vspace*{0.10\textheight}
+\clearpage
+\pdfbookmark[1]{目录}{contents-front}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ---------- intro ----------
+\section{证明在哪里需要算术几何}\label{sec:r2-intro}
+
+Alpöge于2026年11月20日公布的形式证明给出普通RH，以及任意模数的Dirichlet特征在\(\Re s>1/2\)处的非平凡无零结论。对主特征，\(s=1\)按极点单独处理。对非本原特征，由本原特征删除的有限个Euler因子在这一区域均非零。本文的源码行号固定在公开初版。11月22日维护版改变了导入和顶层证明的组装，五条主定理的类型保持一致。\href{https://alpo.ge/remark.pdf}{作者公告}\quad\href{https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean}{初版主定理}\quad\href{https://github.com/leanprover-community/riemann-hypothesis/blob/e2d63d253904/src/Main.lean}{维护版主定理}\quad\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean社区说明}
+
+普通\(\zeta\)最能说明问题。在实数\(x\ge2\)处，取
+\begin{equation}\label{eq:r2-G}
+ G_1(x)=\sum_{n\le x}\Lambda(n)\left(\frac{x}{n}-1\right)
+                 -x\log x+(1+\gamma_{\rm E})x ,
+\end{equation}
+其中\(\gamma_{\rm E}\)是Euler常数。单个斜坡\(x/n-1\)的Mellin积分为\(n^{-s}/[s(s-1)]\)。素数幂上的对数权把这些斜坡之和变为\(-\zeta'(s)/\zeta(s)\)乘这个有理因子，最后两个校正项消掉\(s=1\)的主部。若\(\rho\)为重数\(m\)的非平凡零点，得到的极点留数为\(m/[\rho(1-\rho)]\)。实零点给出正留数，对Dirichlet族则需先用非负的特征权把零点重数相加。
+
+对固定的\(1/2<\theta<1\)，若存在\(\Re\rho>\theta\)，解析端证明每个充分靠后的幂区间\([Y,Y^{3/2}]\)中都存在一个尺度，使相应的实素数和大于\(C x^\theta\)，其中\(C>0\)可预先给定。算术端给出任意远的完整窗口，在其上该和处处至多为\(x^\theta\)。这两组量词互相矛盾。让\(\theta\)趋向\(1/2\)，再用函数方程，就得到了临界线结论。几何的工作正是找出后一种窗口。它无需选中预先指定的\(x\)，这一点决定了移用此法时会遇到哪些困难。\href{https://drive.google.com/file/d/1ZOk-YPCH9dSk1ngiDYWsGCveVvkfonFo/view}{第一轮第3节的Mellin变换、两侧尾积分与极点判据}
+
+\subsection{从一个整数的大小到一族周期配对}
+
+设非零整数\(n\)对每个素数\(p\)至少被\(p^{a_p}\)整除。把这些不等式取对数相加就有
+\(\sum_p a_p\log p\le\log|n|\)。若要在左边制造式\eqref{eq:r2-G}这样的素数和，需要三个环节。首先，选择高阶微分算子的权，使其在合适的有限素数处产生所需的整除指数。其次，选取一族真正非零且在足够多方向上独立的周期配对，使这些整除性能进入格的行列式。最后，估计无穷处的配对范数和参与的整格余体积。两侧的线性主项须按同一微分、同一局部尺度及同一度量归一化，比较后才能读出所需的剩余素数和。
+
+有限处的整除性来自形式群上的导数。复乘周期把二次特征的对数导数带进无穷处，Rallis积分在可收敛的范围内把配对换成可估计的倍增积分。局部和整体Galois表示的相容性帮助把特定的自守形式放到所需分支。整Hodge--Tate映射用于控制整格，Iwasawa理论与扭转的Selmer估计用于限制例外维数。不同误差最终都要同一个全局尺度\(x\)支付。把两个单尺度不等式相减时，其中各自取过绝对值的误差无法自动相消。
+
+这一次着重追三个具体问题。局部材料究竟给出了什么精度？同一窗口里不同\(x\)能使用哪些共同的数域、格或标架？若将几何产生的\(G_1\)换成相邻尺度的差，最终需要在哪些零点之间取得多少相消？每个问题都由一个可重算的例子或不等式回答。
+
+\subsection{源码核验的范围}
+
+引用初版Git提交\texttt{40e56bab0265}。MIT的独立记录截至11月22日16:20 UTC给出模块级Lean内核重放及两个独立内核接受完整导出，并报告端到端比较中的另两项运行状态。本文查阅源码、交叉核对实际调用及例子的数学推导，本轮未重新编译全库。读到一个数学习惯名词时，我们分别检查它的声明、被调用的位置和传到上层的结论。对数学文献中的版本另列假设。例如规律良好的局部类型中，惯性特征多项式相同与完整Weil参数相同会给出不同的信息。Siegel--Weil公式里的收敛值和正则化第二项也需分别定位。\href{https://math.mit.edu/~drew/grh/}{Sutherland的独立重建与检查记录}\quad\href{https://mrubinst.github.io/grh-lean-verification/}{Rubinstein的依赖闭包检查}
+
+% ---------- spine-note ----------
+\subsection{从整格上界到排除一个给定的零点}\label{sec:r2-spine}
+
+固定本原特征\(\psi\)，设其阶为\(r\)。把\(\psi\)的各次幂换成诱导它们的本原特征，组成集合。对这个集合，几何端始终估计同一个有符号的实数
+\[
+ \mathcal G_\psi(x)=G_1(x)+\frac{1}{3r+1}\sum_{\chi\ne1}\Re G_\chi(x).
+\]
+这里\(G_\chi\)是经主项校正的von Mangoldt斜坡和，求和只遍历上述集合。模数为1时只剩式\eqref{eq:r2-G}。这些权与\(x\)无关，又全为正。在某个零点\(\rho\)处，特征集合对共轭封闭，各项贡献的留数具有共同因子\(1/[\rho(1-\rho)]\)，它的系数是零点重数的正权和。Landau窗口估计中的恒等式\(|g|+g=2\max(g,0)\)解释了为什么只须控制\(\mathcal G_\psi\)的上侧。\footnote{\sourcefile{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean}{L32-L38}{固定权重及实组合}，\sourcefile{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean}{L103-L123}{取循环特征族}，\sourcefile{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindowIneq.lean}{L79-L105}{积分中取正部}。}
+
+第一处调用发生在\texttt{core\_gm}。它把\texttt{ch\_top}得到的逐点整格上界送入\texttt{ch\_core}，再用\texttt{gmA\_eq}辨认特征组合，用\texttt{sigA\_le}估计剩余特征。设\(n\)为有限群的阶，\(t,v\)为两组选定位置的个数，\(a\)为微分阶的参照尺度（各处的阶至多为\(2a\)），\(b\)为厚位置的权尺度，\(m\)为提升次数，\(k\)为初始维数。误差括号除以共同尺度\(tmb\)后，四项分别满足
+\[
+\begin{aligned}
+ \frac{a}{mb}&\le\frac{2x}{m}\le2x^{1/2+\varepsilon},
+ &\frac{am}{bk}&\le2,\\
+ \frac{2nmx^\varepsilon}{t}&\le4x^{1/2+13\varepsilon/8},
+ &\frac{vkx^{2\varepsilon}}{n^2t}&\le2x^{1/2+9\varepsilon/8}.
+\end{aligned}
+\]
+第一、第三项的主尺度分别为\(x/m\)与\(m\)，选\(m\)在\(\sqrt x\)附近使两者平衡。提取目标量再付出\(2n/v\le2x^\varepsilon\)。合并几何损失后，上界为\(x^{1/2+(e_D+e_L+7)\varepsilon}\)，其中\(e_D,e_L\)先于\(\varepsilon\)固定。\footnote{\sourcefile{Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean}{L55-L73}{第一处调用及剩余项}，\sourcefile{Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean}{L13-L26}{输出指数与常数吸收}。}
+
+还能查清只调整\(m\)的限度。原始窗口条件包括\(xb\le a\)、\(b\ge1\)，且所选集合的大小\(t\le n\)。四项都是非负的。只保留第一、第三项并取算术平均，就得到同一预算的下界
+\[
+ \frac{a}{mb}+\frac{2nmx^\varepsilon}{t}
+ \ \ge\ 2\sqrt{2\frac ab\frac nt x^\varepsilon}
+ \ \ge\ 2\sqrt2\,x^{(1+\varepsilon)/2}.
+\]
+所以用这一组预算估计真实误差时，平方根次幂由两项的乘积强制出现。要突破它，需更换估计这两项的方式，或在形成这组非负预算前利用算术抵消。真实误差在这一论证中由该预算从上方控制。\sourcefile{Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean}{L28-L43}{窗口尺度与局部微分阶}\quad\sourcefile{Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean}{L133-L135}{四个非负预算项}\quad\sourcefile{Development/AutomorphicArithmetic/PrimitiveCosets/CoreAtH.lean}{L26-L37}{实际调用同一个窗口条件}
+
+第二处调用发生在\texttt{level\_of\_tiedWin}。给定候选零点\(s\)，\(\Re s>1/2\)，先选
+\[
+ \theta=\frac12+\frac12\min\!\left(\Re s-\frac12,\frac12\right),
+ \qquad (e_D+e_L+7)\varepsilon\le\theta-\frac12,\qquad \varepsilon>0 .
+\]
+这时才选几何族与门槛\(x_1\)。可取任意远的窗口\([Y,Y^{3/2}]\)使\(Y\ge\max(x_1,1)\)，窗口内处处有\(\mathcal G_\psi(x)\le x^\theta\)。将这个上界送入解析判据\texttt{hB}，便排除\(\Re s>\theta\)处的该零点。若要得到端点上界\(C\sqrt{x}\)或给出首个窗口的数值，仍须定量处理门槛。例如源码实际使用\(26\le x^{3\varepsilon/8}\)与\(1+4r\le x^\varepsilon\)，故这一步要求\(x\ge\max\{26^{8/(3\varepsilon)},(1+4r)^{1/\varepsilon}\}\)。给定零点只需选一次正的\(\varepsilon\)。端点估计要求重新控制这些损失，首个窗口的数值则还要量化辅助族的存在结论。\footnote{\sourcefile{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean}{L68-L81}{第二处调用与量词次序}，\sourcefile{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean}{L339-L354}{吸收常数26的原始门槛}。}
+
+% ---------- period ----------
+\section{一个CM周期怎样变成同一个对数导数}\label{sec:r2-period}
+
+将两条从不同方向得到的估计相减时，误差中一个漏掉的线性项，就足以淹没根号尺度。这里最值得核对的是算术端的$L'(1,\kappa)/L(1,\kappa)$。它在有限素数处来自带特征的素数和。在无穷处，同一个数出现在复乘椭圆曲线的周期面积中。下面分别从类的格点计数和函数方程算它。这也给出能独立检查常数与符号的例子。
+
+\subsection{格点与理想给同一个Dirichlet级数}
+
+设$K$为判别式$-d$的虚二次数域，$\kappa$为对应的本原二次特征。记$w_K$为单位根数，$h_K$为理想类数。选定一个复嵌入，每个非零分式理想$\mathfrak a$成为平面格。将它写成$\omega_1(\mathbb Z+\tau_{\mathfrak a}\mathbb Z)$，其中$\Im\tau_{\mathfrak a}>0$。取实部大于1的$s$。对格中的非零元素$\alpha$，理想$(\alpha)\mathfrak a^{-1}$为整理想，且恰在$\mathfrak a$的逆类中。原像个数为$w_K$。又有
+\[
+ \operatorname{area}(\mathfrak a)
+   =|\omega_1|^2\Im\tau_{\mathfrak a}
+   =\tfrac{\sqrt d}{2}\,\mathrm N\mathfrak a .
+\]
+所以对每个理想类取一个代表后，
+\begin{equation}\label{eq:r2-epstein}
+ \zeta_K(s)=\zeta(s)L(s,\kappa)
+   =\frac{(2/\sqrt d)^s}{w_K}\sum_{[\mathfrak a]}
+     \sum_{(m,n)\ne(0,0)}
+       \frac{(\Im\tau_{\mathfrak a})^s}
+            {|m+n\tau_{\mathfrak a}|^{2s}} .
+\end{equation}
+检查单位因子的一种办法是取$\mathfrak a=\mathbb Z[i]$。四个最短格向量$\pm1,\pm i$只对应一个单位理想。少除一个4，右边在$s=1$的留数就会多出4倍。\sourcefile{GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/PZetaFactor.lean}{L15-L50}{二次域因子分解与理想类求和}\quad\sourcefile{GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/PClassEpstein.lean}{L46-L69}{格面积与Epstein级数}
+
+对$y=\Im\tau$，Kronecker第一极限公式给出内层级数在$s=1$的前两项
+\[
+ \frac{\pi}{s-1}
+     +2\pi\big(\gamma-\log 2-\log(\sqrt y\,|\eta(\tau)|^2)\big)
+     +O_\tau(s-1),
+\]
+其中$\eta$为Dedekind的eta函数。将式\eqref{eq:r2-epstein}在$s=1$展开并比较留数，得到$L(1,\kappa)=2\pi h_K/(w_K\sqrt d)$。再把两边的常数项除以此留数。左边为$\gamma+L'(1,\kappa)/L(1,\kappa)$。右边还要对$(2/\sqrt d)^s$求导，这正好给出$\log(2/\sqrt d)$。于是
+\begin{equation}\label{eq:r2-cm-log}
+ \frac{L'(1,\kappa)}{L(1,\kappa)}
+  =\gamma-\log(2\sqrt d)
+   -\frac1{h_K}\sum_{[\mathfrak a]}
+      \log\big(\Im\tau_{\mathfrak a}\,|\eta(\tau_{\mathfrak a})|^4\big).
+\end{equation}
+这一步匹配的是两个Laurent展开的常数项。只有留数相等，还不足以算出原证明所需的高度。
+\sourcefile{GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/PClassMean.lean}{L219-L252}{令实参数从右趋于1并比较两个常数项}\quad
+\sourcefile{GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/PClassMean.lean}{L252-L285}{类平均及其常数}
+
+\subsection{从二次域面积到大域中的高度}
+
+真实的辅助数域$E$含有$K$，写$\operatorname{rd}(E)=|\operatorname{disc}(E)|^{1/[E:\mathbb Q]}$。报告中$\log\Omega$是经不同理想修正的\emph{平均对数周期}。源码先在系数域的各复嵌入上平均相应周期格的$\log(\operatorname{area}/\pi)$。这种平均能转成式\eqref{eq:r2-cm-log}里的类平均，需要把共轭椭圆曲线、格和整微分相配，并借代数单位范数为1消去改换整标架的项。再由判别式塔公式
+\[
+ |\operatorname{disc}(E)|=d^{[E:K]}\,
+         N_{E/\mathbb Q}(\mathfrak D_{E/K})
+\]
+可知，每个绝对维数分摊的相对不同理想的对数为
+$\log(\operatorname{rd}(E)/\sqrt d)$。将它从二次域给出的平均值中扣除，得到
+\begin{align}
+ \log\Omega
+ &=\gamma+\log\frac{2\pi}{\operatorname{rd}(E)}
+              -\frac{L'(1,\kappa)}{L(1,\kappa)}
+ \label{eq:r2-CM-period}\\
+ &=\log\frac{4\pi\sqrt d}{\operatorname{rd}(E)}
+       +\frac1{h_K}\sum_{[\mathfrak a]}
+          \log\big(\Im\tau_{\mathfrak a}|\eta(\tau_{\mathfrak a})|^4\big).
+ \nonumber
+\end{align}
+在$\mathfrak D_{E/K}$处取的是不同理想的\emph{绝对范数}，因此对数除以$[E:\mathbb Q]$。把根判别式换成绝对判别式会把这项放大一个域次数。\sourcefile{Development/AbelianVarietyTheory/Proofs/FoundationProofs/MeanLogPeriodConjugatesEqChowlaSelberg.lean}{L175-L186}{共轭格、单位与类平均}\quad\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/MeanLogPeriodChowlaSelberg.lean}{L17-L53}{不同理想与根判别式}\quad\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/MeanLogPeriodChowlaSelberg.lean}{L58-L85}{平均周期与实际选定的判别式根}
+
+现在可以直接检查符号。令$v=\operatorname{rd}(E)/2$，$w_\rho$为各选定复位置的权，$a$为微分阶。将高度里的两项并在一起，有
+\[
+ -a\log\Omega-\frac a{|\Phi|}\sum_{\rho\in\Phi}\log(w_\rho v/\pi)
+   =a\left(-\gamma+\frac{L'(1,\kappa)}{L(1,\kappa)}
+                 -\frac1{|\Phi|}\sum_{\rho\in\Phi}\log w_\rho\right).
+\]
+加上$a\log a-a$便是第一轮从有限素数和中减去的主项。若周期少一个常数$\log c$，则每一层的比较多出$a\log c$。在$a$约为$xb$而目标量每层的归一化尺度约为$b$时，这会留下$x\log c$量级的偏移。精确归一化使两端能够比较到平方根尺度。\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf\#page=49}{Zhang，第49--52页}
+
+\subsection{高斯整数上分别用Gamma值与eta值验算}
+
+取$K=E=\mathbb Q(i)$校准式\eqref{eq:r2-CM-period}。此例有$d=4$、$h_K=1$、$\operatorname{rd}(K)=2$、$\tau=i$，故
+\[
+ \Omega=4\pi|\eta(i)|^4 .
+\]
+主证明为构造辅助素数对另有素数判别式$d>4$等条件。本例只检验经典周期公式与单位约定。直接进入形式库时能看到这条条件。\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/ClassMeanLogNormDiscChowlaSelberg.lean}{L10-L20}{主构造使用的判别式条件与取实部}
+
+还可以完全从Dirichlet函数一侧复算。令$\beta=L(\,\cdot\,,\chi_4)$。由
+\[
+ \beta(s)=4^{-s}\big[\zeta(s,\tfrac14)-\zeta(s,\tfrac34)\big]
+\]
+及Hurwitz公式$\zeta(0,v)=\tfrac12-v$、
+$\zeta'(0,v)=\log\Gamma(v)-\tfrac12\log(2\pi)$，得
+\[
+ \beta(0)=\tfrac12,\qquad
+ \beta'(0)=\log\frac{\Gamma(1/4)}{2\Gamma(3/4)} .
+\]
+将完成函数$(4/\pi)^{(s+1)/2}\Gamma((s+1)/2)\beta(s)$在0与1的对数导数相加。函数方程令此和为零，而两个Gamma项的和为$-\gamma-\log 2$。化简得
+\[
+ \frac{\beta'(1)}{\beta(1)}
+     =\gamma+\log(2\pi)-2\log\!\frac{\Gamma(1/4)}{\Gamma(3/4)}.
+\]
+代回式\eqref{eq:r2-CM-period}，用$\Gamma(1/4)\Gamma(3/4)=\pi\sqrt2$得到
+\[
+ \Omega=\frac12\left(\frac{\Gamma(1/4)}{\Gamma(3/4)}\right)^2
+        =\frac{\Gamma(1/4)^4}{4\pi^2}
+        =4.37687923045\ldots,\qquad \log\Omega=1.47633596597\ldots .
+\]
+同一数值也能由$\eta(i)=e^{-\pi/12}\prod_{n\ge1}(1-e^{-2\pi n})$快速复核。以$y^2=x^3-x$及微分$dx/(2y)$为例，其最小正实周期是$P=\Gamma(1/4)^2/(2\sqrt{2\pi})$，所以这里$\Omega=2P^2/\pi$。该曲线有两个实连通分支，LMFDB的实周期取两个分支上的积分之和，故列为$2P=5.24411510858\ldots$。\href{https://dlmf.nist.gov/25.11\#E18}{Hurwitz导数的特殊值}\quad\href{https://www.lmfdb.org/EllipticCurve/Q/32/a/3}{该曲线、模型及实周期数据}
+
+这条周期公式可以追到最终RH的实际依赖。先在\texttt{mean\_log\_area}中对\texttt{chowla\_\allowbreak selberg\_\allowbreak eta}的恒等式取实部，再在\texttt{mean\_log\_period}中代入该面积等式。\texttt{meanPeriodAt}将后一结果用于选定的整模型，最后由\texttt{GlobalTheory.\allowbreak MeanPeriodClosed.\allowbreak meanPeriod}封装。Rubinstein对初版最终声明的依赖闭包检查实际检出了这个带完整命名空间的常量。这样既能核对局部的直接调用，也能核对该周期输入确实进入最终证明。\sourcefile{Development/AbelianVarietyTheory/Proofs/FoundationProofs/MeanLogPeriodConjugatesEqChowlaSelberg.lean}{L184-L229}{取实部并将面积代回周期}\quad\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/MeanLogPeriodChowlaSelberg.lean}{L58-L85}{选取整模型及封装}\quad\href{https://mrubinst.github.io/grh-lean-verification/scripts/depcheck5.out}{最终RH的第5次依赖检查清单}
+
+% ---------- cm7 ----------
+\subsection{素判别式\texorpdfstring{$-7$}{−7}的类数一算例}
+
+取$K=\mathbb Q(\sqrt{-7})$，其整数环有基$1,\tau$，其中$\tau=(1+i\sqrt7)/2$。Minkowski界$2\sqrt7/\pi<2$给出类数$1$，单位只有$\pm1$。$d=7$是大于$4$的素数，且$7\equiv7\bmod 16$，满足周期计算使用的判别式条件。窗口构造还要求有素数$q\equiv3\bmod 8$整除$d+1$。在本例中$d+1=8$，没有这样的$q$。以下取$\operatorname{rd}(K)=\sqrt7$，计算周期公式右端在二次域本身的值。%
+\footnote{\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/ClassMeanLogNormDiscChowlaSelberg.lean}{L10-L20}{从判别式条件使用类平均公式}\quad\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/PairHyp.lean}{L25-L33}{窗口素数对的整除条件}}
+
+令$\kappa(a)=(a/7)$为Legendre符号。模$7$的非零平方剩余为$1,2,4$，另三个非零剩余类为$3,5,6$。在$L(s,\kappa)=7^{-s}\sum_{a=1}^6\kappa(a)\zeta(s,a/7)$中，$\sum_a\kappa(a)=0$且$\sum_a a\kappa(a)=-7$。代入Hurwitz函数在零点的值及导数得到
+\[
+ L(0,\kappa)=1,\qquad
+ \frac{L'(0,\kappa)}{L(0,\kappa)}
+ =-\log7+\log\frac{\Gamma(1/7)\Gamma(2/7)\Gamma(4/7)}
+                         {\Gamma(3/7)\Gamma(5/7)\Gamma(6/7)}.
+\]
+完成函数$(7/\pi)^{(s+1)/2}\Gamma((s+1)/2)L(s,\kappa)$在$s$与$1-s$处相等。将它在$0$和$1$处的对数导数相加，得到$L'(0,\kappa)/L(0,\kappa)+L'(1,\kappa)/L(1,\kappa)=\gamma+\log(2\pi/7)$，故
+\[
+ \frac{L'(1,\kappa)}{L(1,\kappa)}
+ =\gamma+\log(2\pi)-
+    \log\frac{\Gamma(1/7)\Gamma(2/7)\Gamma(4/7)}
+              {\Gamma(3/7)\Gamma(5/7)\Gamma(6/7)} .
+\]
+\href{https://people.math.harvard.edu/~gross/preprints/cs.pdf\#page=5}{Gross，虚二次特征的Gamma值公式}
+
+从格子一侧，$\Im\tau=\sqrt7/2$。在式\eqref{eq:r2-epstein}比较留数得到$L(1,\kappa)=\pi/\sqrt7$，比较常数项得到
+\[
+ \frac{L'(1,\kappa)}{L(1,\kappa)}
+ =\gamma-\log 7-4\log|\eta(\tau)|
+ =0.01563568999372\ldots .
+\]
+取$v=\sqrt7/2$，代回$\log\Omega=\gamma+\log(\pi/v)-L'(1,\kappa)/L(1,\kappa)$便有
+\[
+ \Omega=\frac{\Gamma(1/7)\Gamma(2/7)\Gamma(4/7)}
+              {\sqrt7\,\Gamma(3/7)\Gamma(5/7)\Gamma(6/7)}
+       =2\pi\sqrt7\,|\eta(\tau)|^4
+       =4.16410749936474\ldots .
+\]
+在这里$e^{2\pi i\tau}=-e^{-\pi\sqrt7}$。从乘积独立算出的$|\eta(\tau)|=0.70745408893366\ldots$给出同一周期因子，取对数为$1.42650196678950\ldots$。
+
+% ---------- cm-step ----------
+\subsection{相邻二幂层上CM平均对数周期的精确变化}
+\label{sec:r2-cm-step}
+
+在普通$\zeta$的一个好窗口内固定辅助素数$q,d$，令$n=2^e$。源码以模$2^{e+2}$的剩余类$\pm1$及$q,d$处的两个二次特征核指定固定域。因此相邻层可以放进同一代数闭包，写成
+\[
+ F_n=\mathbb Q(\zeta_{4n})^+,\qquad B=\mathbb Q(\sqrt{-q},\sqrt{-d}),\qquad
+ E_n=F_nB\ \subset\ E_{2n}=F_{2n}B.
+\]
+所用的虚二次域始终是$K=\mathbb Q(\sqrt{-d})$，$[F_n:\mathbb Q]=n$，$[E_n:\mathbb Q]=4n$。
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{L17-L34}{固定域与窗口条件}\quad
+\sourcefile{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/HostFacts.lean}{L187-L212}{宿主中的虚二次域}\quad
+\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf\#page=58}{Zhang，第58页}
+
+选相容的原根，令$u_n=\zeta_{4n}+\zeta_{4n}^{-1}$，则$u_{2n}^2=2+u_n$。由$\mathbb Z[\zeta_{4n}]=\mathbb Z[u_n]\oplus\zeta_{4n}\mathbb Z[u_n]$取复共轭不变量，得$\mathcal O_{F_n}=\mathbb Z[u_n]$。故$1,u_{2n}$为相对整基，判别式为$4(2+u_n)$。把$1+\zeta_{4n}^a$按$a,-a$配对，得到$N_{F_n/\mathbb Q}(2+u_n)=\Phi_{4n}(-1)=2$。从$F_1=\mathbb Q$出发，判别式塔公式给出
+\[
+  \frac{|\operatorname{disc}(F_{2n})|}{|\operatorname{disc}(F_n)|^2}=2^{2n+1},\qquad
+  |\operatorname{disc}(F_n)|=2^{(e+1)n-1}.
+\]
+由$q\equiv3\pmod8$、$d\equiv7\pmod{16}$，两个不同虚二次域的判别式分别为$-q,-d$。合成互素判别式数域时两边整基的乘积构成整基。先对这两个二次域使用，再与$F_n$合成，得
+\[
+ |\operatorname{disc}(B)|=(qd)^2,\qquad
+ \operatorname{rd}(E_n)=\sqrt{qd}\,2^{e+1-1/n}.
+\]
+
+在每一层选定源码允许的整模型和位置$\tau$。源码的$\log\Omega(E_n)$先对系数域的全部复嵌入$\rho$平均共轭周期格的$\log(\operatorname{area}/\pi)$，再扣除相对不同理想贡献$\log(\operatorname{rd}(E_n)/\sqrt d)$。前一平均由$K$确定，两层恰好相等。因而即使两边的$\tau$和系数域分别选取，仍有
+\begin{equation}
+ \log\Omega(E_{2n})-\log\Omega(E_n)
+ =-\log\frac{\operatorname{rd}(E_{2n})}{\operatorname{rd}(E_n)}
+ =-\left(1+\frac1{2n}\right)\log2 .
+ \label{eq:r2-cm-step}
+\end{equation}
+逐嵌入的theta核范数用各自的$\log\Omega_{\rho,\tau}$。对$\rho$取平均后，高度主项在每个微分阶$a_t$上含有$-a_t\log\Omega(E_n)$与$-a_t\log(\operatorname{rd}(E_n)/(2\pi))$。这两项之和除以$a_t$，在相邻层均为$L'(1,\kappa_K)/L(1,\kappa_K)-\gamma$。
+\sourcefile{Development/AbelianVarietyTheory/BlockTheory/DivisorBase/TopPlaceLogTheta.lean}{L174-L189}{逐嵌入估计及平均}\quad
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/MeanLogPeriodChowlaSelberg.lean}{L58-L82}{逐位置的嵌入平均与不同理想修正}\quad
+\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf\#page=49}{Zhang，第49页式(4.5)}
+
+% ---------- rallis ----------
+\section{从两个theta提升的内积到倍增积分}
+\label{sec:rallis-r2}
+
+在酉群的theta对应中，给定一个尖点形式和一个Schwartz函数，可以在另一个酉群上积分出一个新形式。两个这样的提升的内积有什么算术含义？固定版本用收敛范围的Rallis公式，把这个内积写成倍增Eisenstein级数与两个原尖点形式的配对。为识别这个配对，先要交换三个商空间上的积分，再把Eisenstein级数从绝对收敛半平面延拓到由两个空间的维数确定的点。
+
+从全局装配进入这段证明，有一条短路径。\texttt{every\_character\_of\_literature\_of\_vWin}接收一组theta输入，其中的\texttt{rallisInnerProductConvergent}字段由\texttt{rallis\_of\_dm}提供。装配定理还单独接收theta积分相等与局部匹配两个结论。Rallis公式在这里提供内积的取值，匹配在另一条调用链中把不同模型联系起来。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean}{L481-L486}{收敛Rallis公式的证明入口}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean}{L727-L741}{theta输入的内积字段}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean}{L810-L813}{内积输入与匹配输入的汇合}。
+
+在汇合后的证明体中，可以找到收敛Siegel--Weil公式的一处直接用途。它与无分歧Howe对应一道给出一族可以区分向量的自守泛函。证明随后将这条可分离性与局部匹配、theta积分相等合用，先构造行测试，再建立评价网格。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean}{L44-L54}{行测试和评价网格实际取得的Siegel--Weil输入}。
+
+\subsection{维数、积分与特殊点}
+
+设$A,B$是同一二次扩张上的两个厄米空间，$n=\dim A$，$m=\dim B$，$r$为$B$的Witt指数，即最大完全迷向子空间的维数。记$G=U(A)$，$H=U(B)$，以$[G]$和$[H]$表示有理点左除阿代尔点的商。收敛版定理要求
+\[
+ n<m\leq 2n,\qquad r=0\quad\text{或}\quad n+r<m .
+\]
+取相容的Weil表示、分裂特征$\chi_A,\chi_B$和有理格余体积为一的Schrödinger测度。在$G$上取左右不变Haar测度，在$H$上取Haar测度。$f_1,f_2$属于同一不可约尖点子表示中的自守形式。定理的陈述还要求这个子表示沿$B$的Witt塔向下的收敛theta提升全都为零。$\Phi_1,\Phi_2$是theta测试函数，它们形成的倍增测试函数对指定的极大紧子群$K$是有限的，即它的$K$轨道张成有限维空间。
+\sourcefile{Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/LowerLiftsZeroOfWittIdxEqZero.lean}{L22-L33}{theta提升与所有低阶提升消失的量词}，
+\sourcefile{Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/LowerLiftsZeroOfWittIdxEqZero.lean}{L41-L59}{秩、测度、表示及测试函数的完整条件}。
+
+低阶提升消失是公开陈述的前提。逐行读\texttt{rallis\_of\_dm}，它在第27行把这项证据命名为\texttt{\_hLow}，后续证明没有引用它。证明从秩与Witt指数条件推出$n+r<m$，从$f_i$的尖点性取得快速衰减，再用倍增法、收敛Siegel--Weil公式和Weil的theta收敛定理完成计算。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/FockModels/RallisDM.lean}{L24-L45}{低阶提升形参、严格Witt不等式和尖点快速衰减}。
+
+把由$\Phi_i$给出的普通theta核记为$K_i(g,h)$，并固定Petersson配对在第一项线性的约定。于是提升、内积为
+\[
+ \Theta_i(h)=\int_{[G]} K_i(g,h)\overline{f_i(g)}\,dg,\qquad
+ \langle\Theta_1,\Theta_2\rangle
+    =\int_{[H]}\Theta_1(h)\overline{\Theta_2(h)}\,dh .
+\]
+在倍增群$U(A\oplus A^-)$上，由$\Phi_1,\Phi_2$构造Siegel--Weil截面，沿平坦截面族得到Eisenstein级数$E(g,s)$。这里$A^-$把$A$上的厄米形式乘以$-1$。写$\iota(g_1,g_2)$为两份$G$到倍增群的嵌入。在$\operatorname{Re}s>n/2$，倍增积分取作
+\begin{align*}
+ Z(s)&=\int_{[G]^2}E(\iota(g_1,g_2),s)
+         \overline{f_1(g_1)}f_2(g_2)\chi_B(\det g_2)\,dg_1\,dg_2 .
+\end{align*}
+Lean对一般特征$\mu$把最后一项写成$\mu(\det g_2)^{-1}$，Rallis定理代入$\mu=\chi_B^{-1}$。定理同时证明两次提升各自绝对收敛、所得函数属于$L^2([H])$，并给出特殊值
+\begin{equation}
+ Z\bigl((m-n)/2\bigr)=
+       \frac{\langle\Theta_1,\Theta_2\rangle}{\operatorname{vol}([H])}.
+ \label{eq:r2-rallis}
+\end{equation}
+左边取解析延拓的值。把$dh$乘以同一正数会同时缩放分子与分母，右边因而与这次缩放无关。当测试函数和尖点形式分别取为同一个时，右边是非负实数，而且严格为正当且仅当这个提升在$L^2([H])$中非零。
+\sourcefile{Development/AbelianVarietyTheory/BlockTheory/TwistedDiscreteSeries/SphericalZero.lean}{L18-L41}{截面和特殊点的定义}，
+\sourcefile{Development/AbelianVarietyTheory/Definitions/Foundations/EisValueAtIffEisPoleLE.lean}{L63-L88}{双积分、收敛半平面以及延拓值}。
+
+\subsection{交换积分为什么成立}
+
+若将两个提升的积分直接代入内积，会得到变量为$(g_1,g_2,h)$的三重积分。先固定$g_1,g_2$，在$[H]$上用Cauchy--Schwarz不等式，然后用Tonelli定理，得到上界
+\begin{align*}
+ &\int_{[G]^2}\int_{[H]}
+   |K_1(g_1,h)K_2(g_2,h)f_1(g_1)f_2(g_2)|\,dh\,dg_1\,dg_2\\
+ &\hspace{15mm}\leq
+   \prod_{i=1}^2\int_{[G]} |f_i(g)|\,
+                          \|K_i(g,\cdot)\|_{L^2([H])}\,dg .
+\end{align*}
+为什么右边有限？固定$g$时，每个核截面在$[H]$上平方可积，变化$g$时，该平方范数满足关于群高度的多项式增长界。尖点形式沿Siegel域快速衰减，衰减次数可以取到超过这个增长次数及商空间的积分要求。源码先从倍增theta核的绝对可积性获得普通核的平方范数界，接着给核截面和尖点形式配上可积的高度权重，再应用测度论形式的Fubini定理。这一步同时给出两个提升的$L^2$性质。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/RallisInnerProduct/GraphRelationExtendsFromFockVectorsToKFinite.lean}{L595-L628}{倍增核控制普通核的平方范数}，
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeesawFubiniTwoLiftsModerateGrowthKernels.lean}{L58-L104}{平方范数与高度权重}，
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeesawFubiniTwoLiftsModerateGrowthKernels.lean}{L106-L129}{两次提升的Fubini定理}。
+
+交换后内层$[H]$积分只剩下两个核的Petersson配对。两份Schrödinger模型构成一个倍增测试函数，左右变量分别记为$x_L,x_R$，则
+\[
+  \delta(\Phi_1,\Phi_2)(x_L,x_R)
+           =\Phi_1(x_L)\overline{\Phi_2(-x_R)}.
+\]
+沿反对角$w\mapsto(w,-w)$限制时，这个负号使第二项恢复成$\overline{\Phi_2(w)}$。记$K_{\delta}$为对应的倍增theta核。第二份$G$的作用给核等式带来一个分裂特征因子，
+\[
+  K_{\delta}(\iota(g_1,g_2),h)=
+    K_1(g_1,h)\overline{K_2(g_2,h)}\,\chi_B(\det g_2)^{-1}.
+\]
+把这个等式对$h$积分，记$\operatorname{av}_{[H]}$为相对于$dh$的平均值，就得到
+\begin{align*}
+ &\langle K_1(g_1,\cdot),K_2(g_2,\cdot)\rangle\\
+ &\qquad= \operatorname{vol}([H])\,\chi_B(\det g_2)
+                 \operatorname{av}_{[H]}K_{\delta}(\iota(g_1,g_2),\cdot).
+\end{align*}
+乘上$\overline{f_1(g_1)}f_2(g_2)$并在$[G]^2$积分，便得到式\eqref{eq:r2-rallis}右边与倍增theta平均的联系。取逆的特征来自把倍增核拆开，正向的特征来自把两个普通核重新合成。
+\sourcefile{Development/AbelianVarietyTheory/BlockTheory/TwistedDiscreteSeries/SphericalZero.lean}{L57-L65}{普通与倍增Weil核的相容式}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/FockModels/RallisDM.lean}{L77-L110}{特征相消、体积和最后的等式}。
+
+\subsection{从theta平均到全纯值}
+
+剩下的问题是，平均后的核为什么等于延拓后的$E(g,(m-n)/2)$？证明使用收敛范围的Siegel--Weil公式，先取得Fock测试向量上的恒等式，再推广到上述$K$有限的倍增测试函数。推广中，截面和theta平均作为一对函数同时逼近。先把Fock近似投影到指定的有限组$K$型，在固定有限层与$K$型上控制截面，并用Schwartz半范数控制theta平均。截面与平均值组成的图像在相应的有限维子问题上对逐点极限封闭，因而极限截面仍与相应theta平均配对。这样得到每个$g$处的全纯值
+\[
+   E\bigl(g,(m-n)/2\bigr)
+        =\operatorname{av}_{[H]}K_{\delta}(g,\cdot).
+\]
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/RallisInnerProduct/GraphRelationExtendsFromFockVectorsToKFinite.lean}{L219-L254}{固定紧群类型后的逐点极限}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/RallisInnerProduct/GraphRelationExtendsFromFockVectorsToKFinite.lean}{L377-L411}{从Fock向量到一般紧群有限测试函数}。
+
+逐点全纯还需要传到$[G]^2$上的积分。证明在复参数的一个邻域内先统一消去可能的极点，给所得族建立同时适用于该邻域的高度界。与两个快速衰减的尖点形式相乘后，可用同一个可积函数作控制。参数积分因此在目标点全纯，其亚纯延拓在初始半平面与原来的$Z(s)$吻合。公开陈述用\texttt{ZetaValueAt}记录特殊值，内部证明实际取得\texttt{ZetaHolValueAt}。由$n<m\leq2n$可知，整个定理的特殊点都满足$0<(m-n)/2\leq n/2$，全部落在初始开半平面之外。例如$n=2,m=3,r=0$时，目标点是$1/2$，初始半平面为$\operatorname{Re}s>1$。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/DoublingZetaValueAtEisensteinHolomorphicPoint.lean}{L20-L102}{统一高度界与积分的全纯值}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/FockModels/RallisDM.lean}{L24-L55}{本证明对两条延拓结论的调用}。
+
+\subsection{各向异性的底层怎样出现一串Hecke特殊值}
+
+在Witt塔底层的一组算术数据上，还能进一步算出倍增积分的Euler因子。此处有具体的证明路线。在各向异性的两个空间上选Fock测试向量，先用塔的相容性与各向异性的Siegel--Weil公式取得全局内积表达式，再合并分裂素位和惰性素位的无分歧积分，建立右半平面的Euler乘积。对每个允许的底层参数$t$，源码选取测试多项式$P$、Haar测度$\nu$、基本域$\mathcal F$和一个非零常数$c$。若$\Lambda$是该参数与固定指标$(i,j)$决定的Hecke特征的$L$函数，则有
+\[
+   \int_{\mathcal F}|\Theta_{P,t}(h)|^2\,d\nu(h)
+      =c\prod_{s=1-e_0}^{h_0}\Lambda(s).
+\]
+这里$e_0,h_0$是底层秩数据决定的整数。$c$合并了商体积、局部积分和数据给出的非零常数，定理把$c$选在量词“对每一个这样的$\Lambda$”之前。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/HeckeFormAnisotropicOfRallisBottom.lean}{L21-L32}{塔相容性与分裂、惰性素位的Euler乘积}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BigThetaNormEqRallisInnerProduct.lean}{L19-L37}{底层提升平方范数的有限乘积}。
+
+乘积端点可以从秩直接读出。以$a$和$d$表示底层配对数据中两个酉空间的秩，$a<d$。未重编号时，第$k$个因子的参数为$(d-a)/2+a/2-k=d/2-k$，$0\leq k<a$。在这组底层数据中，$d=2h_0$且$a=e_0+h_0$，故参数依次为$h_0,h_0-1,\ldots,1-e_0$。另一个定理把同秩、同一组归一化数据下的两个底层范数分别写成一个共同因子乘以各自的Hecke特殊值乘积。比较两者时，源码采用交叉乘法，省去了除以特殊值的步骤。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaLiftPeterssonNormEqRallisIntegral.lean}{L38-L47}{未重编号的各个Hecke参数}，
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaLiftPeterssonNormEqRallisIntegral.lean}{L101-L131}{有限区间的端点与两个底层范数的交叉乘积}。
+
+\subsection{一个可以逐项核算的内积}
+
+用各有两点的集合代替$[G]$和$[H]$，两边均用计数测度。以$g$为行、$h$为列，让两个核都取矩阵$K$，取
+\[
+ K=\begin{pmatrix}1&1\\1&i\end{pmatrix},\qquad
+ f_1=(1,i),\qquad f_2=(1,1).
+\]
+用$\Theta_i(h)=\sum_g K(g,h)\overline{f_i(g)}$求得
+$\Theta_1=(1-i,2)$与$\Theta_2=(2,1+i)$，所以
+\[
+ \frac{\langle\Theta_1,\Theta_2\rangle}{2}
+ =\frac{(1-i)\cdot2+2(1-i)}{2}=2-2i .
+\]
+若先对$h$求平均，得到两个核行向量的Gram矩阵
+\[
+ \left(\frac12\sum_h K(g_1,h)\overline{K(g_2,h)}\right)_{g_1,g_2}
+ =\begin{pmatrix}1&(1-i)/2\\(1+i)/2&1\end{pmatrix}.
+\]
+将矩阵的每项乘以$\overline{f_1(g_1)}f_2(g_2)$再求和，结果仍是$2-2i$。还可以把两个点看作循环群的元素$0,1$，取$\eta(0)=1,\eta(1)=-1$。若倍增核按上面的定义带$\eta(g_2)^{-1}$，其平均矩阵的第二列会变号。配对时的$\eta(g_2)$把这一列恢复，漏掉它则得到$1+i$。这个例子分别检验了共轭的位置、体积因子和特征方向。
+
+\subsection{第二项公式在哪个边界出现}
+
+仍取$n=2,m=3$，将$B$换成Witt指数$r=1$的空间。现在$n+r=m$，已到普通theta积分的收敛判据之外。Gan、Qiu和Takeda的正则化Siegel--Weil公式处理酉群的$0<r\le n$、$n<m\le n+r$情形。设$A_j^{n,r}$为Siegel Eisenstein级数在$(m-n)/2$处的Laurent系数，$B_j^{n,r}$为正则化theta积分在$(m-r)/2$处的Laurent系数。前者至多有一阶极点，后者至多有二阶极点。令$V_{r'}$为同一Witt塔的互补空间，维数满足$\dim V_r+\dim V_{r'}=2n$。论文的第一、第二项等式分别是
+\begin{align*}
+ A_{-1}^{n,r}(\phi)&=B_{-2}^{n,r}(\phi),\\
+ A_{0}^{n,r}(\phi)&\equiv B_{-1}^{n,r}(\phi)
+     -\kappa_{r,r'}B_0^{n,r'}\!\left(
+         \operatorname{Ik}^{n,r}(\pi_{K_{H_r}}\phi)\right)
+       \pmod{\operatorname{Im} A_{-1}^{n,r}} .
+\end{align*}
+其中$\pi_{K_{H_r}}$是紧群平均，$\operatorname{Ik}^{n,r}$沿双曲方向积分到互补空间，$\kappa_{r,r'}>0$。论文在互补空间各向异性时将第二行的修正项解释为零。上例的互补空间维数为$2n-m=1$，正是这一情形。于是第二项化为$A_0^{2,1}(\phi)\equiv B_{-1}^{2,1}(\phi)\pmod{\operatorname{Im}A_{-1}^{2,1}}$，这里的同余是在自守形式空间上取商。
+\href{https://arxiv.org/html/1207.4709v3\#S1.SS11}{Gan、Qiu和Takeda，定理1.2}。
+
+固定版本的\texttt{rallis\_of\_dm}在式\eqref{eq:r2-rallis}这一路调用的是满足$n+r<m$的全纯值。项目另有第一项残数命题。互补空间各向异性时，Eisenstein残数等于投影并作Ikeda积分后的theta积分乘一个非零常数。互补空间Witt指数为正时，右边相应取正则化积分的残数。另一个名为\texttt{eisenstein\_term\_expansion}的引理，把某个Lagrangian条件的补集上的陪集和按低秩数据重新编号。在上述边界例中，正则化第二项公式还要识别$A_0$、$B_{-1}$以及取商时的残数像。
+\sourcefile{Development/AbelianVarietyTheory/BlockTheory/SiegelEisenstein/FirstTermIdentity.lean}{L16-L39}{项目中互补空间的两种第一项残数陈述}，
+\sourcefile{Development/WeilBound/CoreStatements/AutomorphicKernels/SiegelWeilFormula/SiegelWeilActions/EisensteinTermExpansion.lean}{L19-L33}{按Lagrangian条件补集重排的级数}。
+
+% ---------- langlands ----------
+\section{局部朗兰兹相容性需要哪些数据}\label{sec:r2-local-global}
+
+从全局Galois表示限制到一个有限素位，惯性、Frobenius和单值算子\(N\)提供三种不同的信息。原证明在两类素位上索取不同结论。在环面型分支，条件满足后得到整个Weil--Deligne参数的同构。在驯分歧分支，只要求惯性上特征多项式相等，并要求Galois一侧的\(N\)为零。下面沿主证明的调用关系定位这一差别，并给出它在二维中的具体表现。
+
+\subsection{从主结论追到素位上的断言}
+
+最终定理以\texttt{everyCharacter}推出RH。构造\texttt{everyCharacter}时，源码把同一个局部整体相容性定理\texttt{Row0b}分别代入文献接口的第一项与第三项，中间一项给出满足所列公理的局部朗兰兹对应的存在性。同一个\texttt{Row0b}还用来产生窗口结论。这个写法说明了名为Caraiani的接口在工程内部从哪里取得证明。它的数学内容要在\texttt{Row0b}中读。\footnote{\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean}{L7-L14}{最终定理与三项实参}。\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean}{L215-L218}{三个接口的类型}，\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean}{L609-L619}{两个Galois接口的用途}，\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean}{L810-L813}{局部对应与窗口进入结论}。}
+
+输入是CM域\(E\)、素数\(\ell\)、系数域同构\(\overline{\mathbf Q}_\ell\simeq\mathbf C\)，以及\(\mathrm{GL}_n(\mathbf A_E)\)上正则代数的尖点表示和一个使之构成极化对的特征，\(n\ge1\)。源码从已构造的\(\theta\)提升和几何输入得到全局Galois表示。构造过程先证明\texttt{Row0}，再限制素位条件得到\texttt{Row0b}。在局部相容性一步，工程将环面型支撑的结论与一个涉及局部不变向量的结论合并。\footnote{\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean}{L2-L6}{调用已证明的提升}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GaloisRepresentationsOfThetaLift.lean}{L4-L6}{引入几何输入}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean}{L18-L31}{得到两层相容性结论}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean}{L69-L86}{全局量词和素位条件的收缩}。}
+
+具体取\(w\nmid\ell\)，记\(q=\#k(w)\)。在本小节中，\(x\)为全局Galois表示在\(w\)处给出的Weil--Deligne参数，\(y=\operatorname{rec}_w(\operatorname{algNorm}\pi_w)\)为局部自守参数。两个参数维数恒等。设\(P_y(g,T)\)是\(y\)的Weil作用在\(g\)上的特征多项式。其余结论按以下条件取用。
+
+\begin{itemize}
+\item 若每个Weil群交换子上的\(P_y\)均为\((T-1)^n\)，且\(N_y=0\)，则\(x\simeq y\)。源码中的等号取在Weil--Deligne表示的同构类上。
+\item 若\(E_w\simeq\mathbf Q_p\)，且\(n=1\)或\(p>16n^2\)，要求野惯性上\(P_y=(T-1)^n\)。再要求驯惯性商的任一拓扑生成元在\(P_y\)中的每个重根\(z\)满足\(z^{q-1}=1\)。若\(N_y=0\)，则
+\[
+ N_x=0,\qquad P_x(g,T)=P_y(g,T)\quad(g\in I_w).
+\]
+这个重根条件允许出现重根。源码将最后一个量词写作\(\deg g=0\)，恰好挑出惯性子群。
+\end{itemize}
+
+这里的大小条件出现在主结论使用的\texttt{Row0b}中。构造它的\texttt{Row0}已经给出了相同局部推论，只要求\(E_w\simeq\mathbf Q_p\)。\footnote{\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/InertCharpoly/GaloisLocalGlobalOfLocalGlobalCompatibility.lean}{L84-L106}{两个局部分支及各自的证明}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConj.lean}{L18-L19}{野惯性条件}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjAlt.lean}{L20-L40}{交换子、重根及惯性的精确定义}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean}{L15-L33}{主定理使用的素数范围}。}
+
+\subsection{单值算子怎样排除长度大于一的段}
+
+按Taylor与Yoshida的约定，Weil--Deligne表示\((r,N)\)的Frobenius半单化是\((r^{\mathrm{ss}},N)\)。取几何Frobenius提升\(\Phi\)，将\(r(\Phi)\)写成交换的半单部分与幺幂部分之积，在\(\Phi\)上只保留前者，在惯性上保持原来的\(r\)。源码的定义首先要求新参数的算子等于原来的\(N\)。Caraiani在CM域上对\(n\ge2\)的共轭自对偶、上同调型尖点表示证明了\(w\nmid\ell\)处这种半单化后的完整相容性。\footnote{\href{https://arxiv.org/pdf/math/0412357\#page=3}{Taylor--Yoshida，第一节，Frobenius半单化与普通半单化}。\href{https://www.ma.imperial.ac.uk/~acaraian/papers/lgc1.pdf\#page=2}{Caraiani，定理1.1与几何归一化}。\sourcefile{Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/CharpolyEqOfIsNilpotentSub.lean}{L92-L103}{工程的Frobenius半单化定义}。}
+
+二维即可看出必须知道\(N\)的原因。设惯性作用平凡，取几何Frobenius\(\Phi\)，使\(|\Phi|=q^{-1}\)。在同一个Weil作用上取两种单值算子
+\[
+ r(\Phi)=
+ \begin{pmatrix}1&0\\0&q\end{pmatrix},\qquad
+ N_0=0,\qquad N_1=
+ \begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+等式\(r(\Phi)N_1r(\Phi)^{-1}=q^{-1}N_1\)验证了Weil--Deligne关系。源码把缩放因子写成\(q^{\deg g}\)，几何Frobenius的度数为\(-1\)。两个参数都已经Frobenius半单化，任一Weil元素的特征多项式也都相同。\(N_0\)的核是二维，\(N_1\)的核为\(\mathbf C e_1\)。若写局部Euler多项式为\(\det(1-Xr(\Phi)\mid(\ker N)^{I_w})\)，前者给出\((1-X)(1-qX)\)，后者只给出\(1-X\)。长度为二的特殊段正由这个非零幂零块辨认。\footnote{\sourcefile{Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsFrobeniusSemisimplification.lean}{L106}{源码中的缩放因子与度数}。\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/InertCharpoly/CharPolOfInert.lean}{L114-L119}{度数负一对应赋值一}。\href{https://sites.math.unt.edu/~schmidt/papers/NF.pdf\#page=66}{Roberts--Schmidt，式(2.48)，局部Euler因子}。}
+
+工程在局部自守分量的段分解中直接使用此事实。对具有Whittaker模型的不可约表示，源码先取出一族互不相联的段，再用局部对应将该表示送到各段参数的直和。若整个直和上的\(N\)为零，则每一个直和分量上的\(N\)都为零。一个长度为\(d\)的分量由不可约参数的非分歧扭转与特殊参数\(\mathrm{Sp}(d)\)张量而成。不可约参数上的\(N\)为零，故此张量的\(N\)为\(1\otimes N_{\mathrm{Sp}(d)}\)。当\(d\ge2\)，取\(v\ne0\)和满足\(N_{\mathrm{Sp}(d)}u\ne0\)的\(u\)，则
+\[
+ (1\otimes N_{\mathrm{Sp}(d)})(v\otimes u)
+    =v\otimes N_{\mathrm{Sp}(d)}u\ne0.
+\]
+所以每个段的长度都为一。源码随后用交换子条件将环面型分支内各个超尖点支撑分量的维数降为一。这里的\(N_y=0\)是一条参与推理的假设，单靠所有Weil元素的特征多项式也不能恢复它。\footnote{\sourcefile{Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/InertCharpoly/CharPolOfInert.lean}{L83-L106}{从段分解到长度一与一维支撑}。\sourcefile{Development/AbelianVarietyTheory/Proofs/SatakeParameters/SegmentSumNoMonodromyLengthOne.lean}{L18-L39}{逐段传递零单值条件}。\sourcefile{Development/AbelianVarietyTheory/Proofs/SatakeParameters/NotMono0LpCharLpSp.lean}{L44-L59}{张量上的非零移位}。}
+
+\subsection{驯分歧处的自由度与非分歧处的归一化}
+
+驯分歧分支允许Frobenius作用有多大差别，可以在其精确的素位条件内算出。取\(E_w=\mathbf Q_{67}\)，令\(\zeta\)为17次本原单位根。在驯Weil群的一个有限商上，令驯惯性生成元\(\tau\)和算术Frobenius提升\(F\)分别作用为
+\[
+ r(\tau)=\begin{pmatrix}\zeta&0\\0&\zeta^{-1}\end{pmatrix},
+ \qquad r(F)=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad N=0.
+\]
+因为\(67\equiv-1\bmod 17\)，有\(r(F)r(\tau)r(F)^{-1}=r(\tau)^{67}\)。野惯性作用平凡，每个驯惯性拓扑生成元的两个特征值都不同，并且\(67>16\cdot2^2\)。交换子\([F,\tau]\)有特征值\(\zeta^{2},\zeta^{-2}\)，故环面型分支的条件不成立。把\(r\)扭以在\(F\)上取\(i\)的非分歧特征，新的表示在惯性上完全相同，\(N\)仍为零，但\(F\)上的特征多项式从\(T^2-1\)变成\(T^2+1\)。这给出了满足该驯分歧分支局部条件的一对参数，也表明该分支交付的数据本身不足以确定Frobenius。
+
+在非分歧的球面情形，工程另有一个直接读出Frobenius根的计算。设通常的Satake参数组成多重集\(\{\alpha_1,\ldots,\alpha_n\}\)，\(\alpha_i\ne0\)。源码对自守表示施加指数\((1-n)/2\)的扭转。对归一化后的参数，取度数为\(1\)的Weil元素，其第\(i\)个对角元及对应的代数Satake值满足
+\[
+ z_i=\alpha_i^{-1}q^{(1-n)/2},\qquad
+ b_i=q^{(n-1)/2}\alpha_i,\qquad z_i b_i=1 .
+\]
+取相反的Frobenius便取倒数。例如\(n=2,q=5\)，取球面主系列的参数\(\{1,i\}\)，则\(b_i\)给出\(\{\sqrt5,i\sqrt5\}\)，度数为\(1\)的根给出\(\{1/\sqrt5,-i/\sqrt5\}\)。源码先证含重数的对角描述，然后在\texttt{recFrob\_alt}中只取它的一个推论，即每一个根\(z\)都有某个代数Satake值\(b\)使\(zb=1\)。这个推论没有反向计数或重数匹配的要求。\footnote{\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RecAlgNorm.lean}{L21-L26}{代数归一化的指数}。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AlgNormDiag.lean}{L43-L65}{球面参数的完整对角公式与根的推论}，\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AlgNormDiag.lean}{L15-L41}{逆元与两个半幂的消去}。}
+
+% ---------- prism ----------
+\section{整Hodge--Tate映射的余核究竟有多大}
+\label{sec:r2-prism}
+有限位置的一个输入是这样的核判据。把Cartier配对的Tate扭转平凡化后，
+一个向量\(x\)满足\(\mathrm{HT}_G(x)=0\)，当且仅当\(B(x,-)\)在
+\(\mathrm{dlog}_G\)的核上恒为零。证明用到整格包含
+\(p^2\omega_G\subseteq\operatorname{im}\mathrm{dlog}_G\)。
+下面从字符出发算出这一包含式中可以省去多少。固定素数\(p\)，
+取\(C=\mathbb C_p\)、\(\mathcal O=\mathcal O_C\)、\(v_p(p)=1\)，
+并在本节用\(\mathrm{HT}_G,\mathrm{dlog}_G\)表示已经延为\(\mathcal O\)-线性的映射。
+在这个经典底环上，遍历所有高度，能湮灭每一个余核的标量恰为
+\[
+  \bigl\{a\in\mathcal O : v_p(a)\geq 1/(p-1)\bigr\}
+     =(\zeta_p-1)\mathcal O .
+\]
+式中\(\zeta_p\)是任一本原\(p\)次单位根。先证明足够性，再构造从下方逼近该阈值的群。
+
+\subsection{先分清哪个群的微分}
+设\(G\)是\(\mathcal O\)上的\(p\)-可除群，\(G^D\)是它的Cartier对偶，
+\(\omega_G\)是单位截面上的不变微分模。一个Tate向量
+\(t\in T_pG\)给出态射\(\mathbb Q_p/\mathbb Z_p\to G\)。
+对偶态射是字符\(t^D:G^D\to\mu_{p^\infty}\)。另一边，
+每个\(\chi\in T_p(G^D)\)本身对应\(G\)上的一个字符。因而
+\[
+\begin{aligned}
+\mathrm{HT}_G &: T_pG\otimes_{\mathbb Z_p}\mathcal O\longrightarrow\omega_{G^D},
+   &t\otimes1&\longmapsto (t^D)^*(dT/T),\\
+\mathrm{dlog}_G &: T_p(G^D)\otimes_{\mathbb Z_p}\mathcal O\longrightarrow\omega_G,
+   &\chi\otimes1&\longmapsto \chi^*(dT/T).
+\end{aligned}
+\]
+双对偶同构\(G\simeq G^{DD}\)把第二式识别为\(\mathrm{HT}_{G^D}\)。
+有理Hodge--Tate正合列左端为\(\operatorname{Lie}(G)\otimes_{\mathcal O} C(1)\)，
+其右端为\(\omega_{G^D}\otimes_{\mathcal O}C\)。
+\href{https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=108}{Scholze--Weinstein，定理12.1.1和注12.1.2}。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/PDivGroupOmegaFiniteFreeAndPSqMemDlogSpan.lean}{L49-L59}{源码中双对偶下的恒等式}。
+
+两个高度一的群可以在有限层上算到底。\(\mu_{p^n}\)的方程为\(T^{p^n}=1\)。
+在\(T=1\)处取相对微分，得到唯一关系\(p^n\,dT=0\)，从而
+\(\omega_{\mu_{p^n}}=(\mathcal O/p^n)\,dT/T\)。
+沿子群嵌入拉回对应逐级取模，逆极限为\(\mathcal O\,dT/T\)。
+常值群\(\mathbb Z/p^n\)是有限平展群，其相对微分为零。
+字符\(T\mapsto T^a\)拉回\(dT/T\)得到\(a\,dT/T\)。因此
+\[
+\begin{array}{c|c|c|c}
+G & T_pG & \mathrm{HT}_G & \mathrm{dlog}_G\\ \hline
+\mu_{p^\infty} &\mathbb Z_p(1)&\mathcal O(1)\to0
+    &\mathcal O\xrightarrow{\ \sim\ }\mathcal O\,dT/T\\
+\mathbb Q_p/\mathbb Z_p &\mathbb Z_p&\mathcal O\xrightarrow{\ \sim\ }\mathcal O\,dT/T
+    &\mathcal O(1)\to0
+\end{array}
+\]
+两行的\(\mathrm{dlog}_G\)都满射。复原到下面的周期矩阵时，
+常值群的一对秩一矩阵是\((1,\mu)\)，乘法型的一对是\((\mu,1)\)。
+其中\(\mu\)是下一段定义的环元素。
+\sourcefile{Development/AbelianVarietyTheory/Definitions/Divisors/XiMulNu.lean}{L72-L96}{两种秩一矩阵}。
+\sourcefile{Development/AbelianVarietyTheory/Definitions/Divisors/ToSpanSingletonConstGenInjective.lean}{L1193-L1260}{乘法型微分的基与常群生成元的像}。
+
+\subsection{一个圆分因子从何而来}
+选择相容的本原单位根系\(\epsilon=(1,\zeta_p,\zeta_{p^2},\ldots)\)。
+在\(A_{\inf}=W(\mathcal O^\flat)\)中，以方括号表示Teichmüller提升，取
+\[
+ \mu=[\epsilon]-1,\qquad
+ \nu=[\epsilon^{1/p}]-1,\qquad
+ \xi=\sum_{j=0}^{p-1}[\epsilon^{1/p}]^j .
+\]
+几何级数给出\(\xi\nu=\mu\)。Fontaine映射
+\(\theta:A_{\inf}\twoheadrightarrow\mathcal O\)满足
+\[
+ \ker\theta=(\xi),\qquad
+ \theta(\mu)=0,\qquad \theta(\nu)=\zeta_p-1 .
+\]
+环\(A_{\inf}\)是整环，\(\xi\)是非零因子。
+\sourcefile{Development/AbelianVarietyTheory/Definitions/Divisors/XiMulNu.lean}{L24-L49}{三个圆分元素}。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/FontaineAinfLocalDomainXiAdicOrder.lean}{L90-L99}{约化的核及非零因子}。
+
+在\(\mathbb C_p\)上，\(\ker\theta=(\xi)\)可以从模\(p\)的计算看出。
+由\(\Phi_{p^r}(1)=p\)以及原始根共轭，得
+\(v_p(\zeta_{p^r}-1)=1/(p^{r-1}(p-1))\)。倾斜域的赋值由提升后取\(p^n\)次幂的极限给出，故
+\[
+ v^\flat(\epsilon^{1/p}-1)
+   =\lim_{n\to\infty}p^n v_p(\zeta_{p^{n+1}}-1)=\frac1{p-1}.
+\]
+在\(A_{\inf}/p=\mathcal O^\flat\)中，
+\(\bar\xi=(\epsilon^{1/p}-1)^{p-1}\)恰有赋值\(1\)。
+约化映射\(\mathcal O^\flat\to\mathcal O/p\)把\(b\)送至\(b^\sharp\bmod p\)，
+其核由赋值至少\(1\)的元素组成，因此等于\(\bar\xi\mathcal O^\flat\)。
+对\(x\in\ker\theta\)，先模\(p\)除以\(\bar\xi\)，取得\(y_0\in A_{\inf}\)
+使\(x=\xi y_0+px_1\)。因为\(\theta(\xi)=0\)且\(\mathcal O\)无\(p\)-挠，
+有\(\theta(x_1)=0\)，同一过程可再做一次。
+由Witt环的\(p\)-进完备性得到
+\(x=\xi(y_0+py_1+p^2y_2+\cdots)\)。这解释了下一步为何能对每个坐标整除以同一个\(\xi\)。
+\href{https://www.math.uni-bonn.de/people/scholze/integralpadicHodge.pdf#page=25}{Bhatt--Morrow--Scholze，例3.16的圆分生成元}。
+
+设\(H\)的高度为\(h\)。在协变Dieudonné模和\(T_pH\)中取基，
+再用相容单位根把Cartier配对的值识别为\(\mathbb Z_p\)。
+周期矩阵\(F\)的第\(j\)列来自第\(j\)个Tate基向量所给的
+\(\mathbb Q_p/\mathbb Z_p\to H\)，矩阵\(G_{\rm per}\)的第\(i\)行来自配对对偶基给的
+\(H\to\mu_{p^\infty}\)。后者已按乘法型周期的单位因子归一化。
+因此第\(i\)行作用于第\(j\)列，就是把上述两个态射复合，再作用于秩一模的基。
+当\(i\ne j\)时结果是零，当\(i=j\)时合成给出所选单位根系，其周期是\(\mu\)。
+于是\(G_{\rm per}F=\mu I_h\)。在\(A_{\inf}\)的分式域上，\(\mu\ne0\)，
+故\(F\)可逆且\(F G_{\rm per}=\mu I_h\)。两边均为整矩阵，此式在原环上也成立。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/HodgeTateSandwichOfPrismaticDieudonne.lean}{L169-L224}{由Tate向量、字符及配对构造两个矩阵}。
+
+用\(\theta\)逐项约化，得\(\operatorname{im}\theta(F)\subseteq\ker\theta(G_{\rm per})\)。
+要沿相反方向控制两者的间隙，任取\(w\in\ker\theta(G_{\rm per})\)并逐坐标提升为
+\(\widetilde w\in A_{\inf}^h\)。因为\(\ker\theta=(\xi)\)，存在\(z\in A_{\inf}^h\)使得
+\(G_{\rm per}\widetilde w=\xi z\)。左乘\(F\)，可逐项消去\(\xi\)，得到
+\[
+ \xi Fz= F G_{\rm per}\widetilde w
+       =\mu\widetilde w=\xi\nu\widetilde w,\qquad
+ \theta(F)\theta(z)=(\zeta_p-1)w .
+\]
+这就算出了像与核相隔的一个整标量。对\(H=G^D\)，Hodge过滤把
+\(\ker\theta(G_{\rm per})\)识别为\(\omega_G\)，并把
+\(\theta(F)\)的像识别为\(\mathrm{dlog}_G\)的像。Tate基变换、双对偶和单位倍均保持这个像格。
+原代码的具体做法是先在每个Tate基向量上核对等式，再把
+\(\theta(F)y\)写成这些字符微分的线性组合。于是
+\begin{equation}
+  (\zeta_p-1)\omega_G\ \subseteq\ \operatorname{im}\mathrm{dlog}_G .
+  \label{eq:r2-prism-cyclotomic}
+\end{equation}
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/SmulMemRange.lean}{L104-L135}{提升与消因子的整线性代数}。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/SmulMemRange.lean}{L245-L251}{该引理在双向包含中的实际调用}。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/PDivGroupOmegaFiniteFreeAndPSqMemDlogSpan.lean}{L61-L98}{把矩阵像送回字符微分}。
+
+这项计算从协变晶体及其归一化的秩一周期出发。仓库的总入口先从连通且对偶连通情形的显示窗、周期矩阵以及向\(A_{\inf}\)的提升构造各群的数据，随后组装为带Hodge序列的函子，再取协变形式供上述矩阵使用。这里对给定数据重建了式\eqref{eq:r2-prism-cyclotomic}。任意高度的显示窗提升采用固定提交的构造。
+\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/PrismaticDieudonne/PrismaticDieudonneHodge.lean}{L19-L28}{原工程传入的显示窗与矩阵提升}。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/HodgeTateSandwichOfPrismaticDieudonne.lean}{L315-L322}{调用协变形式}。
+
+\subsection{为什么交给上层的是\texorpdfstring{\(p^2\)}{p²}}
+令\(s=(\zeta_p-1)w\)。式\eqref{eq:r2-prism-cyclotomic}已将\(s\)写成字符微分的组合。
+又因为\(1+\zeta_p+\cdots+\zeta_p^{p-1}=0\)，有
+\[
+ p=-\sum_{i=0}^{p-1}(\zeta_p^i-1)=(\zeta_p-1)c,\qquad c\in\mathcal O.
+\]
+于是\(pw=cs\)也在像中。源码最后写的是\(p^2w=(pc)s\)，恰好满足导出定理所声明的\(p^2\)。
+两次出现\(p\)的来源可以逐行分辨。先用整除关系把已得圆分因子换成\(p\)，再利用像是子模额外乘一次\(p\)。
+对于\(p=2\)，\(\zeta_2-1=-2\)与\(p\)生成同一理想。对于\(p>2\)，由
+\[
+ p=\prod_{i=1}^{p-1}(1-\zeta_p^i),\qquad
+ \frac{1-\zeta_p^i}{1-\zeta_p}\equiv i\pmod{\mathfrak m_C}
+ \quad(1\leq i<p)
+\]
+得\(v_p(\zeta_p-1)=1/(p-1)\)。这一计算对\(p=2\)同样给出赋值\(1\)。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/PDivGroupOmegaFiniteFreeAndPSqMemDlogSpan.lean}{L93-L105}{原证最后的整除和标量乘法}。
+
+核判据为何只需要某个非零标量，也可以独立推导。令
+\(f=\mathrm{dlog}_G\)，把\(B(x,-)\)看作\(f\)的定义域上的整线性泛函。
+若它在\(\ker f\)上为零，则可在\(\operatorname{im}f\)上定义
+\(\lambda(f(y))=B(x,y)\)。只要选取同一个\(\kappa\ne0\)使
+\(\kappa\omega_G\subseteq\operatorname{im}f\)，便可定义
+\(\ell(w)=\lambda(\kappa w)\)，此时
+\[
+ \ell\in\operatorname{Hom}_{\mathcal O}(\omega_G,\mathcal O)
+       =\operatorname{Lie}(G),\qquad
+ \ell(f(y))=\kappa B(x,y).
+\]
+反之，这一等式在\(y\in\ker f\)时给出\(\kappa B(x,y)=0\)，
+整环性立即给出\(B(x,y)=0\)。把这个等价条件代回棱柱配对对\(\ker\mathrm{HT}_G\)
+的刻画，正好得到本节开头的核判据。取\(p^2\)、\(p\)或\(\zeta_p-1\)，
+三者在这一步导出同一判据。Fargues原文的整Hodge--Tate定理还控制整个复形。
+取\(H=G^D\)，其右端余核给出式\eqref{eq:r2-prism-cyclotomic}的独立文献证明。
+\sourcefile{Development/WeilBound/CoreStatements/TemperedRepresentationTheory/FarguesExactness/FarguesExactOfPrismatic.lean}{L16-L30}{泛函的延拓构造}。
+\sourcefile{Development/WeilBound/CoreStatements/TemperedRepresentationTheory/FarguesExactness/FarguesExactOfPrismatic.lean}{L89-L107}{原证明取\(\kappa=p^2\)的位置}。
+\href{https://numdam.org/item/10.24033/asens.2157.pdf#page=31}{Fargues，2011年，§5.3.2定理2，第934页}。
+
+对固定的\(G\)，存在某个\(\kappa\ne0\)还有一个更短的证明。若字符微分在分式域上张成全部不变微分，商模
+\(\omega_G/\operatorname{im}\mathrm{dlog}_G\)在张量\(C\)后为零，
+所以其中每个元素都被\(\mathcal O\)内某个非零元消去。取\(\omega_G\)的一组有限生成元，
+把其在商模中的各自湮灭元相乘，即得到对这个群所有\(w\)通用的\(\kappa\)。
+仓库的定性证明先说明任何在这些微分上消失的Lie泛函都为零，
+因而商模再除去挠子模后的每个自由坐标也为零。这一论证单独给不出\(v_p(\kappa)\)的上界。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/PDivGroupExistsSmulMemSpanDlog.lean}{L33-L63}{从Lie泛函分离性到有限生成挠商的同步湮灭元}。
+
+\subsection{Lubin--Tate群测出统一阈值}
+固定任意\(h\geq1\)，令\(L/\mathbb Q_p\)为非分歧\(h\)次扩张，
+\(q=p^h\)。取均匀化元\(p\)的Lubin--Tate形式群，在\(\mathcal O\)上记其
+\(p\)-可除群为\(G\)。它的维数是\(1\)，高度是\(h\)。
+Cartier对偶的Tate模是秩一自由\(\mathcal O_L\)-模。取生成元
+\(\chi_0\)，写出相应整形式字符及归一化不变微分
+\[
+    \chi_0(Z)=1+\Phi(Z),\qquad \Phi(Z)=\Omega Z+\cdots,\qquad
+    \eta=(1+\cdots)\,dZ .
+\]
+不变微分由原点处的值确定，故
+\(\chi_0^*(dT/T)=d\Phi/(1+\Phi)=\Omega\eta\)。
+任意字符都是\(\chi_0\circ[a]\)，其中\(a\in\mathcal O_L\)且\([a]'(0)=a\)。
+原始字符的选择只把\(\Omega\)改为单位倍。将字符微分延为\(\mathcal O\)-线性后，精确的像格为
+\[
+ \operatorname{im}\mathrm{dlog}_G=\Omega\,\mathcal O\,\eta,\qquad
+ v_p(\Omega)=\frac1{p-1}-\frac1{p^h-1}.
+\]
+最后一个等式就是Schneider--Teitelbaum的Lubin--Tate周期公式，在这里的绝对值规范下为
+\(|\Omega|_p=p^{-v_p(\Omega)}\)。
+\href{https://ems.press/content/serial-article-files/25890#page=14}{Schneider--Teitelbaum，引理3.4(a),(b)}。
+\href{https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-06/18.pdf#page=31}{同文附录，字符微分与周期的定理(a),(c)}。
+
+两个分母都能从第一层挠点看出来。选择Lubin--Tate坐标使
+\([p](Z)=pZ+Z^q\)，并取\(\rho^{q-1}=-p\)。非零\(p\)-挠点恰是
+\(\rho\)乘以全部\((q-1)\)次单位根，因此各点的赋值同为\(1/(q-1)\)。
+除以\(\rho\)后，约化到互异的非零剩余类。生成元\(\chi_0\)在\(G[p]\)上非平凡，
+因为杀掉\(G[p]\)的字符经\([p]\)分解，属于\(pT_p(G^D)\)。
+可选\(y\in G[p]\)非零，使\(\chi_0(y)\)为本原\(p\)次单位根。
+函数\(\Phi\)的非零零点都是挠点。否则，对一个非挠零点乘以
+\(\mathbb Z_p^\times\)的元素，便在同一半径的闭圆盘上得到无穷多个互异零点，
+与非零解析函数的零点有限性矛盾。另一方面，若点的精确阶为\(p^n\)，
+则其赋值为\(1/(q^{n-1}(q-1))\)。这是因为对\(0<v_p(z)<1/(q-1)\)，
+有\(v_p(pz+z^q)=qv_p(z)\)，可以从第一层反推。
+
+现在\(\Phi(\rho Z)\)在\(0<|Z|_p<1\)没有零点，在\(y/\rho\)所在的开剩余圆盘
+也没有零点。后一圆盘里只有\(y/\rho\)能来自第一层挠点，而且\(\Phi(y)\ne0\)。
+把\(\Phi(\rho Z)/Z\)看作闭单位圆盘上的幂级数。它没有模长小于\(1\)的根，
+故其常数项的绝对值达到系数的最大绝对值（牛顿多边形）。
+以常数项归一化后，若在\(y/\rho\)处的值绝对值小于\(1\)，其约化多项式就在
+该剩余类有根，闭圆盘上的Weierstrass分解随即会在该类中给出零点。
+因此\(\lvert\Phi(y)\rvert_p=\lvert\rho\Omega\rvert_p\)，代入
+\(v_p(\Phi(y))=1/(p-1)\)和\(v_p(\rho)=1/(q-1)\)即得上述周期公式。
+\href{https://numdam.org/item/10.5802/jtnb.955.pdf#page=20}{de Shalit，命题6.1和引理6.2--6.3，第615--616页}。
+
+例如\(p=3,h=2\)时，像格的生成元赋值为\(1/2-1/8=3/8\)，
+因而整字符微分没有生成整个微分格。在同一个\(\mathcal O_{\mathbb C_p}\)上让\(h\to\infty\)，
+这些赋值从下方趋向\(1/(p-1)\)。对于任意赋值小于该阈值的标量，
+都可选一个群使该标量乘以\(\eta\)仍在像格之外。
+这给出对所有高度统一估计的最优性。对固定高度或额外指定约化类型，
+例子测出的是这一个群的最小损失。要取得某一模空间族的更强界，还需使用该族的结构。
+
+在椭圆曲线上也能直接看见整满射失败。取\(p=3\)、
+\(E:y^2=x^3-x\)。判别式\(64\)是\(3\)-进单位，故有良好约化。
+设剩余域为\(k=\overline{\mathbb F}_3\)。一个非零\(3\)-挠点\(P=(x,y)\)必有
+\(y\ne0\)，因为\(y=0\)的点是\(2\)-挠点。由\(2P=-P\)及倍点公式，
+切线斜率\(m\)满足\(m^2-2x=x\)，即\(m^2=3x=0\)。
+而曲线方程给出\(m=(3x^2-1)/(2y)\ne0\)，矛盾。
+因此\(E[3](k)\)只有原点。取\(G=E[3^\infty]\)，由椭圆曲线的主极化，
+每个\(\chi\in T_3(G^D)\)在第一层定义的字符约化后对应\(E[3](k)\)的原点，
+故约化字符平凡。因为\(\omega_{E[3]}=\omega_E/3\omega_E\)，
+其微分的模极大理想约化为零。于是
+\(\operatorname{im}\mathrm{dlog}_G\subseteq\mathfrak m_C\,\omega_G\)，
+右边是秩一自由模\(\omega_G\)的真子模。这个有限层计算已经排除了
+对所有良好约化椭圆曲线都取\(\kappa=1\)的可能。
+
+这条曲线的像格还能精确算出。在约化曲线的一般点\(P=(x,y)\)处，
+倍点的斜率是\(1/y\)，故\(2P=(x+1/y^2,-y-1/y^3)\)。再加\(P\)时斜率为
+\(y^3-1/y\)。由\(y^2=x^3-x\)化简，得\([3]P=(x^9,-y^9)\)，所以
+\([-3]P=(x^9,y^9)\)。它在原点参数\(Z=-x/y\)上给出\(Z\mapsto Z^9\)。
+取未分歧二次扩张\(L=\mathbf Q_3(i)\)，其剩余域有\(9\)个元素，\(-3\)是一个一致化元。
+在\(\mathcal O_L\)上，形式群上的\([-3](Z)\)具有线性项\(-3Z\)，模\(3\)约化为\(Z^9\)。
+Lubin--Tate判据将具有这种自同态的一维形式群识别为相应的Lubin--Tate群。
+约化曲线的\(3\)幂挠点全支撑在原点，每一层形式挠群的秩\(9^n\)也已等于\(E[3^n]\)的秩。
+因此前面的周期计算适用于这条曲线本身。在\(\mathcal O_{\mathbb C_3}\)上，\(\mathrm{dlog}_{E[3^\infty]}\)的像恰由赋值\(3/8\)的一个元素乘\(\omega_E\)生成。
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/lubin-tate.pdf\#page=5}{Lubin与Tate，定理1之后的形式群判据，第383页}。
+
+% ---------- jets ----------
+\section{给一个站点加一格，局部整除项怎样变化}
+\label{sec:jets-r2}
+
+给Young图添一格，把一个局部微分算子的阶数增加一。所得theta系数的$p$进赋值会增加多少？原证明在满足局部条件的惰性素数$p\geq5$处，从各站图形的次数算出共同整除下界。其中一个可以完全解出的量是循环轨道上的实线性规划。本节给出任意偶轨长的一个取等判据，算出四站上一项权沿整个正半轴变化的公式，再在同一组形式坐标上比较相邻两阶导数。
+
+\subsection{基本下界的完整取等条件}
+
+站点$s$取遍$\mathbb Z/d\mathbb Z$，$d\geq2$为偶数。设$D_s\geq0$。对每个奇数$i$满足$1\leq i<d$，允许实数$x_{s,i}\geq0$，表示由$s$向$s+i$作的配对。每单位配对在起点用$p^i$个次数，在终点用一个次数。令
+\begin{align}
+ \sum_i p^i x_{s,i}+\sum_i x_{s-i,i}&\leq D_s\quad(s\in\mathbb Z/d\mathbb Z),\label{eq:jet-r2-cap}\\
+ F(D)&=\frac p{p^2-1}\sum_s D_s-\max_x\sum_{s,i}x_{s,i}.\label{eq:jet-r2-f}
+\end{align}
+零流可行，每个变量受所在站点的容量约束，故最大值存在。原证明的基本下界是$F(D)\geq\sum_sD_s/(p^2-1)$。它还给出一个取等的充分条件，即$\max_sD_s\leq p\min_sD_s$。
+\sourcefile{Formalism/IncomingBounds/IncomingBound.lean}{L18-L39}{流、对偶与目标的定义}，
+\sourcefile{Formalism/IncomingBounds/IncomingBound.lean}{L52-L87}{最优值、基本下界及充分条件}。
+
+\paragraph{取等判据。}
+对每个偶数$d\geq2$、每个素数$p\geq3$和每个非负实向量$D$，有
+\begin{equation}
+ F(D)=\frac{\sum_sD_s}{p^2-1}
+ \quad\Longleftrightarrow\quad
+ \sum_{j=0}^{d-1}(-1)^jp^{d-1-j}D_{s-j}\geq0
+ \quad\text{对所有$s$成立。}
+ \label{eq:jet-r2-face}
+\end{equation}
+将\eqref{eq:jet-r2-cap}的未用容量在各站相加，得到恒等式
+\[
+ \sum_sD_s-(p+1)\sum_{s,i}x_{s,i}
+ =\sum_s\left(D_s-\sum_i p^i x_{s,i}-\sum_i x_{s-i,i}\right)
+    +\sum_{s,i}(p^i-p)x_{s,i}.
+\]
+右侧每项非负。取等要求每个站都用完容量，且所有$i>1$的流都为零。余下的流必须满足$p x_{s,1}+x_{s-1,1}=D_s$。将此递推绕一圈，偶数次换号后得到唯一解
+\begin{equation}
+ x_{s,1}=\frac{\displaystyle\sum_{j=0}^{d-1}(-1)^j p^{d-1-j}D_{s-j}}{p^d-1}.
+ \label{eq:jet-r2-inverse}
+\end{equation}
+解非负即给出取等流。如果有一项为负，紧致性保证最大流严格小于$\sum_s D_s/(p+1)$。这就证明了\eqref{eq:jet-r2-face}。充分条件也可以从此式直接读出。按照$j=0,1$、$2,3$等两两配对，分子是$pD_{s-2j}-D_{s-2j-1}$的正系数和。
+
+设初始$D$已取等，从第零站增加$t\geq0$。式\eqref{eq:jet-r2-inverse}在第$s$站给流量增加$(-1)^s p^{d-1-s}t/(p^d-1)$，这里取$0\leq s<d$。第一个碰到零的奇站决定离开取等范围的时刻。若各站初始容量都等于$M>0$，第一站在$t=(p^d-1)M/((p+1)p^{d-2})$时先达到零。例如$p=5,d=4$时，$D=(51,10,10,10)$仍取等，第一站流量为$(129\cdot10-25\cdot51)/624=15/624$，而最大容量已经超过最小容量的五倍。
+
+\subsection{四站、一项可变权的精确分段式}
+
+由齐次性，只需令$D=(u,1,1,1)$，$u\geq0$。记$S=(p+1)(p^2+1)$。沿这条直线，三个改变最优流的容量依次为
+\begin{equation}
+  u_1=\frac{p^2-p+1}{p^3},\qquad
+  u_2=\frac{p^3+p-1}{p^2},\qquad
+  u_3=p^3-p^2+p.
+ \label{eq:jet-r2-break}
+\end{equation}
+下表给出式\eqref{eq:jet-r2-f}中的最大流。将其从$p(u+3)/(p^2-1)$中减去即得$F$。若其余三个站的容量均为$M>0$，可将第一站容量除以$M$代入，最后把答案乘以$M$。
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+容量范围 & 最大流 & 取到最优值的对偶向量$\sigma$\\
+\midrule
+$0\leq u\leq u_1$
+ & $\big((S-p)u+2p^2+p+2\big)/S$ & $(S-p,p^2,p^2+p+1,1)/S$\\
+$u_1\leq u\leq u_2$
+ & $(u+3)/(p+1)$ & $(1,1,1,1)/(p+1)$\\
+$u_2\leq u\leq u_3$
+ & $\big(u+p^3+3p^2+p+2\big)/S$ & $(1,S-p,p^2,p^2+p+1)/S$\\
+$u_3\leq u$
+ & $2$ & $(0,1,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{为什么每行都给出上界。}
+只要$0\leq\sigma_s\leq1$且$p^i\sigma_s+\sigma_{s+i}\geq1$，将各站容量约束分别乘以$\sigma_s$相加，就得到$\sum x_{s,i}\leq\sum_sD_s\sigma_s$。表中第一、第三行的向量互为循环位移。以第三行为例，对$(s,i)=(0,1),(0,3),(2,1),(3,1)$有等号。其余四个约束也成立。对从第一站出发的两条边，可用$\sigma_1\geq\sigma_3$、$\sigma_2\geq\sigma_0$及$p\sigma_3+\sigma_0=1$。余下两条长边分别满足$p^3\sigma_2+\sigma_1\geq p\sigma_0+\sigma_1=1$和$p^3\sigma_3+\sigma_2\geq p\sigma_3+\sigma_0=1$。第二行的常向量与第四行的奇站指示函数可直接代入。
+
+\paragraph{逐段给出达到上界的流。}
+下列$x_s=x_{s,1}$走一步，$y_s=x_{s,3}$走三步，未列出的分量均取零。
+
+\begin{enumerate}
+\item 当$0\leq u\leq u_1$时，取
+\[
+ x_1=1/p,\quad x_3=u,\quad
+ y_3=\frac{p^2-p+1-p^3u}{p(p^4-1)},\quad
+ x_2=\frac{1-1/p-y_3}{p}.
+\]
+$y_3$随着$u$从零增加而下降，在$u_1$处用完。$y_3\leq(p^2-p+1)/(p(p^4-1))<1-1/p$，故$x_2$为正。零、一、二、三站分别用去$x_3$、$p x_1$、$p x_2+x_1+y_3$、$p x_3+p^3y_3+x_2$，恰等于对应容量。
+
+\item 当$u_1\leq u\leq u_2$时，只取一步流。式\eqref{eq:jet-r2-inverse}的四个分子顺次为
+\[
+ p^3u-p^2+p-1,\quad p^3-p^2u+p-1,\quad
+ p^3-p^2+pu-1,\quad p^3-p^2+p-u.
+\]
+分母都是$p^4-1$。第一项在左端为零，第二项在右端为零，其余两项全区间为正。
+
+\item 当$u_2\leq u\leq u_3$时，取
+\[
+ x_0=1,\quad x_2=1/p,\quad
+ x_3=\frac{u_3-u}{p^4-1},\quad
+ y_0=1-1/p-px_3 .
+\]
+两端的$y_0$分别是零和$1-1/p$。零站恰用去$p+p^3y_0+x_3=u$，三站恰用去$p x_3+x_2+y_0=1$，一、二站各用去一单位。这里，零站通往第三站的长边获得了正流。
+
+\item 当$u\geq u_3$时，把第三段的流固定在$u_3$。两个奇站各用尽一单位，每单位流在奇站至少消耗一单位，所以总流恰为$2$。零站再增加容量也无法提高总流。
+\end{enumerate}
+前三段都填满各站容量，且每条正流所走的边满足$p^i\sigma_s+\sigma_{s+i}=1$。因此上表中的原始流与对偶上界相等。证明只用了逐项有理等式与不等式。
+
+\paragraph{两种方向相反的单格变化。}
+令$p=5$，三个断点是$21/125,129/25,105$。在第一段，$F$对第一站容量的斜率是$5/24-151/156=-79/104$。将其余三站的容量取为20，可得到全为正整数的例子
+\[
+ F(2,20,20,20)-F(1,20,20,20)=-79/104.
+\]
+增加稀缺站点的容量使原先受阻的配对获得空间，最大流的增幅超过了总次数项的增幅。若其余三站均取1，第一站从5增加到6，就跨过第二个断点。最大流从$4/3$增至$71/52$，因而
+\[
+ F(6,1,1,1)-F(5,1,1,1)=\frac{5}{24}-\frac{5}{156}=\frac{55}{312}.
+\]
+这两组数值都用于检验惰性局部模型。在普通$\zeta$函数证明的大尺度辅助域中，每个低于给定增长阈值的奇素数都按构造分裂，固定的5最终属于分裂类。
+\sourcefile{Development/AutomorphicArithmetic/CoprimeRanks/SecondSetNoRelation.lean}{L156-L161}{辅助域的小素数分裂条件}。
+
+\paragraph{相同容量也要记录它们沿轨道的次序。}
+对任意$p\geq3$，将$(p+1,p+1,1,1)$代入\eqref{eq:jet-r2-inverse}，四个分子中最小者为$p-1$，所以$F=2(p+2)/(p^2-1)$。改排成$(p+1,1,p+1,1)$，取$x_0=x_2=1$，正好耗尽两个奇站，总流达到上界$2$。相同容量改为交替排列后，$F$增加了$2/(p+1)$。
+
+\subsection{同一局部核在相邻两张图形上的反例}
+
+在原证明中，普通站的$D_s$取Young图$\nu_s$的总格数，指定顶站的$D_s$取除去首行的格数。局部定理把$F(D)$、顶行项和误差合并为数$B$，证明每个列选择、每个标架单项式抽取的系数$c$都满足$v_p(c)\geq B$。经图形比较后，轨道估计采用$F(((k-1)w_s)_s)$，并另扣图形误差和对数损失。
+\sourcefile{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L90-L108}{系数抽取及共同整除性的量词}，
+\sourcefile{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L151-L180}{局部次数与顶行项}，
+\sourcefile{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L203-L224}{图形定理与推论}，
+\sourcefile{Formalism/PeriodIntegrals/UnitaryGroupMassFormula/OrbitValuationBounds/PrvFOfOrbitLetterBounds.lean}{L14-L57}{实际轨道估计对该推论的调用}。
+
+固定$p\geq5$和偶数$d\geq2$。给定各站的Young图$\nu_s$，假设总格数为正。在第$r$站第$j$行添一个能保持Young图形状的外角，得到$\nu'$。取矩阵大小$N_0\times N_1$足以容纳所有行，$N_0<N_1$，并满足局部定理的秩与规模条件。下述构造证明，对于每一对这样的图形和每个整数$J$，都存在一个满足局部幂级数条件的形式核，使这两张图抽出的所有标架系数的共同赋值相差$J$。
+
+记$\nu_{s,i}$为第$s$站第$i$行的长度，$X_{s,i,i}$为该站矩阵的第$i$个对角条目。只用一个与图形自然对应的单项式
+\[
+ X^\nu=\prod_{s,i}X_{s,i,i}^{\,\nu_{s,i}},\qquad
+ X^{\nu'}=X_{r,j,j}X^\nu.
+\]
+对任意非零$a,b\in\mathbb Z_p$，取
+\[
+ U(X)=1+aX^\nu+bX^{\nu'},\qquad
+ \beta=0,\qquad \Theta(Z)=U(g(Z)).
+\]
+这里$g$是高度二形式对数$L$的复合逆。$\Theta(L(X))=U(X)$，故满足整系数因子条件。$\beta=0$满足单位根不变性、支持条件和两式指数整性。秩条件可以明确满足。选取$A\geq p$同时控制每站两张图的格数，再取$N_0\geq 2\log_p A+3$且容得下所有行，令$N_1=N_0+1$，则矩阵大小之积也必为偶数。
+\sourcefile{Formalism/GaussJetBounds/GenLogInverse.lean}{L12-L44}{形式对数与复合逆}，
+\sourcefile{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L33-L74}{对双扩张项的条件}，
+\sourcefile{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L182-L213}{整因子条件与规模条件}。
+
+每个$g_{s,i,i}(Z)$都是$Z_{s,i,i}$加上总次数至少为$p^2$的项。故将$g$代入$X^\nu$，用到一个非线性项便使总次数至少增加$p^2-1$。无论原图有多少格，$\Theta$在原总次和高一总次的齐次分量都恰为$aZ^\nu$、$bZ^{\nu'}$。现在还要确定相应微分算子能否抽到一个单位倍数。
+
+在一个站点上，$Y_{i,a}$表示标架变量，$Z_{a,b}$表示微分符号。图形的一列高度为$h$时，从矩阵$YZ$选取编号为$I(1),\ldots,I(h)$的列。只保留对角微分符号就能抽取$Z^\nu$，此时子式化为
+\[
+  \det\bigl(Y_{i,I(k)}\bigr)_{1\leq i,k\leq h}
+       \prod_{k=1}^{h} Z_{I(k),I(k)} .
+\]
+选到超出对角范围的列时结果为零。把各列相乘，每个可能贡献的标架系数都是$a\prod_{s,i}\nu_{s,i}!$的整数倍。若每列都选最初的$h$列，对角微分的重数恰好为各行行长。在单位标架$Y_{i,a}=\delta_{ia}$处，每个标架子式又都等于1。这个取值表明全部标架系数生成的理想包含$a\prod_{s,i}\nu_{s,i}!$，前述整除性给出反包含。对$\nu'$作同样计算，两阶的共同赋值相减，得到精确公式
+\begin{equation}
+ v_p\!\left(b\prod_{s,i}\nu'_{s,i}!\right)-
+ v_p\!\left(a\prod_{s,i}\nu_{s,i}!\right)
+   =v_p(\nu_{r,j}+1)+v_p(b)-v_p(a).
+ \label{eq:jet-r2-actualformal}
+\end{equation}
+任意整数都能写成$v_p(a),v_p(b)$两个非负整数之差再加上$v_p(\nu_{r,j}+1)$。分别给$a,b$选择相应的$p$幂，就实现了给定的$J$。两次求导始终作用在同一个$\Theta$上。
+\sourcefile{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L80-L103}{标架子式和阶乘抽取的原始定义}。
+
+例如取$p=5,d=4$，零站由$(4,1)$变为$(5,1)$，其余各站都是$(1)$。两阶分别抽到$4!a$和$5!b$，共同赋值差为$1+v_5(b)-v_5(a)$。若改用各站都是单行的例子，取行长$(1,20,20,20)$与$(2,20,20,20)$、顶站集为空，则两个微分算子的总阶是61与62，式\eqref{eq:jet-r2-actualformal}给出差$v_5(b)-v_5(a)$，同一对图形的规划项之差已经算出为$-79/104$。因此即使把规划项求到精确值，局部幂级数假设仍允许实际抽出的系数有任意整数的赋值差。
+
+甚至可以预先固定任意一个满足源码四项条件的$\beta$。这次取$U=aX^\nu+bX^{\nu'}$，其常数项为零，仍符合整因子条件。将$U(g(Z))$乘以$\exp(\sum_{a,b}\beta((Z_{s,a,b})_s))$就得到这个$\beta$对应的形式核。支持条件要求$\beta$的每个非零单项同时使用奇、偶站，又排除双次数$(1,1)$，所以指数因子是1加上总次数至少为3的项。乘法保留$U(g(Z))$的最低两阶，故式\eqref{eq:jet-r2-actualformal}原样成立。在$\beta=0$的例子中，整因子本身还有单位常数项。
+
+\paragraph{实际周期需要哪一步。}
+设给定的两个算术周期在统一的整结构和归一化下非零，证明分别给出的下界为$B_\lambda$、$B_{\lambda'}$。写$v_p(P_\lambda)=B_\lambda+e_\lambda$，则
+\[
+ v_p(P_{\lambda'})-v_p(P_\lambda)
+    =B_{\lambda'}-B_\lambda+e_{\lambda'}-e_\lambda.
+\]
+要取得差的下界，尚需$e_\lambda-e_{\lambda'}$的上界。取系数环的离散赋值参数$\pi$。若已知某阶所有局部系数均可除以$\pi^m$，且一个系数约掉$\pi^m$后在剩余域中非零，这一阶的共同赋值便恰为$m$个赋值单位。把这样的检验用于实际周期，还须在产生该周期的线性组合上验证约掉$\pi^m$后非零，以计入各项的抵消。也可以在两个实际周期间建立同一整结构上的递推，并控制递推系数的赋值。原证明从几何截面构造$U$和$\beta$，用它们验证逐阶的整除性。要比较相邻两阶，需在这些特定截面或由它们配出的特定周期上取得上述额外信息。
+\sourcefile{Formalism/LocalToGlobal/TorsionIntegrality/GaussSumParity/KummerThetaLogarithms/ThetaIntegerIsSSubstitution.lean}{L173-L230}{几何截面提供整因子与双扩张的证明体}。
+
+源码中与这个检验相近的一个结果是挠点平移的单位定理。在它的退化数据与theta截面假设下，若$N\geq2$在局部环中可逆，所用标记穷尽$N$挠点，则对每个基点可选一个挠点平移，使截面在平移后的点取单位。这个单位精确控制该点的零阶值。相邻最高权的比较需要对指定高阶微分及其周期配对做同样的剩余域检验。
+\sourcefile{Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsTorsionTranslateThetaSectionUnitStatement.lean}{L10-L13}{可选平移与单位值的量词}。
+
+% ---------- selmer ----------
+\section{分圆塔中的余核长度与少数临近的Tate扭转}
+\label{sec:r2-selmer}
+
+沿分圆塔上升一层，域的次数乘以$\ell$。对于大部分扭转，证明把每次升层导致的群阶对数增量控制在固定常数以内。算术给出一个由有限多个元素生成的$\mathbb Z_\ell$模。这个模上的行列式给出有限多个$\ell$进中心，整数扭转离这些中心有多近，决定了余核还会增加多少长度。最后可以同时对一整段扭转求和。
+
+\subsection{从分圆塔上的类群到固定大小的矩阵}
+
+令$L_0$为包含$\ell$次单位根的阿贝尔数域，$\ell=2$时还要求$i\in L_0$。记$L_\nu$为其分圆$\mathbb Z_\ell$扩张中次数$\ell^\nu$的一层。对$j\ge1$记$s_\ell(L_\nu,j)$为以$\mathbb Q_\ell/\mathbb Z_\ell(-j)$为系数的一次Galois上同调中，处处局部平凡的类所成群的$\mathbb Z_\ell$长度，暂容许它取$+\infty$。在普通奇素数处，三维酉群形变模型的条件\texttt{M4}给出特征零点的切空间维数界。本节考察另一段算术，即$\ell=2$和有限多个例外奇素数处的分圆塔估计。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/SecondBound.lean}{L11-L38}{塔估计的量词}。
+
+为什么阿贝尔域的$\mu=0$与这件事有关？在$\Lambda=\mathbb Z_\ell[[T]]$上，Weierstrass除法说明，首一且其余系数均被$\ell$整除的$d$次多项式$P$给出秩$d$的自由$\mathbb Z_\ell$模$\Lambda/(P)$。另一类初等因子$\Lambda/(\ell^\mu)$在第$\nu$层的商为
+\[
+ \Lambda\big/\big(\ell^\mu,(1+T)^{\ell^\nu}-1\big).
+\]
+其中第二个多项式是$\ell^\nu$次的Weierstrass多项式，故这个商的$\mathbb Z_\ell$长度恰为$\mu\ell^\nu$。这个计算指出了$\mu$项会引起的指数增长。这里实际使用的Ferrero--Washington结论具有整系数表述。固定$L_0$，存在$r$，使得对任意$n$，$L_0(\mu_{\ell^n})$的理想类群模去$\ell$次幂后的阶不超过$\ell^r$。这样控制的是生成元个数。固定版本先对全分圆域证明界，再用嵌入和扩域次数把界降到给定的阿贝尔底域。\href{https://doi.org/10.2307/1971116}{Ferrero--Washington原文}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean}{L7-L11}{固定版本所用的表述}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/FerreroWashingtonIndex/FerreroWashington.lean}{L101-L116}{从全分圆域下降的证明}。
+
+算术下降把该信息交给线性代数。取无限塔上的连续加法特征，要求它们在所有有限位的惯性群上为零，并在$\ell$上方的分解群上为零。这些特征组成一个离散模，记其取值于$\mathbb Q_\ell/\mathbb Z_\ell$的$\mathbb Z_\ell$线性对偶为$X$。取分圆方向的拓扑生成元的一个提升，令$G$为它在$X$上的作用，$u$为它的分圆特征值。取$c=v_\ell(u-1)$，有$c\ge1$，在$\ell=2$时有$c\ge2$。源码将有限层上的扭转类识别为离散模上的不变元。对偶把不变元的核变成余核，负Tate扭转在对偶侧成为$u^j$，第$\nu$层的生成元则成为原生成元的$\ell^\nu$次幂。这给出精确等式
+\begin{equation}\label{eq:r2-twist-coinv}
+ s_\ell(L_\nu,j)=\operatorname{length}_{\mathbb Z_\ell}
+       \operatorname{coker}\!\left((u^jG)^{\ell^\nu}-1:X\longrightarrow X\right).
+\end{equation}
+可以单独复算下降中对$j\ne0$的使用。从第$\nu$层继续上升的分圆方向同构于$\mathbb Z_\ell$，其拓扑生成元在$\mathbb Q_\ell/\mathbb Z_\ell(-j)$上按非平凡单位$u^{-j\ell^\nu}$作用。其一次连续上同调等于模去$u^{-j\ell^\nu}-1$的商。由于乘以非零$\ell$进整数在$\mathbb Q_\ell/\mathbb Z_\ell$上满射，此商为零。因此膨胀--限制序列中来自分圆方向的核消失。无限塔上的系数作用已经平凡，限制的余循环成为加法特征。完整下降再用共轭等变性和各处的局部条件确定哪些特征能回到有限层。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/NumberFieldTowers/Imports.lean}{L113-L144}{限制映射的单射与满射}。
+
+在式\eqref{eq:r2-twist-coinv}中，有限层的识别、局部条件以及$X$有至多$R$个$\mathbb Z_\ell$生成元都是算术输入。$R$计入整系数挠元，例如$\mathbb Z_\ell/\ell^a$的有理秩为零，却需要一个生成元。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/NumberFieldTowers/XTwApplyApply.lean}{L36-L66}{扭转和对偶作用}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/NumberFieldTowers/ExistsDescends.lean}{L23-L58}{下降等式}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/NumberFieldTowers/CokerDual.lean}{L7-L18}{核与对偶余核}。
+
+\subsection{一个特征值为什么只需一个中心}
+
+固定层$\nu$。设$S$为$\mathbb Z_\ell$上的任意$R$阶方阵，令$v_\ell(0)=+\infty$。对于上面的$u,c$，存在$s_1,\dots,s_R\in\mathbb Z_\ell$，同时对所有整数$j\ge0$有
+\begin{equation}\label{eq:r2-det-centres}
+ v_\ell\!\left(\det(u^{\ell^\nu j}S-I)\right)
+     \le R(\nu+c)+\sum_{i=1}^R v_\ell(j-s_i).
+\end{equation}
+特征值按代数重数计数，可以有重复，$S$也容许有非平凡Jordan块。
+
+先证明距离公式
+\[
+ |u^{\ell^\nu a}-u^{\ell^\nu b}|_\ell
+     =\ell^{-(\nu+c)}|a-b|_\ell\qquad(a,b\ge0).
+\]
+写$u=1+t$。对与$\ell$互素的正整数$k$，展开$(1+t)^k-1$，其一次项具有严格最小赋值$v_\ell(t)$。取$\ell$次幂时，一次项的赋值为$1+v_\ell(t)$，中间项的赋值更高，末项的赋值为$\ell v_\ell(t)>1+v_\ell(t)$，所以总赋值恰增加$1$。最后的不等式使用了$c\ge1$及$\ell=2$时$c\ge2$。例如$u=3$时$v_2(u-1)=1$而$v_2(u^2-1)=3$，这正说明$2$处为何要限制层次。迭代后，把两个幂次的差提出一个单位因子，即得所写公式。它使映射$a\mapsto u^{\ell^\nu a}$唯一连续延拓到紧空间$\mathbb Z_\ell$，并保持同一个距离比例。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/LteNorm.lean}{L17-L33}{形式证明中的距离等式}。
+
+对$S$的一个特征值$z$，在其分裂域内使用延拓的绝对值。若$|z|_\ell<1$，则$|zu^{\ell^\nu j}-1|_\ell=1$，可任取中心。其余特征值满足$|z|_\ell=1$，因为首一的整特征多项式的根均为整元。在$\mathbb Z_\ell$中取$s$使$|u^{\ell^\nu s}-z^{-1}|_\ell$最小，紧性保证最小值达到。超度量不等式和这个最小性给出
+\[
+ \ell^{-(\nu+c)}|j-s|_\ell
+ = |u^{\ell^\nu j}-u^{\ell^\nu s}|_\ell
+ \le |u^{\ell^\nu j}-z^{-1}|_\ell
+ = |zu^{\ell^\nu j}-1|_\ell .
+\]
+由此每个特征值只需一个中心。最小距离可以大于零，所以中心可以在没有任何扭转使该因子消失时照常存在。对全部特征值相乘，使用行列式分解，再取负对数，即得\eqref{eq:r2-det-centres}。固定版本通过$\mathbb Z_\ell$中闭球的交得到同一估计。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/PadicUnitsDistanceLeMax.lean}{L35-L60}{球交给出中心}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/DetBound.lean}{L8-L33}{行列式按特征值分解}。
+
+一个两维计算可检验中心与根之间的区别。取$\ell=3$和特征多项式$T^2+T+1$的伴随矩阵$S$。对$a\in1+3\mathbb Z_3$有$\det(aS-I)=a^2+a+1\equiv3\pmod9$，所以每一次特化的赋值都恰为$1$。两个特征值是本原三次单位根。虽然它们都与$1$同余于分裂域的极大理想，整个幂次参数集合中却没有一个行列式零点。式\eqref{eq:r2-det-centres}仍然适用。
+
+为在所有层使用同一组中心，源码在$\nu_0=\lfloor\log_\ell R\rfloor+3$处固定一个满射$\mathbb Z_\ell^R\to X$，并把$G^{\ell^{\nu_0}}$提升为自由模上的矩阵$S$。自由模上余核满射到$X$上的余核，因此Smith标准形将所求长度界为相应的行列式赋值。另一方面，$G$模$\ell$幺幂，层数足够大后$(u^jG)^{\ell^\nu}-1$的像包含于$\ell^2X$。这时升一层的额外余核长度至多为$R$。实际上，令$W=(u^jG)^{\ell^\nu}$，分解$W^\ell-1=(1+\cdots+W^{\ell-1})(W-1)$。第一因子$1+W+\cdots+W^{\ell-1}$与$\ell I$之差的像包含于$\ell^2X$。因此其像包含于$\ell X$，而它的像加上$\ell^2X$恰等于$\ell X$。对$\ell X$模去该像所得的有限生成模使用Nakayama引理，就知第一因子的像恰为$\ell X$。其余核为$X/\ell X$，长度至多为$R$。适用层以下用幂次之间的整除关系比较。这样找到与层数无关的一组中心，使
+\begin{equation}\label{eq:r2-tower-centres}
+ s_\ell(L_\nu,j)\le
+ R\big(\max(\nu,\nu_0)+c\big)+\sum_{i=1}^R v_\ell(j-s_i).
+\end{equation}
+这一步用到$X$上的真实整作用。把各层独立求得的中心简单并集，会失去有限个例外扭转的结论。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/ImportsMore.lean}{L8-L21}{逐层长度增量}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/Growth.lean}{L13-L53}{升层的起点和迭代}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/ExistsCentresLevel.lean}{L14-L44}{固定层提升与同一组中心}。
+
+\subsection{对所有扭转截断同时成立的阶乘估计}
+
+\textbf{局部求和引理。}
+给定整数$Z\ge1$、中心$s_i\in\mathbb Z_\ell$和$B=\lfloor\log_\ell Z\rfloor$。从$1,\dots,Z$中删去集合
+\[
+ D=\{j:\ 1\le j\le Z,\ \text{某个 }i\text{ 满足 }v_\ell(j-s_i)>B\}.
+\]
+一个中心至多删去一个$j$，因为同一中心会使任意两个被删的不同整数之差被$\ell^{B+1}>Z$整除。所以$|D|\le R$。固定这个$D$后，对每个中心和每个整数$1\le h\le Z$都有
+\begin{equation}\label{eq:r2-factorial}
+ \sum_{\substack{1\le j\le h\\j\notin D}}v_\ell(j-s_i)
+ \le v_\ell((h-1)!)+B
+ \le \frac{h-1}{\ell-1}+B .
+\end{equation}
+这是对源码中逐项代入$B$的一个求和细化。用的是构造中心时保留下来的\eqref{eq:r2-tower-centres}。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean}{L11-L40}{源码的例外集和逐项界}。
+
+\textit{证明。}
+对每个$k=1,\dots,B$，满足$v_\ell(j-s_i)\ge k$的整数落在模$\ell^k$的一个剩余类。前$h$个正整数在该类中至多有$\lceil h/\ell^k\rceil$个。留在和式中的赋值均不超过$B$，逐层计数给出
+\[
+ \sum_{k=1}^{B}\left\lceil\frac h{\ell^k}\right\rceil
+ =B+\sum_{k=1}^{B}\left\lfloor\frac{h-1}{\ell^k}\right\rfloor
+ =B+v_\ell((h-1)!).
+\]
+最后一步用了$h\le Z<\ell^{B+1}$及阶乘的Legendre公式。以几何级数估计最后的整部和，即得第二个不等式。对$h=Z=\ell^B$和单个中心$s=1+\ell^B$，例外集为空，每个相关剩余类恰出现$\ell^{B-k}$次，式\eqref{eq:r2-factorial}的第一个不等式取等。
+\hfill$\square$
+
+令$n_h$为$[1,h]$中保留的扭转个数。对\eqref{eq:r2-tower-centres}求和得到
+\[
+ \sum_{\substack{1\le j\le h\\j\notin D}} s_\ell(L_\nu,j)
+ \le n_h R\big(\max(\nu,\nu_0)+c\big)
+      +R\big(v_\ell((h-1)!)+B\big).
+\]
+逐项使用$B$时，中心距离一项最多算作$n_h RB$。阶乘界使$\log_\ell Z$在每个中心处只支付一次，所有截断仍共用同一组例外。有限$\ell$群的阶是$\ell$的长度次幂，因此对数群阶之和等于上式左端乘$\log\ell$。当$L_\nu$随外尺度变化时，可在每个具体尺度代入其层数$\nu$。例外扭转仍须用独立的正扭转$H^2$粗界处理。
+
+\paragraph{固定一个中心也允许多大的例外？}
+取$X=\mathbb Z_3$和$u=4$。先置$n_1=1$，递归定义
+\[
+ j_k=\sum_{r=1}^k3^{n_r},\qquad n_{k+1}=j_k^{\,k+1},\qquad
+ s=\sum_{r\ge1}3^{n_r}\ \in\mathbb Z_3 .
+\]
+其三进制展开有无穷多个数字$1$，故$s$不等于任何正整数，而$v_3(j_k-s)=n_{k+1}$。令$G$为固定标量$4^{-s}$在$X$上的乘法，利用前面幂函数的连续延拓定义它。这个秩一模满足$G$模$3$幺幂。第零层对每个整数$j\ge1$的余核长度均有限，精确值为
+\[
+ v_3(4^{j-s}-1)=1+v_3(j-s).
+\]
+在$j_k$处，该长度等于$1+j_k^{\,k+1}$。这给出一个固定整模，任何关于$j$的多项式最终都会被这一子列超过。在每个有限区间里，它仍完全满足一个中心的例外数估计和式\eqref{eq:r2-factorial}。有限生成和模$\ell$幺幂给出塔上的稀疏例外。数域上的论证还利用算术输入控制这些例外的大小。
+
+\subsection{不分裂的整矩阵及三十个扭转}
+
+取$\ell=3$、$X=\mathbb Z_3^2$、$u=4$、$\nu=4$，并令
+\[
+ G=\begin{pmatrix}4&1\\0&4^{6554}\end{pmatrix}.
+\]
+此时$R=2$、$c=1$、$\nu_0=3$。模$3$的$G$是一个非平凡的幺幂Jordan块，故无法在$\mathbb Z_3$上对角化。其上三角形状仍给出行列式的两个因子。对$j\ge1$，两者的赋值分别为$5+v_3(j+1)$与$5+v_3(j+6554)$，因为$3^\nu=81$且$v_3(4^n-1)=1+v_3(n)$。这两个数相加给出\eqref{eq:r2-twist-coinv}右端在这个矩阵模型中的精确值。可以取中心$-1$与$-6554$。
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+扭转$j$&第一因子的赋值&第二因子的赋值&余核长度&余核阶\\
+\midrule
+$7$&$5$&$13$&$18$&$387420489$\\
+$8$&$7$&$5$&$12$&$531441$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+还可恢复两个余核自身的初等因子。$(4^jG)^{81}-I$的非对角元是
+$1+4^{6553}+\cdots+(4^{6553})^{80}$乘以一个$3$进单位。该几何级数的赋值为
+$v_3(4^{81\cdot6553}-1)-v_3(4^{6553}-1)=4$，小于表内四个对角赋值。因此两个Smith指数在$j=7$处为$(4,14)$，在$j=8$处为$(4,8)$。行列式保留它们的和，实际群结构还记住非对角元。
+
+取$Z=30$，则$B=3$。第一中心的距离最小处是$j=26$，此时$v_3(27)=3$，仍为普通项。第二中心的距离最小处是$j=7$，此时$7+6554=3^8$。因此$D=\{7\}$，该处的实际长度$18$超过普通点上界$2(4+1+3)=16$。对其余$29$项，第一中心总贡献为$v_3(31!)-v_3(8)=14$。对$j\ne7$有$v_3(j+6554)=v_3(j-7)$，所以第二中心总贡献为$v_3(6!\,23!)=11$。余核长度的实际总和是$29\cdot10+14+11=315$。式\eqref{eq:r2-factorial}给出$29\cdot10+2(13+3)=322$，逐项代入$16$则给出$464$。这里计算的是整矩阵余核，没有给这个矩阵指定任何数域。
+
+在真正的$2$进宿主中，还需保证$R$的选择早于两个变化的辅助素数$q,d$。设$A_\psi$为目标Dirichlet特征切出的阿贝尔域。固定$A_\psi(i)$的生成元计数中所用的上界$g$。源码使用$q\equiv3\bmod8$与$d\equiv7\bmod16$，分别将允许新分歧的素位轨道数控制在$2[A_\psi:\mathbb Q]$和$4[A_\psi:\mathbb Q]$以内。模$2$的特征数在轨道数为$k$时至多增大$2^k$倍，两次二次扩张各把所得特征数上界平方。将这些阶改写为生成元数，就得到对所有合格$q,d$同时有效的选择
+\[
+         R=4\bigl(g+6[A_\psi:\mathbb Q]\bigr).
+\]
+于是普通扭转所需的中心总数可以预先固定。结合例外奇素数各自的中心数，才可在同一个窗口处理整个素数集合。上述阶乘估计改善了普通扭转的局部总和，窗口控制了例外指标$j$的大小，独立的$H^2$上界再控制这些$j$处的群阶。\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/QuadraticExtensions/OrbTwo.lean}{L9-L37}{分歧素位的轨道数}、\sourcefile{Development/AutomorphicArithmetic/AutomorphicVarieties/QuadraticExtensions/IsAlgClosureRat.lean}{L61-L87}{统一的生成元上界}、\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf\#page=65}{Zhang第65--67页}。
+
+% ---------- windows ----------
+\section{一个幂窗口能共用哪些算术数据}\label{sec:r2-windows}
+
+证明用一对辅助素数$q,d$把目标特征与三个二次扭曲分开，再选取实二幂圆分塔的一层来建造数域。若要比较$x$和$x+\sqrt{x}$处的素数和，先要知道哪些选择能固定。对于固定特征和充分小的固定$\varepsilon$，每个充分大的幂区间$[T,T^J]$都含一段能共用同一对辅助素数的长窗口。沿原构造选取几何族，最终的单侧估计在每一段的所有充分大尺度上成立。
+
+\subsection{从逐点存在还原整段共用}
+
+固定本原Dirichlet特征$\psi$和$0<\varepsilon<1/52$，写$a=2+8\varepsilon$。层指标是使$u^a\le 2^{e(u)}\le 2u^a$的非负整数。对$u\ge1$，例如可以固定取$e(u)=\lceil a\log_2 u\rceil$。上同调输入$\texttt{VWinAt}$对每一个满足这两式的选取函数都成立。先固定函数，再取得$J\ge1$及阈值$X_0$。此后，每个$X\ge X_0$以及每个在$X^{1/J}$处合格的素数对，都给出一段$[W,W^2]$，其中
+\begin{equation}\label{eq:r2-w-raw}
+ X^{1/J}\le W,\qquad W^2\le X.
+\end{equation}
+同一对素数在这段内各点$u$的层$e(u)$上均具备上同调界，扭曲指标截到$\lfloor u^{401}\rfloor$。$J$可在$\psi,\varepsilon$和上述固定取整约定给定后选定，早于$X,q,d,W$的选择。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{L24-L44}{素数对、层函数和上同调窗口的量词}
+
+\paragraph{定量窗口命题。}
+给定常数$c\ge1$，置$k=c^{1/a}$。存在$T_0$，使对每个$T\ge T_0$，可选素数$q,d$和实数$W$，同时满足
+\begin{equation}\label{eq:r2-w-return}
+ T\le W\le T^{J/2},\qquad
+ \forall x\in[kW,W^2],\quad
+ \texttt{WinDatum}\bigl(\psi,\varepsilon,J,c,x,T,q,d,e(x/k)\bigr).
+\end{equation}
+原来的$\texttt{winPairs}$在声明中允许对每个$x$重选$Y,q,d,e$。式\eqref{eq:r2-w-return}把$Y$固定为事先给定的$T$，并把$q,d$移到了“对每个$x$”之前。一般$c$只影响最低可用尺度。在应用中$\texttt{fieldChi}$为固定$\psi$选定$c$。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean}{L5-L24}{原声明与常数选取}\quad\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/FieldChi.lean}{L21-L37}{相对层大小的常数}
+
+为证明式\eqref{eq:r2-w-return}，取$X=T^J$。只要$T$达到$\texttt{PairEx}$对$\psi$的导子、$\varepsilon$和$J$所给的阈值，且$T^J\ge X_0$，便有同一对$q,d$在整个$[T,T^J]$满足辅助扭曲的估计。将这对素数代入式\eqref{eq:r2-w-raw}取得$W$。增大$T_0$使$T\ge k^{400}$。若$kW\le x\le W^2$，则
+\[
+ W\le x/k\le W^2,\qquad x^{1/J}\le T\le x,\qquad
+ (x/k)^{401}\ge x^{400}.
+\]
+最后一式由$x/k\ge k^{400}$得到。于是在原尺度$x/k$的上同调界能支付新尺度$x$的截断$\lfloor x^{400}\rfloor$，所用预算$\sqrt{\exp((x/k)^\varepsilon)}$也不超过$\sqrt{\exp(x^\varepsilon)}$。同时将辅助扭曲的区间上端由$T^J$缩到$x$。这逐项给出$\texttt{WinDatum}$。$T_0$中各阈值一次固定，对以后的所有$T$有效。这个加强是对已发布证明的数学推导，未另行形式化。%
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean}{L20-L27}{需要满足的六项条件}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean}{L28-L37}{先选素数对再取窗口}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean}{L49-L81}{原尺度的截断与预算传递}
+
+\subsection{这些窗口占多大比例}
+
+由式\eqref{eq:r2-w-raw}在任意大$T$处成立可知$J\ge2$。令$Z=kW$。每个充分大的$[T,T^J]$都包含完整的
+\[
+ [Z,Z^2/k^2]=[kW,W^2].
+\]
+固定任意$1<\beta<2$，当$Z^{2-\beta}\ge k^2$时，这段包含$[Z,Z^\beta]$。若$c=1$，上端可直接取$Z^2$。同一对$q,d$适用于本段所有尺度。下一个大块可另取一对。
+
+在测度$dx/(x\log x)$下，$[T,T^J]$长度恰为$\log J$，$[Z,Z^\beta]$长度恰为$\log\beta$。取充分大的$T_1$，递推$T_{n+1}=T_n^J$，在每一大块选一段$[kW_n,W_n^2]$。令$\mathcal U$为这些闭区间的并，则
+\begin{equation}\label{eq:r2-w-density}
+ \liminf_{U\to\infty}
+ \frac{1}{\log\log U}\int_{T_1}^{U}
+ \mathbf{1}_{\mathcal U}(x)\,\frac{dx}{x\log x}
+ \ \ge\ \frac{\log 2}{\log J}.
+\end{equation}
+确切地说，前$n$个完整大块中，除去起初有限多个，每块至少贡献$\log\beta$。截在第$n+1$块中间时，分母至多多出$\log J$。先令$n$趋于无穷，再令$\beta$趋于2，便得式\eqref{eq:r2-w-density}。$\mathcal U$是可数个区间的并，且其选择独立于$\beta$。该比例针对给定$\psi$和$\varepsilon$，源码没有给出对全部特征或对$\varepsilon\downarrow0$统一的数值下界。
+
+把所有容许的窗口都算进去，还能提高密度下界。令$w=\log\log W$。给定任意充分大的$v=\log\log T$，式\eqref{eq:r2-w-return}保证$[v,v+\log(J/2)]$中有一个起点$w$。窗口在这一坐标下的右端为$w+\log2$，左端为$w+\log(1+\log k/\log W)$。因此对每个固定$0<\delta<\log2$，所有充分晚的这类窗口均覆盖开区间$(w+\delta,w+\log2)$。取这些开区间的并，就有一个可测子集。
+
+当$J>4$时，每个连通分支长至少$\log2-\delta$，相邻两分支之间的空隙长至多$\log(J/2)-(\log2-\delta)$。后一界来自起点的间距条件。若空隙更长，其左边最后一个可用起点的上确界与右边第一个可用起点的下确界之差便超过$\log(J/2)$。把一个分支和紧随它的空隙配对，覆盖比例至少为$(\log2-\delta)/\log(J/2)$。截点落在分支或空隙中时也保持该渐近下界。令$\delta\downarrow0$，可得所有窗口内部之并的下密度至少为
+\begin{equation}\label{eq:r2-w-all-density}
+ \min\!\left(1,\frac{\log2}{\log(J/2)}\right)\quad(J>2),
+ \qquad 1\quad(J=2).
+\end{equation}
+$J=4$时同一论证给出下密度1。$2\le J<4$时，给定充分大的$x$直接取$T=\sqrt x$，即有$W^2\ge x$和$kW\le kx^{J/4}<x$，所以全部充分大的$x$都有算术数据。$J=4$且$k=1$时相同选取也覆盖所有充分大的$x$。源码给出$J$的存在性，未提供它落入这些特殊范围的数值估计。
+
+\paragraph{几何上界保留了哪些窗口。}
+固定$\psi,\varepsilon$后，$\texttt{supplyOfAdmOf}$明确把尺度集合取为所有满足$\exists Y,q,d,e\,\texttt{WinDatum}$的$x$。对这个集合中每个充分大的$x$，它都给出所需宿主、秩数据、有限特征估计和上同调界。其阈值在任何一个大块之前已选定。因此式\eqref{eq:r2-w-density}对能供给这些输入的尺度同样成立。\sourcefile{Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean}{L48-L63}{宿主定理采用的具体尺度集合}\quad\sourcefile{Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean}{L99-L133}{逐尺度建设宿主}
+
+这个集合沿几何构造传递。记它为$S.\mathrm{Win}$，并取$S.J=J$。规范化辅助素数$q_0$时，$\texttt{hostQ}$沿用原尺度集合$S$和阈值。随后在$\texttt{HostWW}$中，作者用$S$建族，再从该族为$S$中每个充分大的尺度取一个指标，输出时仍取$S$。$\texttt{KitS}$提高尺度阈值。$\texttt{DesignS}$又用同一套尺度建族，所用引理明列$\mathrm{Fm}.J=S.J$和$\mathrm{Fm}.\mathrm{Win}=S.\mathrm{Win}$，最后的$\texttt{setTu}$只更新参数$\mathrm{CTu}$。%
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/SmallestPrimePolynomialBound.lean}{L64-L73}{辅助素数的规范化}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ObjCTrue.lean}{L28-L33}{从宿主到几何构造的调用次序}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/HostWW.lean}{L68-L82}{取族内指标并返回原尺度集}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/KitS.lean}{L26-L39}{逐尺度的构造数据}\quad
+\sourcefile{Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExistsFamPOfKits.lean}{L151-L164}{族的窗口和幂指数等式}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/DesignS.lean}{L84-L95}{选出的几何族}\quad
+\sourcefile{Development/AbelianVarietyTheory/Definitions/GlobalTwisting/AuxiliaryPrimeMemAvoidedPrimes.lean}{L125-L133}{调整参数的定义}
+
+后续交换存在量词时，也可把这两个等式写入族的成员条件。为每个$\varepsilon$先固定上述$S$，然后给$\texttt{link\_ex}$输入附加了这两个等式的族类。前一步建造的族就是所需见证。对原族类的选择函数和对其所有成员成立的条件可限制到这个子类。$\texttt{topDesWin}$先从统一条件取得常数，再选族，随后在所选族逐点应用比较。其中$e_D=2,e_L=0$。因此存在$\varepsilon_1>0$，使得固定$0<\varepsilon<\min(1/52,\varepsilon_1)$后，有一个$x_1$，对每一组式\eqref{eq:r2-w-return}中的窗口均有
+\begin{equation}\label{eq:r2-w-geom}
+ G_\psi^{\mathrm{fam}}(x)\le x^{1/2+9\varepsilon}
+ \qquad (kW\le x\le W^2,\ x\ge x_1).
+\end{equation}
+这里$G_\psi^{\mathrm{fam}}=(\mathrm{Level.cyc}\,\psi).\mathrm{Gm}$是固定目标特征的循环族中心化素数和。阈值$x_1$可以依赖$\psi,\varepsilon$及选定的族，在选每个$T$之前即可固定。式\eqref{eq:r2-w-density}和式\eqref{eq:r2-w-all-density}都给出由这套几何比较支持的尺度比例。只把“含任意晚的幂窗口”当作黑箱，会丢失这一步信息。例如$B_n=\exp(\exp(n^2))$时，$\bigcup_n[B_n,B_n^{3/2}]$含任意晚的幂窗口，而其下密度为零。%
+\sourcefile{Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LinkEx.lean}{L12-L34}{对给定族类提升比较条件}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ShapeWin.lean}{L43-L48}{取比较指数}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/DesWin.lean}{L23-L31}{对同一个族应用比较}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean}{L14-L30}{循环特征族的条件}\quad
+\sourcefile{Development/AutomorphicArithmetic/PrimitiveCosets/LevelGmLeOnFamilyScales.lean}{L25-L28}{逐窗口比较}\quad
+\sourcefile{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean}{L24-L34}{误差指数和统一阈值}
+
+还可以要求最终几何族的宿主在事先选定的每段上采用指定的$q,d$。对每个$\varepsilon$先按式\eqref{eq:r2-w-density}逐大块选一段，取各段内部使之互不相交。在特征的宿主条件$\texttt{GChi}$中加入对素数对的约束。当尺度属于某个选定段时，要求宿主的两个辅助素数等于该段指定的一对。$\texttt{supplyOfAdmOf}$从给定的$\texttt{WinDatum}$建宿主时明确识别这两个素数，故在整个原尺度集上仍能供给加强后的宿主。几何构造接受任意这类要求，并把它传给几何族在该尺度的每个指标。如此可选一个族，同时落实各段的指定素数对，并在充分小的固定$\varepsilon$下保有式\eqref{eq:r2-w-density}。对式\eqref{eq:r2-w-all-density}涉及的重叠窗口，同一尺度可以有多组算术见证。%
+\sourcefile{Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean}{L90-L115}{从所给素数对建设宿主}\quad
+\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean}{L9-L32}{各个族指标继承宿主条件}
+
+\subsection{同层、跨层与平方根尺度的补点}
+
+一个窗口内，层指标的硬约束是$x^a\le c2^{e_x}\le2x^a$。写$t_m=(c2^m)^{1/a}$，则$t_{m-1}<x<t_m$时只能取$e_x=m$。在$t_m$处可取$m$或$m+1$。因此同层的两端可共用$Y,q,d,e$，以及由这些数据和固定$\psi$构造的算术域。后续秩和列的选择还依赖尺度。若$kW\le u\le v\le\min(2u,W^2)$在同层，且$u\ge2^{400}k^{401}$，取较小原尺度$u/k$已经有$(u/k)^{401}\ge v^{400}$。同一个域的上同调估计能同时支付较大端的截断$\lfloor v^{400}\rfloor$和较小端的预算$\sqrt{\exp(u^\varepsilon)}$。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{L45-L59}{上同调界关于截断与预算的单调性}
+
+对于相邻两点$x,x+\sqrt{x}$，要求它们同窗并同层，仍保有式\eqref{eq:r2-w-all-density}的下密度。每段只需将右端$W^2$收进$W$，便容得下第二点。这在$\log\log x$坐标下损失$O(1/(W\log W))$，前面的密度证明只须把比较用的每段右端再收进任意固定$\delta$，最后令$\delta\downarrow0$。若两个点相隔一个层界$t_m$，则$x\in[t_m-\sqrt{t_m},t_m]$。这些例外区间对于充分大$m$的总测度至多为常数乘以$\sum_m 1/(\sqrt{t_m}\log t_m)$，由于$t_m$等比增长而有限。在剩下的尺度，两点同时满足式\eqref{eq:r2-w-geom}，比较其差仍须控制两端的误差符号。
+
+在一个选定的几何族内，实际宿主共用一对辅助素数的相邻点，同样能达到这个较强的下密度。在$\log\log x$坐标上把每个$[n,n+1]$等分为$n$个小格。若某个小格的闭包包含在一段合格长窗口，便在其内部指定该窗口的$q,d$，同时要求宿主框架的层指标等于$e(x/k)$。这三项等式均由$\texttt{fieldChi}$提供。为每个$\varepsilon$进行这些选择，然后按此要求重新选定一个几何族。对每个固定$\delta>0$，充分晚的长窗口两端各收进$\delta$后，其中每个非格点都落在这样的格子里。因而可指定素数对的格子之并仍达到式\eqref{eq:r2-w-all-density}。从$x$走到$x+\sqrt{x}$时，坐标增量至多为$1/(\sqrt{x}\log x)$。每个$[n,n+1]$只有$O(n)$个格点，跨格例外在此块的测度至多为$O(n\exp(-e^n/2))$，所有块之和有限。再去掉前述跨层例外，对于剩下的每个$x$，任取该族在$x$处的指标$i$及在$x+\sqrt{x}$处的指标$j$，两个宿主都具有该格指定的$q,d$和同一层指标。式\eqref{eq:r2-w-geom}控制的仍是固定循环特征族的同一个素数和。几何秩、格和权列分别在两点选取。
+
+相邻两个整数也可能被迫分层。取$\varepsilon=1/64$、$c=1$，则$a=17/8$，直接比较整数幂得到
+\[
+ 2^{120}<184^{17}<2^{128}<185^{17}<2^{136}.
+\]
+故184处只能取第16层，185处只能取第17层。这个例子只检验层大小条件。在任意充分大的窗口内部，相邻阈值之比固定为$2^{1/a}$，所以总能在同一阈值两侧找到任意接近而被迫分层的两个实数。
+
+对于B9的目标误差还可利用$\psi(x)=\sum_{n\le x}\Lambda(n)$的单调性。假设在给定窗口内、距每个层界至少$C\sqrt{x}$的位置，已取得对各层一致的$\psi(x)-x=o(\sqrt{x}\log x)$。对距层界$t_m$不足$C\sqrt{x}$的点$x$，取
+\[
+ y=t_m-(2C+4)\sqrt{t_m},\qquad z=t_m+(2C+4)\sqrt{t_m}.
+\]
+当$t_m$充分大且这两点仍在该窗口内部时，两点都远离所有层界，并有$y\le x\le z$。单调性给出
+\[
+ \psi(y)-y-(x-y)\ \le\ \psi(x)-x\ \le\ \psi(z)-z+(z-x).
+\]
+两侧新增的长度至多为$O_C(\sqrt{x})$，于是同一小$o$界延伸到整个层界邻域。靠近窗口两端或落在窗口间空隙的点还须有额外覆盖。这个补点结论只需层内的误差对所有层一致。建立这样的层内双侧估计，正是相邻尺度比较所缺的数学输入。
+
+% ---------- fixed-target ----------
+\subsection{普通\texorpdfstring{$\zeta$}{ζ}在每一整层共用的算术数据}
+\label{sec:r2-fixed-target}
+
+第40题项目的R001为每个充分大的指定尺度构造了真实基点。其附录实际给出的上同调截断多留了一次幂，选出的辅助特征也在一整个母区间受控。将基点放在二幂层的左端，两个余量合起来就能覆盖整层。以下使用两项既有的纸笔输入。R001-7对平凡目标特征补全二进塔及例外奇素数的分母估计。R001-2和R001-8在两次正比例选素数中同时加入三个尖截断条件，这一步使用变化模数的Dirichlet特征的广义黎曼假设。只有普通$\zeta$的RH时，尚缺这些等差数列上的统一输入。原RH证明的公开主定理给出了所用的Dirichlet情形。本节的整层加强是对该结果和第40题项目纸笔引理的后续应用。%
+\footnote{\href{https://drive.google.com/file/d/1zpgI81kSunAhwJ0QF9vqzE1EUxH2IV9s/view}{第40题R001}，见附录《宿主选择定理》及《每个指定尺度上的格族》中的“分母输入及固定的尺度参数”。前者给出对全部实数截点的高矩估计，后者取401次幂截断。原证明所给的RH范围见\sourcefile{Main.lean}{L4-L12}{固定版本的主定理}。本节的整层命题尚未另行形式化。}
+
+\paragraph{整层命题。}
+固定$0<\varepsilon<1/52$与平凡目标特征，记$a=2+8\varepsilon$。令$c\ge1$为域构造给出的常数，$k=c^{1/a}$，$b_m=(c2^m)^{1/a}$。对每个充分大的整数$m$，可在$Y=b_{m-1}/k$选择一对素数$q,d$，使
+\begin{equation}\label{eq:r2-fixed-target-page}
+ \forall\,t\in[b_{m-1},b_m],\qquad
+ \texttt{WinDatum}(1,\varepsilon,2,c,t,Y,q,d,m).
+\end{equation}
+其中第一个参数表示平凡特征。对同一对$q,d$，三个特征$\chi_q,\chi_d,\chi_q\chi_d$的素数幂尖截断还同时满足
+\[
+ \left|\sum_{n\le u}\Lambda(n)\chi(n)\right|
+ \ll_{\varepsilon}\sqrt{u\log u\log\log u}
+ \qquad(Y\le u\le Y^2).
+\]
+对固定层的每个数域模型$E$，证明将统一支付最大的截断$\lfloor b_m^{400}\rfloor$，预算取$\exp(Y^\varepsilon/2)$。%
+\footnote{\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean}{L19-L26}{窗口数据的六个字段}。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{L11-L43}{域模型、上同调总量及层指标}。}
+
+\paragraph{证明。}
+在左端有$Y^a=2^{m-1}$，所以$e=m$恰好满足R001-7允许的上端等号$2^e=2Y^a$。以$Y$为下端、$Y^2$为上端，对$q$及随后选取的$d$分别把原构造的正比例好集与三个尖截断的好集相交。该好集在取交前已经控制母区间内的所有截点。选好一次$q,d$，便得到$\texttt{PairGood}(1,\varepsilon,Y,Y^2,q,d)$及上面的三个尖截断界。对这个合格素数对和$e=m$，R001-7给出
+\[
+ \texttt{VVle}\bigl(E,\lfloor Y^{401}\rfloor,\exp(Y^\varepsilon/2)\bigr)
+\]
+对全部满足$\texttt{IsChiField}(1,m,q,d,E)$的$E$成立。
+
+因为$b_m=2^{1/a}kY$，当$m$充分大时，
+\[
+ b_m\le Y^2,\qquad b_m^{400}\le Y^{401}.
+\]
+任取层内的$t$。第一式给出$\sqrt t\le Y$，并有$Y\le b_{m-1}\le t$。将$\texttt{PairGood}$的上端从$Y^2$缩至$t$，其余特征条件不变。层的两个端点给出$t^a\le c2^m\le 2t^a$。最后，上同调总量按截断单调，预算$\exp(Y^\varepsilon/2)\le\exp(t^\varepsilon/2)$，因而也支付$t$处所需的截断。六个字段全部成立，包括$t=b_{m-1}$及$t=b_m$。固定$\lfloor Y^{\varepsilon/5}\rfloor$后，域构造的输入也均已固定，故可为整层选择同一个带Artin映射的初始宿主$\texttt{HostAx}$。随后原构造以$t$重新选择秩和带厚集的几何数据。%
+\footnote{\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean}{L21-L43}{特征估计的区间及上端单调性}。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{L45-L59}{上同调总量的单调性}。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/FieldChi.lean}{L21-L29}{初始宿主的输入与输出}。\sourcefile{Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean}{L93-L116}{尺度进入秩与厚集的位置}。}
+
+\paragraph{跨层的平方根窗口。}
+若$[x,x+\sqrt x]$落在同一闭层，式\eqref{eq:r2-fixed-target-page}提供整个窗口的同一组$Y,q,d,e$及同一预算。一个窗口若在内部穿过$b_m$，其两侧各自唯一允许的层指标分别为$m$与$m+1$。在第40题的精度下，可以只在同层窗口中证明解析估计，再通过点移补上跨界起点。具体地，令
+\[
+ D(x)=G_1(x+\sqrt x)-(1+x^{-1/2})G_1(x).
+\]
+正权平均恒等式和Brun--Titchmarsh不等式给出$D(x)=(\psi(x)-x)/\sqrt x+O(1)$。同时，对任何固定$C$及$|z-x|\le C\sqrt x$，短区间上$\psi$的增量为$O_C(\sqrt x)$，而$\psi(x)=O(x)$。比较两个分母即得$D(z)-D(x)=O_C(1)$。对于越界的$x$，可取$z=b_m$。从$z$出发的平方根窗口落在右边的闭层，因为$b_{m+1}-b_m=(2^{1/a}-1)b_m$。若同层起点上的$D(z)=o(\log z)$对$m$一致，则全体充分大的$x$均有$D(x)=o(\log x)$。点移传递的是核差的数值估计。%
+\footnote{\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf\#page=3}{Montgomery与Vaughan，定理2、式(1.12)}。素数部分取长度$O_C(\sqrt x)$并乘以$\log(2x)$。高次素数幂对每个指数至多贡献$O_C(\log x)$，其总和为$O_C((\log x)^2)$。}
+
+\paragraph{同一尺度的厚权变化。}
+第40题R001-3还固定了同一尺度$x$、宿主及薄权，把每个厚位置的整数权$w$加1。对一个素数幂$n$，原斜坡减去移权后的斜坡，系数为$\min\{1,(a_t/n-w)_+\}$。它与锐截止的差集中在距$x$至多2的整数上。把平移群$A$上的差取平均，若$T$为顶位索引集，$\ell$为链长，$\delta$为厚集在$A$中的比例，所得算术恒等式为
+\[
+ \frac{2}{\delta |T|\ell |A|}\sum_{v\in A}
+ \bigl(\mathrm{gapA}_{v}(w)-\mathrm{gapA}_{v}(w+\mathbf1_{\rm thick})\bigr)
+ =4C_H(x)-x+O(\log x).
+\]
+这里$C_H(x)$为命中指定Frobenius类的素数幂对数权。三个辅助尖截断给出$4C_H(x)=\psi(x)+O_\varepsilon(\sqrt{x\log x\log\log x})$。这就说明只要左端能获得绝对值$o(\sqrt x\log x)$的界，这条同尺度的移权路线便能推出第40题。几何上，$\texttt{ch\_top}$只给出每份真实记录的单侧界。若两个值分别写为上界减去非负余量，它们相减后还有两份余量的有符号差。固定$q,d$和初始宿主没有规定两个完整周期像理想的相对指标，也没有给出这个余量差的大小。跨尺度直接估计$D(x)$还要联系$x$与$x+\sqrt x$处选择的两份记录。%
+\footnote{\href{https://drive.google.com/file/d/1zpgI81kSunAhwJ0QF9vqzE1EUxH2IV9s/view}{第40题R001-3，附录“在真实权处只改变厚位置”及其中的“整数权的单位差分”}。\sourcefile{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChTop.lean}{L37-L72}{每份真实格记录的单侧不等式}。}
+
+实际厚权的下端为$b(x)=\exp(x^\varepsilon)$。在$x$处，厚权都位于$[b(x),b(x)+\eta+1]$，宽度至多是$b(x)/(6|\Phi|x(x+1))$。取$y=x+\sqrt x$，固定$\varepsilon$下有
+\[
+ b(y)-b(x)\sim\varepsilon b(x)x^{\varepsilon-1/2}.
+\]
+这是因为$y^\varepsilon-x^\varepsilon\sim\varepsilon x^{\varepsilon-1/2}\to0$。该位移同时远大于$b(x)/x^2$及$1$。因此在所有充分大的$x$处，把任何旧厚权加1，结果仍严格小于$y$处的最小容许厚权。两套几何数据要比较的权随尺度发生了上述大小的变化。%
+\footnote{\sourcefile{Formalism/LocalRingCardinality/DataParams\%E2\%82\%82.lean}{L25-L35}{指数尺度}。\sourcefile{Formalism/SizeWindowBrackets/SChain.lean}{L43-L45}{权窗宽度}。\href{https://drive.google.com/file/d/1zpgI81kSunAhwJ0QF9vqzE1EUxH2IV9s/view}{第40题R001，附录“在真实权处只改变厚位置”中的厚权上下界}。}
+
+% ---------- field-pair ----------
+\paragraph{普通\(\zeta\)分支上整段共用一对辅助素数。}
+第40题项目的纸笔估计还有如下推论。固定\(0<\varepsilon<1/52\)及原构造的秩常数\(c\ge1\)。对每个充分大的\(Z\)，可先选一对\(q,d\)，使每个\(z\in[Z,Z^2]\)都有
+\(\mathrm{WinDatum}(1,\varepsilon,2,c,z,Z,q,d,e(z))\)。第40题的R001-2使用Dirichlet广义黎曼假设给出的模数一致素数定理，先选\(q\)，再在给定\(q\)后选\(d\)。R001-8将这两层好集分别与原构造的好集相交，同时得到\(\mathrm{PairGood}\)，以及对\(\chi_q,\chi_d,\chi_q\chi_d\)的三个尖截断\(\bigl|\sum_{n\le z}\Lambda(n)\chi(n)\bigr|\ll\sqrt{z\log z\log\log z}\)，在这整个区间一致。\footnote{\href{https://drive.google.com/file/d/1zpgI81kSunAhwJ0QF9vqzE1EUxH2IV9s/view}{第40题R001-2、R001-7、R001-8，及辅助二次特征、奇素数分母、二进塔三份技术附录}。}
+
+取\(e(z)=\lceil\log_2(z^{2+8\varepsilon}/c)\rceil\)，全段只用\(O_\varepsilon(\log Z)\)个分圆层。统一取扭曲截止\(T=\lfloor Z^{800}\rfloor\)。选取范围给出\(\min(q,d)>\exp(Z^{\varepsilon/5}/2)>2T+1\)，并有\(\log(qd)\ll Z^{\varepsilon/5}(\log Z)^2\)。在每个所需层令\(N=2^{e+2}qd\)，宿主域\(E\)的导子和次数均至多为\(N\)。R001-7的奇素数总预算至多为\((NT)^C+3[E:\mathbf Q]T^2\log(TN)=\exp(o(Z^\varepsilon))\)，其中\(C\)与层无关。它对例外素数3、7使用固定比较层的消失。二进部分使用逐扭曲长度界\(s_2(E,j)\ll 1+e+(j+1)\log((j+2)qd)\)，对\(1\le j<T\)求和得\(Z^{O_\varepsilon(1)}\)。故每个所需域都满足\(V(E,T)\le\exp(Z^\varepsilon/2)\)。逐域将扭曲截止降至\(\lfloor z^{400}\rfloor\)，再用\(\sqrt z\le Z\le z\)及\(\mathrm{PairGood}\)的上端点单调性，便得到所述六个条件。各层沿用同一对已选的素数。由此可在每个指定的大\(x\)让\(x\)与\(x+\sqrt x\)共用\(q,d\)。实际格与周期的有符号差仍需估计。\footnote{\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean}{L19-L26}{六个条件}，\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{L51-L58}{在固定域缩小截止}，\href{https://www.numdam.org/item/10.5802/jtnb.707.pdf\#page=13}{Mizusawa引理4.2，第40题二进估计所用的秩三结论}。}
+
+% ---------- variation ----------
+\section{相邻尺度的两个周期可以怎样比较}
+\label{sec:r2-variation}
+
+取\(y=x+\sqrt{x}\)。两个端点在同一二幂层时可以共用初始CM域。固定初始秩和提升次数后，正层酉群的维数却有相对量级\(x^{-1/2}\)的变化。若两套周期最终能放入同一个整格，决定平均斜率之差的有限处数据是其像格商在各素位的长度。
+
+\subsection{初始域的共享与塔的变秩}
+
+固定本原特征、\(0<\varepsilon<1/52\)和尺度归一化常数\(c\ge1\)。在一个好窗口中，证明先取辅助素数\(q,d\)及窗口，随后才逐个处理\(x\)。令\(\alpha=2+8\varepsilon\)。标号为\(e\)的二幂层可以承担的尺度构成区间
+\[
+ \big[(c2^{e-1})^{1/\alpha},\,(c2^e)^{1/\alpha}\big].
+\]
+只要\(x,y\)在同一层内部且仍在好窗口内，二者可共用\(q,d,e\)、带Galois标架的初始域及其Artin映射。一个区间\([u,2u]\)内只有\(O_\varepsilon(1)\)个相应的层界。要使\([x,x+\sqrt{x}]\)穿过某个层界，\(x\)须位于界点左侧长度至多\(\sqrt{2u}\)的一段中。全部例外起点的总长度为\(O_\varepsilon(\sqrt u)\)。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean}{L32-L81}{选择顺序与重标度}\quad\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/FieldChi.lean}{L20-L58}{固定标号的初始域与标架}
+
+同层还有一项能实际传递的上同调估计。写\(\lambda=c^{1/\alpha}\)。较小端原先就在\(x/\lambda\)取得了扭转截止\(\lfloor(x/\lambda)^{401}\rfloor\)的证书，其上界为\(\sqrt{\exp((x/\lambda)^\varepsilon)}\)。当\(x\ge 2^{400}\lambda^{401}\)时，
+\[
+    y^{400}\le (2x)^{400}\le (x/\lambda)^{401}.
+\]
+所以同一域的一份证书同时给出\emph{较大端的扭转截止}和\emph{较小端的费用上界}。这一加强只用了源码把指数401降至400时预留的余量。\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean}{L19-L26}{域与截止的量词}\quad\sourcefile{Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean}{L65-L81}{增大截止仍可使用的原始估计}
+
+跨层时，即使把域都放入同一个分圆域，厚位置的标记也不能直接拉回。以普通\(\zeta\)为例，考察循环坐标的投影\(\mathbb Z/(2n)\to\mathbb Z/n\)。新层的合法厚集合\(T'\)在平移\(n\)后与自身不交，因为短轨道间隔条件规定，阶为2的一个轨道至多经过一个厚位置。在归一化计数测度下，从旧层拉回的函数恰为平移\(n\)下不变的函数。指标函数到该子空间的正交补投影是\((\mathbf1_{T'}-\mathbf1_{T'+n})/2\)，故其范数恰为\(\|\mathbf1_{T'}\|_2/\sqrt2\)。这个损失发生在选择厚位置时，尚未涉及自守形式。\sourcefile{Formalism/BehrendSets/StatementE.lean}{L40-L51}{短轨道条件与集合的大小约束}
+
+这项误差在算术标记上可以精确消掉。令\(L\)为两端所需的两个轨道段长度之最大值，它为\(O_\varepsilon(\log x)\)。在旧模数\(n\)下，取满足间距条件的整数集\(S\subset[0,n/(4L))\)。原构造保证可取
+\[
+ |S|\ge\frac{n}{L}\exp\{-C\sqrt{\log n\log(2L)}\}.
+\]
+同一组整数也满足新模数\(2n\)的间距条件。旧层还要求\(4L_w(x)|S|\le n\)。区间\([0,n/(4L))\)的整数个数至多比\(n/(4L)\)多1，需要时删去一个元素即可。因\(\log n\asymp_\varepsilon\log x\)，这一基数对充分大\(x\)超过\(2n x^{-\varepsilon}\)。两端的\(L_w\)相差\(O(1)\)，而\(L_w\asymp_\varepsilon\log x\)。沿用指数型下界时，将允许选择的统一常数\(C\)增加1，即可同时吸收删去一个元素、模数翻倍及两端\(L_w\)的区别。从旧模数记\(T=S+u\)，在新模数选\(u\)的一个提升\(\tilde u\)，令\(T'=S+\tilde u\)。因为\(S\)在两种模数下都单射，投影\(\pi\)满足
+\[
+             \mathbf1_{T'}+\mathbf1_{T'+n}=\mathbf1_T\circ\pi .
+\]
+两项分别对应合法的平移。下层标记的密度为\(|S|/n\)，两个上层标记的密度各为\(|S|/(2n)\)。分别除以各自密度后，上层的等权平均恰为下层标记的拉回。要把这个相加公式传到周期范数，平方展开还要计算两套测试数据的混合内积。\sourcefile{Formalism/FrobeniusOrbits/HostThickExists.lean}{L18-L32}{同一组整数的间距和基数}\quad\sourcefile{Development/AutomorphicArithmetic/ShortNorms/hostOfFieldOf.lean}{L97-L110}{把选定整数集传入宿主构造}
+
+转向塔的维数。源码以\(t\)表示每一步在\(Y\)侧增加的维数，相当于Zhang说明稿的\(h\)。对一个尺度\(z\)，其整数参数满足精确等式
+\begin{equation}
+ r+t(z)=8fr+4+
+ 8\lceil z^{377}\rceil
+ \left\lceil\frac{10r}{8}
+ \left(f+\frac{f^2(k-1)^3z^{2\varepsilon}}m\right)\right\rceil .
+ \label{eq:r2-rank-variation}
+\end{equation}
+这里\(k,m\)是初始秩与提升次数，\(r=k+m-1\)，\(f\)是在固定标架下的实位数。选取秩时，两端可刻意把\(k,m\)取为相同偶数。理由是它们各自的下界是\(z\)的固定幂，上界是下界的两倍。因\(y/x\to1\)，可取稍大端的下界向上舍入到偶数，使之处在两端允许范围的交中。即使如此，式\eqref{eq:r2-rank-variation}的第二个上整函数不减且至少为1，第一个上整函数的增量至少为\(377x^{376}\sqrt{x}-1\)。同一组完整的秩参数在两端因而不可能同时满足该等式。\sourcefile{Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean}{L17-L32}{规定秩的恒等式}\quad\sourcefile{Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExistsRanksRankValFrame.lean}{L77-L99}{选取偶数及组装秩}
+
+这一跳跃有确定的一阶系数。同层取上述相同的\(f,k,m,r\)，有\(f\ge 2x^2\)、\(k\ge x^{9/2}\)、\(m\ll\sqrt x\)。对\(z=x,y\)，括号内第一项与第二项之比为\(m/(f(k-1)^3z^{2\varepsilon})=O(x^{-15})\)。计入上整函数和加法常数后，
+\[
+ t(z)=\frac{10rf^2(k-1)^3}{m}\,z^{377+2\varepsilon}
+          (1+O(x^{-15})),\qquad
+ \frac{t(y)-t(x)}{t(x)}
+   =\frac{377+2\varepsilon}{\sqrt x}+O_\varepsilon(x^{-1}).
+\]
+第\(j\ge1\)层的两个Hermitian空间都增加\(j(t(y)-t(x))\)维。即便能安排等距嵌入，代数表示在升秩后能保留多少也要另算。取最直接的整映射
+\(\operatorname{Sym}^\ell\mathbb Z^{N}\hookrightarrow
+\operatorname{Sym}^\ell\mathbb Z^{N+\Delta}\)。单项式基给出饱和像，其秩占新空间的
+\[
+ \frac{\binom{N+\ell-1}{\ell}}{\binom{N+\Delta+\ell-1}{\ell}}
+   =\prod_{j=0}^{\ell-1}\frac{N+j}{N+\Delta+j}.
+\]
+取\(N=k+j_0(t(x)+1)\)、\(\Delta=j_0(t(y)-t(x))\)，其中\(j_0\ge1\)固定。若\(\ell=\lfloor\sqrt x\rfloor\)，对乘积取对数并用\(\ell/N\to0\)得极限\(-(377+2\varepsilon)\)。这给出一个饱和嵌入仍丢失固定比例秩的具体例子。实际周期若采用从小群到大群的限制或提升，必须针对所用的最高权计算这一比例。
+
+\subsection{同一个表示上的混合内积与改变权的整映射}
+
+固定同一酉群对、分裂特征、自守表示\(\pi\)、向量\(f\)和包含所有无穷位的有限位置集\(S\)，考虑两个测试函数\(\Phi_1,\Phi_2\)。若四个有序配对均满足单步Rallis公式的测试条件，两次提升均为所需的尖形式，则两个平方范数和两个混合内积有同一个不完全\(L\)值与归一化因子。用\(Z_{ij}^{S,\mathrm{bad}}\)表示\(S\)内的局部积分乘积，可写成
+\[
+ \|\Theta_{\Phi_2} f-\Theta_{\Phi_1}f\|^2
+ =c_{\mathrm{pair}}\, b_\pi(f,f)\frac{L^S((h+1)/2,\pi)}{d^S(h/2)}
+    \big(Z_{11}^{S,\mathrm{bad}}+Z_{22}^{S,\mathrm{bad}}
+       -Z_{12}^{S,\mathrm{bad}}-Z_{21}^{S,\mathrm{bad}}\big).
+\]
+这里\(h\)为该步的秩差，\(b_\pi(f,f)\)为输入表示上的固定配对，并把固定的特征扭曲写入\(L^S\)的记号中。若测试数据仅在一个坏位改变，其余位置共有的局部因子可以提出。跨尺度时，式\eqref{eq:r2-rank-variation}已经改变参与提升的群，需要先把两个表示和两个向量放入一个能配对的空间。\sourcefile{Formalism/SharpRestriction/Divisibility/SchurIrreducible.lean}{L489-L512}{混合内积、局部乘积与位置集合}\quad\sourcefile{Formalism/SharpRestriction/Divisibility/FunctionModelRallisFromInputs.lean}{L413-L438}{Petersson配对及分裂特征条件}
+
+在同一条列链上，还可以只更换源、靶的特征因子和展开后的核。源码的\texttt{twist}保留各层的陪集、稳定子权、行列式乘子空间以及全部秩与权参数。若固定末端评价、下降和周期泛函，并把两套单步算子分别记为\(K_i,K'_i\)，则总核的差逐层展开为
+\[
+ K'_m\cdots K'_1-K_m\cdots K_1
+  =\sum_{i=1}^m K'_m\cdots K'_{i+1}
+                  (K'_i-K_i)K_{i-1}\cdots K_1 .
+\]
+当两端单步算子均为压缩映射时，总差的算子范数至多是\(\sum_i\|K_i'-K_i\|\)。这个上界所需的是单步差。各自的范数不能给出其中任何一项的相消量。同一\(x\)的原始斜率估计也已比较一组列内\(h_u+(\sum_t a_t)\log T_u\)的变化，量词中固定了\(x\)及该列组。\sourcefile{Formalism/LocalRingCardinality/DataKernels.lean}{L55-L100}{允许更换的单步数据}\quad\sourcefile{Formalism/LocalRingCardinality/DataKernels.lean}{L174-L195}{共用的末端泛函}\quad\sourcefile{Formalism/RankGapBounds/MeanBoundSecondForm.lean}{L123-L137}{同一尺度列间的高度差}
+
+\paragraph{改变无穷型时保持有限单位类型。}
+对普通\(\zeta\)采用的域，还能明确安排一个辅助Hecke特征如何随权而动。取原构造的互异奇素数\(q,d>3\)，其中\(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\)。记\(E=\mathbb Q(\zeta_{2^{e+2}})^+(\sqrt{-q},\sqrt{-d})\)、\(F=E^+\)。选取CM型\(\Phi\)，将两组无穷型之比写为
+\(
+ A(z)=\prod_{\tau\in\Phi}(z_\tau/\overline{z_\tau})^{d_\tau}
+\)，其中\(d_\tau\in\mathbb Z\)。存在无穷型为\(A\)、在每个有限位置的单位群上平凡且在\(F\)的idele上平凡的Hecke特征，当且仅当\(\sum_\tau d_\tau\)为偶数。
+
+必要性来自一个分式理想关系。令\(b=\sqrt{-q}\)，在\(\mathcal O_F\)中取理想\((q,\sqrt{qd})\)。其延拓满足\((q,\sqrt{qd})\mathcal O_E=(b)\)，因为\((\sqrt{-q},\sqrt{-d})=\mathcal O_E\)。故任何满足条件的有限理想特征在\((b)\)上为1，而\(A(b)=(-1)^{\sum d_\tau}\)。反过来，\(E\)的单位根只有\(\pm1\)。奇素数\(q,d\)的分歧指数各为2，其余奇素数不分歧，所以\(E\)不含奇素数阶单位根。若\(i\in E\)，则\(i\)被\(q,d\)两处的惯性群固定，须落在二者共同固定的全实分圆层，矛盾。现在对理想群的子群定义
+\[
+       (a)J\mathcal O_E\longmapsto A(a)^{-1},
+       \qquad a\in E^\times,\ J\text{为}\,F\text{的分式理想}.
+\]
+当\((a)\)是从\(F\)延拓的理想时，\(a/\bar a\)是单位，各复共轭的绝对值都为1，故为\(\pm1\)。偶性保证上式良定义。圆群可除，故此特征可延拓到整个理想群。乘回\(A\)即得所求Hecke特征。于是同一域内两端可以借它保持有限单位类型。要估计单个未分歧Hecke标量的变化，若\(v^j=(a)\)，则所选特征\(\xi\)满足\(\xi(\varpi_v)^j=A(a)^{-1}\)。这个幂是代数数，故均匀元取值也是代数数。取\(v\mid p\)，选定代数数到\(\overline{\mathbb Q}_p\)的嵌入，写\(\tau\rightsquigarrow v\)表示它与\(\tau\)复合后诱导\(v\)。对上式两端取\(v_p(p)=1\)的赋值，因\((a)=v^j\)，得
+\[
+ v_p\bigl(\xi(\varpi_v)\bigr)=
+ \frac{\sum_{\tau\rightsquigarrow\bar v}d_\tau-\sum_{\tau\rightsquigarrow v}d_\tau}{e(v/p)}.
+\]
+在\(v\ne\bar v\)时，\(a/\bar a\)的分母理想为\(\bar v^j\)，无穷处绝对值处处为1。在\(v=\bar v\)时它是单位根。因此绝对对数Weil高度满足
+\[
+     h\bigl(\xi(\varpi_v)\bigr)
+         \le \frac{\sum_{\tau\in\Phi}|d_\tau|}{[E:\mathbb Q]}\log\mathrm N v .
+\]
+可将这一判别用于上层的两个厚集。在CM型的相应循环坐标上取\(d_\tau=\Delta w\,(\mathbf1_{T'}-\mathbf1_{T'+n})\)，在其余坐标取零，其中\(\Delta w\)为整数步长。因两集等势，\(\sum d_\tau=0\)，差特征可保持所有有限单位类型，其均匀元高度至多为\(2|\Delta w||S|\log\mathrm N v/[E:\mathbb Q]\)。这给出上述成对标记所指定的无穷型分量的一种相容选法。将它传到周期矩阵还需控制其余权、展开核及测试格。\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf\#page=58}{Zhang，第58页的宿主域}\quad\sourcefile{Development/AutomorphicArithmetic/CyclotomicBounds/ClassNumberBounds/HeckeCharacterChoice/IsAntiHecke.lean}{L41-L59}{主idele、基域及无穷型的约定}
+
+几何端已有跨权的整映射。固定同一个深水平、同一个覆盖的分支，权为\(a,b\)的两个整尖截面相乘，得到权\(a+b\)的整尖截面。对原证明构造的一列生成权，若第一因子的Bergman核以\(\beta\)为界，乘法还满足\(\|wf\|\le\sqrt\beta\,\|w\|\,\|f\|\)。在最高权的每个坐标同时加1的方向，乘泛行列式甚至把整Weyl格满射到新Weyl格。\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/CuspidalSectionsMulMem.lean}{L16-L25}{同一分支上的整乘法}\quad\sourcefile{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/GeneratedWeightsMulStableAndBounded.lean}{L50-L77}{乘法的范数界}\quad\sourcefile{Formalism/PieriBlockIdeals/PieriColumnMinors/HighestWeightShiftEqDetMul.lean}{L186-L205}{整行列式平移}
+
+只提高最高权的第一个坐标时，清分母的代价可以在秩二算清。按源码对整Weyl格的定义，从\(X^d\)开始取初等行变换的各次系数，所得格的基为
+\[
+ e_{d,j}=\binom dj X^{d-j}Y^j,\qquad 0\le j\le d .
+\]
+它们都出现在\((X+tY)^d\)里。反过来，根子群再作用于这些基向量时，其第\(a\)次系数是\(\binom{j+a}a e_{d,j+a}\)，或交换两个坐标后的同类公式，对角行变换也只乘整数。故这些基向量确实生成整个格。若增加\(s\ge1\)次，系数比较给出
+\[
+ \binom{d+s}s X^s e_{d,j}=\binom{d+s-j}s e_{d+s,j}.
+\]
+取\(j=d\)可见\(\binom{d+s}s\)是使整张映射进到新格所需的最小正整数。清分母后，像在其饱和格中的指数恰为\(\prod_{i=0}^d\binom{i+s}s\)，其余核的自由秩为\(s\)。特别地，增一权就给出指数\((d+1)!\)，按像秩平均的对数损失为\(\log(d+1)-1+O(\log(d+1)/(d+1))\)。这个例子算的是整Weyl格。对偶Weyl多项式格上的乘法有不同的整性。要让同分支的几何乘法推进周期比较，须进一步证明两端的测试向量在该映射下相配，并控制所取像的饱和指数。\sourcefile{Formalism/GradedWeylDivisibility/StatementA.lean}{L32-L65}{行除幂与整Weyl格}\quad\sourcefile{Formalism/GradedWeylDivisibility/StatementA.lean}{L130-L133}{对偶Weyl格的乘法}
+
+\subsection{对齐之后究竟还须控制哪个指数}
+
+若系数域分别为\(K,K'\)，先在一个共同数域中延拓标量，再指定两个要比较的有理空间、度量以及源映射的对应。一份格的归一化指数在数域扩张下不变，因为每个有限素位上的长度乘分歧指数，素位的对数范数乘剩余次数，而\(\sum_{w\mid v}e(w/v)f(w/v)\)等于扩张次数。这里需要另给的资料是两个不同周期的对应。
+
+固定一个共同目标整格\(C\)，在一个离散赋值环上写\(L,L'\subset C\)为两组周期列所生成的满秩子格。若已对齐的列映射模\(\mathfrak p^tC\)相同，则
+\[
+ L+\mathfrak p^s C=L'+\mathfrak p^s C\qquad(0\le s\le t).
+\]
+设\(a_j,a_j'\)为两个像商的Smith初等因子指数，含零。取上述共同商的长度可知\(\sum_j\min(a_j,s)=\sum_j\min(a_j',s)\)。逐次作差得到两组在\(t\)处截断的指数逐项相同，且完整长度之差恰为
+\begin{equation}
+ \operatorname{length}(C/L')-\operatorname{length}(C/L)
+      =\sum_j(a_j'-t)_+-\sum_j(a_j-t)_+ .
+ \label{eq:r2-smith-tail}
+\end{equation}
+特别地，若全部\(a_j<t\)，则\(\mathfrak p^tC\subset\mathfrak p L\)，又有\(L'+\mathfrak p^tC=L\)，由Nakayama引理即得\(L'=L\)。若已知的只有\(a_j\le t\)，取\(L=\mathfrak p^t C,\ L'=\mathfrak p^{t+1} C\)便见这一步会失败。对各素位用当地\(\log\mathrm N\mathfrak p\)加权，按域次数和秩归一化，式\eqref{eq:r2-smith-tail}就给出两端平均斜率之差的有限部分。\sourcefile{Formalism/SizeWindowBrackets/LcvBaseChange.lean}{L88-L98}{指数的地方长度分解}
+
+\paragraph{平方根量级的商格可以躲过哪些检查。}
+取公共整环\(\mathcal O=\mathbb Z[i]\)、目标\(C=\mathcal O^2\)。取互素且奇偶不同的正整数\(M,N\)，置\(D=M^2+N^2\)，并令
+\[
+ A=\begin{pmatrix}M^2-N^2&-2MN\\2MN&M^2-N^2\end{pmatrix},
+ \qquad B=[D I_2\mid D I_2],\quad B'=[D I_2\mid A].
+\]
+每列的源格均为\(\mathcal O\)，源范数取\(D|\cdot|\)，目标取标准范数。两组列逐列都是等距整映射。因为\(A^{\mathsf T}A=D^2 I_2\)，两组归一化的靶Gram和都等于\(2I_2\)，两个二阶矩条件均取等号。原斜率定理的单尺度前提也可逐项代入。取各列的无穷处高度上界为0、各列权为1、平均斜率参数\(s=-2\log D\)、上侧与下侧允许幅度都为1，不作额外投影。四个源格均为秩一且其斜率恰为\(s\)。标准目标格及其对偶的最大斜率都是0，因为原始高斯整向量的长度至少为1且坐标向量达到1，故最小斜率也是0。两组列还模\(2N\)逐项相同，而归一化后矩阵差的算子范数恰为\(2N/\sqrt D\)。\sourcefile{Formalism/HarderNarasimhan/StatementFrameF.lean}{L23-L63}{同一目标格、单尺度的Gram及整性条件}
+
+两组的\(2\times2\)子式的平方和都等于\(4D^4\)。它们的子式公因子却分别生成\((D^2)\)与\((D)\)，因为\(M^2-N^2\)与\(2MN\)互素。具体地，\(A\)在整数上等价于\(\operatorname{diag}(1,D^2)\)，变换也保持\(D\mathcal O^2\)。所以
+\[
+ L=B\mathcal O^4=D\mathcal O^2\subset L'=B'\mathcal O^4,
+ \qquad L'/L\simeq\mathcal O/(D),\qquad
+ \mu(L')-\mu(L)=\log D
+\]
+采用报告中的双倍Arakelov斜率时，最后一式来自底层加法群指数\(D^2\)、域次数2和格秩2。例如取\(M=3,N=2\)，两套列模4相同，增大的像格与旧像格之比为\(\mathbb Z[i]/(13)\)，含169个元素。
+
+可以把它定量放在\(x,y=x+\sqrt x\)上。取偶数\(N=2\lfloor x^{1/3}\rfloor!\)，再取\(M\equiv1\pmod N\)为最接近\(\exp(\sqrt x/2)\)的正整数之一。于是\(\log N=o(\sqrt x)\)，\(\log D=\sqrt x+o(1)\)，在每个\(p^a\le x^{1/3}\)处两组列都同余，其无穷处算子差为\(\exp(-(1/2+o(1))\sqrt x)\)。商格的全部素因子都在\(N\)之外，因为\(D\equiv1\pmod N\)。若把选择\(M\)时的指数改为\(\sqrt x\log x/2\)，相同构造给出\(\log D=\sqrt x\log x+o(1)\)。这个误差满足每个固定\(\eta>0\)的\(O(x^{1/2+\eta})\)上界，仍达不到\(o(\sqrt x\log x)\)。这个构造检验的是由单尺度Gram、整性、指定素位的同余和算子接近推出相对指数的尝试。两端周期若要获得更好的差分界，决定性的算术输入就是式\eqref{eq:r2-smith-tail}中未消去的加权长度尾部。仅其无穷处的平方和已经可以完全相同。
+
+% ---------- transfer ----------
+\section{相邻差怎样选取零点频率}\label{sec:r2-transfer}
+
+记\(\psi(x)=\sum_{n\le x}\Lambda(n)\)，其中\(\Lambda(p^k)=\log p\)，其余正整数上的值为零。模\(1\)的平滑和为\(G_1(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma_{\rm E})x\)，其中\(\gamma_{\rm E}\)是Euler常数。考察两个定义在同一点的量
+\[
+ D(x)=G_1(x+\sqrt{x})-(1+x^{-1/2})G_1(x),
+ \qquad H(x)=\frac{\psi(x)-x}{\sqrt{x}}.
+\]
+函数\(D-H\)只涉及短区间内的素数幂。普通黎曼假设下，\(D\)还有一个绝对收敛的零点展开。逐项取绝对值与保留零点相位会给出两个不同尺度的误差。\footnote{\sourcefile{Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean}{L10-L25}{固定版本中平滑和及其斜坡权的定义}。}
+
+\subsection{同一点的三角权}
+
+对每个实数\(x\ge2\)，令\(b=\sqrt{x}\)。由\((G_1(t)/t)'=(\psi(t)-t)/t^2\)在两端点间积分可得
+\begin{align}
+ D(x)-H(x)
+ &=\sum_{x<n\le x+b}\Lambda(n)\frac{x+b-n}{n}
+     -\big[(x+b)\log(1+b/x)-b\big].\label{eq:r2-triangle}
+\end{align}
+事实上，\((x+b)\int_x^{x+b}t^{-2}\,dt=b/x\)。从\(D(x)\)的积分中减去\(H(x)\)，第\(n\)个跃变的权为\((x+b)\int_n^{x+b}t^{-2}\,dt\)，而连续项的贡献为\(-(x+b)\int_0^b v(x+v)^{-2}\,dv\)。若\(x\)为素数幂，它的跃变已计入\(H(x)\)。若\(x+b\)为素数幂，它在右边的权为零。
+
+式\eqref{eq:r2-triangle}与Brun--Titchmarsh不等式无条件地给出
+\begin{equation}
+ -\tfrac12\le D(x)-H(x)\le\tfrac32
+       \qquad(x\text{充分大}).
+ \label{eq:r2-pointwise-transfer}
+\end{equation}
+方括号内的量等于\(\int_0^1(1-s)/(1+s/\sqrt x)\,ds=\tfrac12+O(x^{-1/2})\)，且至多为\(\tfrac12\)，这证明下界。为证上界，先取\(k\ge2\)。区间\((x^{1/k},(x+b)^{1/k}]\)的长度至多为\(b/(k x^{1-1/k})\le\tfrac12\)，故每个指数至多给出一个整数底数。指数共有\(O(\log x)\)个，故高次素数幂在无权\(\psi\)增量中的贡献为\(O(\log^2 x)\)，在式\eqref{eq:r2-triangle}中的贡献为\(O(x^{-1/2}\log^2 x)\)。
+
+对剩下的素数，写其三角权和为
+\[
+ (x+b)\int_0^b\frac{\sum_{x<p\le x+v}\log p}{(x+v)^2}\,dv .
+\]
+当\(v\le\sqrt b\)时，分子至多为\((v+1)\log(x+b)\)，这段积分为\(O(b^{-1}\log x)\)。当\(\sqrt b\le v\le b\)且\(x\)充分大时，模\(1\)的Brun--Titchmarsh不等式给出分子上界\(2v\log(x+b)/\log v\)。被积权\((x+b)/(x+v)^2\)在\(0\le v\le b\)上一致为\(x^{-1}(1+O(b^{-1}))\)。分部积分给出
+\[
+ \int_{\sqrt b}^{b}\frac{v}{\log v}\,dv
+  =\frac{b^2}{2\log b}+O\!\left(\frac{b^2}{\log^2 b}\right).
+\]
+代入\(b^2=x\)、\(\log b=\tfrac12\log x\)，素数的贡献至多为\(2+O(1/\log x)\)。扣去式\eqref{eq:r2-triangle}中的连续项，即得上界\(3/2+O(1/\log x)\)。要去掉余项，可用Yamada的Brun--Titchmarsh界把分母\(\log v\)换为\(\log v+d\)，其中\(d=0.8601\)。两次分部积分给出
+\[
+ \int_{\sqrt b}^{b}\frac{v\,dv}{\log v+d}
+ =\frac{b^2}{2(\log b+d)}
+   \left(1+\frac1{2(\log b+d)}+O(\log^{-2}b)\right).
+\]
+所得上界为\(3/2+(2-4d)/\log x+O(\log^{-2}x)\)。因\(d>1/2\)，式\eqref{eq:r2-pointwise-transfer}成立。它将逐点条件\(D=o(\log x)\)与\(H=o(\log x)\)直接等同。\footnote{\href{https://doi.org/10.1112/S0025579300004708}{H.~L.~Montgomery与R.~C.~Vaughan，\emph{The large sieve}（1973）}。\href{https://arxiv.org/pdf/2312.16090\#page=3}{T.~Yamada，定理2，式(13)}。}
+
+\subsection{零点的精确乘子与最佳硬截断}
+
+以下各结论以普通黎曼假设为前提。写非平凡零点为\(\rho=\tfrac12+i\gamma\)，零点和按重数计。置\(u=\log x\)、\(h=x^{-1/2}\)和\(F(u)=H(e^u)\)。在\(D\)的积分中令\(t=xe^v\)，得到
+\begin{equation}
+ D(e^u)=\frac{1+h}{h}\int_0^{\log(1+h)}e^{-v/2}F(u+v)\,dv.
+ \label{eq:r2-warp}
+\end{equation}
+零点\(\rho\)在\(F\)中的项为\(-e^{i\gamma u}/\rho\)。因此这一零点在\(D\)中多出的乘子是\(m_h(h\gamma)\)，其中
+\[
+ m_h(t)=(1+h)\int_0^{\log(1+h)/h} e^{-hv/2}e^{itv}\,dv ,
+ \qquad \phi(t)=\int_0^1e^{itv}\,dv .
+\]
+也可直接使用斜坡核的Mellin反演。把\(-(\zeta'/\zeta)(s)x^s/[s(s-1)]\)的积分线左移，\(s=1\)处的留数由\(G_1\)的归一化消去，余下
+\[
+ G_1(x)=\log(2\pi)+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}
+                 -\sum_{j\ge1}\frac{x^{-2j}}{2j(2j+1)} .
+\]
+两个级数绝对收敛。将第\(\rho\)项代入\(D\)，恰好得到上述负号与乘子。常数在相邻差中成为\(-h\log(2\pi)\)，平凡零点列在两端的贡献均为\(O(x^{-2})\)。
+
+由于\(\log(1+h)/h=1+O(h)\)，且被积函数的振幅为\(1+O(h)\)，有\(\sup_t|m_h(t)-\phi(t)|\ll h\)。分别分部积分还有\(|m_h(t)|+|\phi(t)|\ll \min(1,|t|^{-1})\)。用零点计数公式，在\(|\gamma|\le h^{-2}\)上用前一估计，在其余零点上用后一估计，可得
+\[
+ \sum_\rho\frac{|m_h(h\gamma)-\phi(h\gamma)|}{|\rho|}
+ \ll h\log^2(2/h)+\frac1h\sum_{|\gamma|>h^{-2}}\frac1{\gamma^2}
+ \ll h\log^2(2/h).
+\]
+所以对每个实数\(x\ge2\)都有绝对收敛的展开
+\begin{equation}
+ D(x)=-\sum_\rho\frac{e^{i\gamma(\log x+h/2)}}{\rho}
+             \frac{\sin(\gamma h/2)}{\gamma h/2}
+              +O\big(x^{-1/2}\log^2(2x)\big).
+ \label{eq:r2-sinc}
+\end{equation}
+纵坐标为\(\gamma\)的振荡经过中心位移\(h/2\)，并乘以带符号的正弦因子。在\(|\gamma|\asymp\sqrt{x}\)的频段，位移引起的相位变化与振幅的衰减都可能达到常数量级。例如\(\gamma h=4\pi\)时，位移相位为\(1\)，正弦乘子为\(0\)。
+
+硬截断指保留\(|\gamma|\le T\)的原频率和\(P_T(u)=-\sum_{|\gamma|\le T}e^{i\gamma u}/\rho\)。将\(D-P_T\)中的零点逐项取模所付出的量为
+\[
+ J_T(x)=\sum_{|\gamma|\le T}\frac{|1-m_h(h\gamma)|}{|\rho|}
+         +\sum_{|\gamma|>T}\frac{|m_h(h\gamma)|}{|\rho|}.
+\]
+本报告从零点计数公式推出，当\(T/\sqrt{x}\to A\in(0,\infty)\)时，
+\begin{equation}
+ \frac{J_T(x)}{\log x}\longrightarrow
+ C(A)=\frac1{2\pi}\left(
+ \int_0^A\frac{|1-\phi(t)|}{t}\,dt+
+ \int_A^\infty\frac{|\phi(t)|}{t}\,dt\right).
+ \label{eq:r2-hard-limit}
+\end{equation}
+右边两项分别是低频乘子替换和高频舍弃的代价。设\(N(Y)\)计数\(0<\gamma\le Y\)中的零点。由\(N(Y)=\frac Y{2\pi}\log\frac{Y}{2\pi e}+O(\log(2Y))\)，正半轴上的测度
+\(
+ [h/\log(1/h)]\sum_{\gamma>0}\delta_{h\gamma}
+\)
+在每个紧子区间上弱收敛到\(dt/(2\pi)\)。正负纵坐标的因子\(2\)正好抵消\(\log x=2\log(1/h)\)中的\(2\)。上面的绝对误差估计允许把\(m_h\)换为\(\phi\)。以\(t=h\gamma\)表示时，有\(1/|\rho|=h/\sqrt{t^2+h^2/4}\)。在\(0<t<a\)使用\(|1-\phi(t)|\ll t\)，这一段在归一化后的上极限为\(O(a)\)。在\(t>B\)使用\(|\phi(t)|\ll t^{-1}\)及\(\sum_{\gamma>B/h}\gamma^{-2}\ll h\log(2B/h)/B\)，上极限为\(O(1/B)\)。先在\(a\le t\le B\)取极限，再令\(a\downarrow0\)、\(B\uparrow\infty\)，即得式\eqref{eq:r2-hard-limit}。移动端点\(hT\to A\)可夹在\(A\pm\eta\)之间，极限测度在\(A\)处没有原子。
+
+纯高频绝对尾为\(o(\log x)\)当且仅当\(T/\sqrt{x}\to\infty\)。充分性来自上述尾界和尾和对\(T\)的单调性。若某子列满足\(T/\sqrt{x}\le A<\infty\)，该尾在该子列上的归一化下极限至少为\(\frac1{2\pi}\int_A^\infty|\phi(t)|\,dt/t>0\)（可取\(A>0\)）。同理，低频替换的绝对误差为\(o(\log x)\)当且仅当\(T/\sqrt{x}\to0\)。
+
+最佳分割也可精确确定。因\(|1-\phi(t)|^2-|\phi(t)|^2=1-2\sin(t)/t\)，\(C'(A)\)在唯一正根\(A_*\)处由负转正，其中\(\sin A_*=A_*/2\)且\(A_*\simeq1.89549\)。这里\(\sin t/t\)在\((0,\pi)\)上严格递减，在\(t\ge\pi\)上小于\(1/2\)。当\(hT\to0\)时，舍弃项在任何固定\([a,1]\)上的极限积分随\(a\downarrow0\)发散。当\(hT\to\infty\)时，替换项在\([1,B]\)上的极限积分随\(B\uparrow\infty\)发散。结合式\eqref{eq:r2-hard-limit}即得
+\begin{equation}
+ \lim_{x\to\infty}\frac{\inf_{T\ge0}J_T(x)}{\log x}
+   = C(A_*)>0,\qquad C(A_*)\simeq0.27645 .
+ \label{eq:r2-hard-optimum}
+\end{equation}
+若允许改动保留项的相位，还能算出整个方法的最佳常数。每个零点可任取单位相位\(z_\gamma\)或直接舍弃，分别令\(|z_\gamma|=1\)或\(z_\gamma=0\)。比较和中的系数为\(-z_\gamma e^{i\gamma u}/\rho\)。反三角不等式给出\(|m_h-z_\gamma|\ge\big||m_h|-1\big|\)或\(|m_h-z_\gamma|=|m_h|\)。用前面的绝对误差界将\(m_h\)换为\(\phi\)，逐项最小的代价便是\(\min(1-|\phi(t)|,|\phi(t)|)\)。在正半轴上，\(|\phi(t)|>1/2\)恰好等价于\(0<t<2A_*\)，且此段\(\phi(t)/|\phi(t)|=e^{it/2}\)。因此，统一在\(u+h/2\)处取值、截到\(T=2A_*\sqrt x\)，便能达到极限中的最小值。精确地，
+\begin{equation}
+ \lim_{x\to\infty}\frac1{\log x}
+  \inf_{\,|z_\gamma|\in\{0,1\}}\sum_\rho
+      \frac{|m_h(h\gamma)-z_\gamma|}{|\rho|}
+ =\frac1{2\pi}\int_0^\infty
+      \frac{\min(1-|\phi(t)|,|\phi(t)|)}{t}\,dt
+ \simeq0.095756 .
+ \label{eq:r2-mid-optimum}
+\end{equation}
+积分极限与式\eqref{eq:r2-hard-limit}使用同一零点测度。精确对数中点\(u+\tfrac12\log(1+h)\)与\(u+h/2\)相差\(O(h^2)\)，在保留的频段中只产生总计\(O(h\log(2/h))\)的额外误差。式\eqref{eq:r2-mid-optimum}中的正数衡量对各零点先取绝对值的损失。保留零点间的抵消后，均方误差可以趋于零。
+
+\subsection{单位对数区间上的均方误差}
+
+对每个实数\(U\ge2\)和\(T\ge2\)，在整个区间\([U,U+1]\)上使用同一个截断\(T\)，有
+\begin{align}
+ \int_U^{U+1}|F(u)-P_T(u)|^2\,du
+   &\ll \frac{\log^2(2T)}{T}+e^{-U},\label{eq:r2-local-high}\\
+ \int_U^{U+1}|D(e^u)-P_T(u)|^2\,du
+   &\ll \frac{\log^2(2T)}{T}+e^{-U}T\log^2(2T)+e^{-U}.
+   \label{eq:r2-local-shift}
+\end{align}
+Gallagher在原文式(7)给出截到高度\(X\)的零点和在\([\log X,1+\log X]\)上的尾界，又将相同的高低频分解用于变长短区间。本报告把这个方法用于式\eqref{eq:r2-warp}中的移动平均。式\eqref{eq:r2-local-shift}的第一项来自高零点，第二项来自低零点在短积分中的位移。计算保留同一频带及相邻频带之间的交叉项。\footnote{\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa37/aa37130.pdf\#page=2}{Gallagher（1980），第340页式(7)、第341页第2节及第341--342页第3节}。原文还用不同纵坐标上的重数平方表达长期均方。}
+
+取一个非负光滑紧支撑函数\(w\)，使它在\([0,2]\)上至少为\(1\)。对有限零点和，展开带权平方积分，使用\(|\widehat w(t)|\ll (1+|t|)^{-2}\)，得到
+\begin{equation}
+ \int_U^{U+2}\left|\sum_\gamma a_\gamma e^{i\gamma u}\right|^2du
+ \ll \sum_{n\in\mathbb Z}
+          \left(\sum_{n\le\gamma<n+1}|a_\gamma|\right)^2.
+ \label{eq:r2-unit-band}
+\end{equation}
+具体地，来自第\(n\)、\(m\)两个频带的项之和至多为两个带内绝对和的乘积乘以\(O((1+|n-m|)^{-2})\)。用\(2ab\le a^2+b^2\)，再对带差求和，便得式\eqref{eq:r2-unit-band}，常数与平移\(U\)无关。
+
+由零点计数公式，\([n,n+1)\)中的零点数为\(O(\log(2+|n|))\)。在\(|\gamma|>T\)取\(a_\gamma=-1/\rho\)，带内绝对和的平方总量为\(O(\log^2(2T)/T)\)。这证明\(P_T\)在每个长度\(2\)的区间中按\(L^2\)收敛，尾界一致于区间位置。为识别极限，可对\(G_1\)的局部一致收敛零点展开在分布意义下施以\(x\,d/dx-1\)。该算子将\(G_1\)送到\(\psi(x)-x\)，将第\(\rho\)项送到\(-x^\rho/\rho\)。再除以\(\sqrt x\)，常数项与平凡零点项合为
+\(
+ e^{-u/2}[-\log(2\pi)-\tfrac12\log(1-e^{-2u})].
+\)
+在\(u\ge2\)该项为\(O(e^{-u/2})\)，从而得式\eqref{eq:r2-local-high}。分布等式唯一确定几乎处处的值，素数幂端点遵循式\eqref{eq:r2-triangle}中的约定。对低频同样应用式\eqref{eq:r2-unit-band}，有
+\[
+ \int_U^{U+2}|P_T|^2\,du\ll1,\qquad
+ \int_U^{U+2}|P'_T|^2\,du\ll T\log^2(2T),
+\]
+因为求导后单个系数的绝对值\(|\gamma/\rho|\le1\)。\footnote{零点计数的一个带显式常数的版本见\href{https://arxiv.org/abs/2107.06506}{E.~Hasanalizade、Q.~Shen与P.-J.~Wong，\emph{Counting zeros of the Riemann zeta function}}。式\eqref{eq:r2-unit-band}的证明只使用光滑权的傅里叶衰减。}
+
+以\(\mathcal A\)表示式\eqref{eq:r2-warp}右端的积分算子。对\(u\in[U,U+1]\)，令\(h_U=e^{-U/2}\)，则\(e^{-1/2}h_U\le h\le h_U\)。对任意局部平方可积函数\(f\)，有
+\[
+ |(\mathcal A f)(u)|\ll h_U^{-1}\int_0^{h_U}|f(u+v)|\,dv .
+\]
+由Cauchy--Schwarz不等式和积分换序，此算子从\(L^2[U,U+2]\)到\(L^2[U,U+1]\)一致有界。权的总质量为\(2\sqrt{1+h}/(1+\sqrt{1+h})=1+O(h)\)。把\(P_T(u+v)-P_T(u)\)写成导数的积分，即得
+\[
+ |(\mathcal A-I)P_T(u)|\ll h_U|P_T(u)|
+                  +\int_0^{h_U}|P'_T(u+v)|\,dv .
+\]
+将\(D-P_T=\mathcal A(F-P_T)+(\mathcal A-I)P_T\)代入，对两项之和使用\(|a+b|^2\le2|a|^2+2|b|^2\)，即得式\eqref{eq:r2-local-shift}。证明允许不同单位区间选用不同\(T\)。
+
+取\(T=e^{U/2}\)，两项平衡。与式\eqref{eq:r2-local-high}合并可得
+\begin{equation}
+ \int_U^{U+1}|D(e^u)-H(e^u)|^2\,du
+         \ll (1+U)^2 e^{-U/2}.
+ \label{eq:r2-same-point-l2}
+\end{equation}
+例如，对每个\(0\le\alpha<1/4\)，满足\(|D(x)-H(x)|>x^{-\alpha}\)且\(x\ge X\)的点集，其对数测度为\(O_\alpha(X^{-(1/2-2\alpha)}\log^2 X)\)。这是对单位区间使用Chebyshev不等式，再从\(\lfloor\log X\rfloor\)起求和的结果。在端点\(\alpha=1/4\)取阈值\(x^{-1/4}(\log x)^{3/2+\eta}\)，任给\(\eta>0\)，同一求和成为\(\sum_U O(U^{-1-2\eta})\)。
+
+固定\(T\)时，截掉的零点保留了严格为正的长期均方。若\(m(\gamma)\)表示纵坐标\(\gamma\)的重数，则
+\[
+ \lim_{Y\to\infty}\frac1Y\int_2^Y|D(e^u)-P_T(u)|^2\,du
+   =\sum_{\substack{\gamma\ \mathrm{distinct}\\|\gamma|>T}}
+        \frac{m(\gamma)^2}{1/4+\gamma^2}.
+\]
+先用式\eqref{eq:r2-same-point-l2}将\(D\)换为\(F\)。再固定\(S>T\)，不同纵坐标在\(Y\to\infty\)的平均中正交，重复纵坐标的系数先合并。式\eqref{eq:r2-local-high}在各单位区间的一致尾界允许最后令\(S\to\infty\)。这也给出了\(D(e^u)\)在Besicovitch均方意义下的频率展开。普通二倍区间均方的显式常数见式\eqref{eq:r2-bpt-transfer}。
+
+\subsection{例外集合的大小与逐点条件}
+
+Gallagher在普通黎曼假设下证明，在某个有限对数测度集外有\(H(x)=O((\log\log x)^2)\)。式\eqref{eq:r2-pointwise-transfer}把同一估计传给\(D(x)\)。Akatsuka的欧拉乘积判据要求\(H(x)=o(\log x)\)在所有实数\(x\to\infty\)上成立。Akatsuka还从Cramér均方界导出，对每个\(\varepsilon>0\)，\([X,2X]\)中\(|\psi(x)-x|>\varepsilon\sqrt X\log X\)的长度比例为\(O(\varepsilon^{-2}\log^{-2}X)\)。\footnote{\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa37/aa37130.pdf\#page=1}{P.~X.~Gallagher，\emph{Some consequences of the Riemann hypothesis}（1980），第339页式(2)}。\href{https://www.jstage.jst.go.jp/article/kodaimath/40/1/40_79/_pdf/-char/en\#page=2}{H.~Akatsuka，\emph{The Euler product for the Riemann zeta-function in the critical strip}（2017），第80页定理1及第81页式(1.6)后的推论}。}
+
+从Gallagher的高低频分解还能读出例外集的指数。对一切\(U\ge2\)、\(V\ge1\)，有一致估计
+\begin{equation}
+ \operatorname{meas}\{u\in[U,U+1]:
+          \max(|D(e^u)|,|H(e^u)|)>V\}
+       \ll e^{-\sqrt{2\pi V}} .
+ \label{eq:r2-unit-tail}
+\end{equation}
+由零点计数分部求和，\(\sum_{|\gamma|\le T}|\rho|^{-1}=(\log T)^2/(2\pi)+O(\log(2T))\)。取\(\log T=\sqrt{2\pi V}-K\)，其中\(K\)是充分大的固定常数。当\(V\)充分大时，上式给出\(|P_T|\le V-2\sqrt V\)。式\eqref{eq:r2-pointwise-transfer}使\(D-H\)一致有界，式\eqref{eq:r2-local-high}证明中的常数与平凡零点项也一致有界。除去这些项后，剩下的高零点和在任一单位区间的均方皆为\(O(\log^2(2T)/T)\)，独立于\(U\)。对高零点和使用阈值\(\sqrt V\)的Chebyshev不等式，得到式\eqref{eq:r2-unit-tail}。有界的\(V\)可由调整绝对常数覆盖。
+
+在每个整数\(U\)上取\(V=\varepsilon U\)，再从\(U=\lfloor\log X\rfloor\)起对单位区间求和。对每个固定的\(\varepsilon>0\)，积分比较给出
+\begin{equation}
+ \int_{\{x\ge X:\ |D(x)|>\varepsilon\log x\}}\frac{dx}{x}
+ \ll_{\varepsilon}
+     \sqrt{\log X}\exp(-\sqrt{2\pi\varepsilon\log X}).
+ \label{eq:r2-li-tail}
+\end{equation}
+取\(V=(\log U+2\log\log U)^2/(2\pi)\)则得到另一种量词。对所有充分大的整数\(U\)，把式\eqref{eq:r2-unit-tail}中的例外部分映到\(x=e^u\)后取并集\(E\)。因\(\sum_U[U(\log U)^2]^{-1}<\infty\)，这同一个集合有有限对数测度，且
+\[
+ \limsup_{\substack{x\to\infty\\x\notin E}}
+ \frac{\max(|D(x)|,|H(x)|)}{(\log\log x)^2}\le \frac1{2\pi}.
+\]
+这里的首项系数是本报告从零点计数及Gallagher的方法推出的上界。
+
+同一个尾界还能借助\(\psi\)的单调性复原经典的逐点二阶估计。置\(u=\log x\)。式\eqref{eq:r2-sinc}在\(|\gamma|=\sqrt x\)处分割并逐项取模，结合式\eqref{eq:r2-pointwise-transfer}先给出\(|H(x)|=O(u^2)\)。若\(H(x)>0\)，则在\([x,x+\sqrt x\,u]\)上有\(H(t)\ge H(x)-O(u)\)，因为计数不减，分母的改变只带来\(O(u^3e^{-u/2})\)。若\(H(x)<0\)，在\([x-\sqrt x\,u,x]\)上有\(H(t)\le H(x)+O(u)\)。两区间的对数长度均为\(\asymp u e^{-u/2}\)。对其中相应的一段使用式\eqref{eq:r2-unit-tail}。取充分大的绝对常数\(C\)，当\(|H(x)|\ge2Cu\)时，有
+\[
+ \sqrt{2\pi\big(|H(x)|-Cu\big)}
+       \le u/2-\log u+O(1).
+\]
+平方并整理，即得全部充分大实数上的
+\[
+ |H(x)|\le \frac{u^2}{8\pi}-\frac{u\log u}{2\pi}+O(u).
+\]
+这一渐近式也直接来自Goldston的截断定理，Lee与Nosal给出了带显式常数的估计。\footnote{\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa40/aa4034.pdf\#page=3}{D.~A.~Goldston，\emph{On a result of Littlewood concerning prime numbers}（1982），定理1及式(4.11)}。\href{https://arxiv.org/pdf/2312.05628\#page=6}{E.~S.~Lee与P.~Nosal，\emph{Sharper bounds for the error in the prime number theorem assuming the Riemann Hypothesis}，定理1.1证明中式(17)后的界}。}
+
+逐点结论的困难可以用同一尺度衡量。假定某个很大的\(x\)满足\(H(x)>2\varepsilon\log x\)。由\(\psi\)单调，它在右侧长度为\(\varepsilon\sqrt x\log x/2\)的区间内保持\(H(t)\ge(3/2+o(1))\varepsilon\log t\)。再由式\eqref{eq:r2-pointwise-transfer}得\(D(t)>\varepsilon\log t\)。负向偏离则由同一上界在对应的左区间持续。单调性保证的对数长度是\(\asymp_\varepsilon(\log x)/\sqrt x\)，小于式\eqref{eq:r2-li-tail}容许的例外测度。稀疏且反复出现的这种偏离，是逐点判据仍须排除的情形。
+
+% ---------- meancheck ----------
+\subsection{相邻差的显式均方界与例外集合}\label{sec:r2-dyadic-mean}
+
+取普通黎曼假设的结论，记\(\psi(t)=\sum_{n\le t}\Lambda(n)\)，令
+\[
+ D(x)=G_1(x+\sqrt{x})-(1+x^{-1/2})G_1(x).
+\]
+Brent、Platt和Trudgian在素数定理误差的二倍区间均方中给出常数\(0.8603\)。对上面的相邻差，可以保留这个常数，得到
+\begin{equation}\label{eq:r2-bpt-transfer}
+ \limsup_{X\to\infty}\frac1X\int_X^{2X}|D(x)|^2\,dx\le 0.8603 .
+\end{equation}
+
+由\((G_1(t)/t)'=(\psi(t)-t)/t^2\)，在\([x,x+\sqrt{x}]\)上有
+\[
+ \sqrt{x}D(x)=
+ \int_x^{x+\sqrt{x}}(\psi(t)-t)
+       \frac{\sqrt{x}(x+\sqrt{x})}{t^2}\,dt .
+\]
+这里的密度非负，积分为\(1\)。用Jensen不等式取平方，再对\(X\le x\le2X\)积分。交换两个积分后，\(|\psi(t)-t|^2\)前的权为
+\[
+ \frac{1}{t^2}
+ \int_{\{X\le x\le2X:\ x\le t\le x+\sqrt{x}\}}
+                  (\sqrt{x}+1)\,dx
+ \ \le\ \frac{1+t^{-1/2}}{t}.
+\]
+事实上，积分区域中\(t-\sqrt{t}\le x\le t\)，所以区间长度至多为\(\sqrt t\)，被积函数至多为\(\sqrt t+1\)。于是
+\[
+ \frac1X\int_X^{2X}|D(x)|^2\,dx
+ \le \frac{1+X^{-1/2}}{X^2}
+          \int_X^{\,2X+\sqrt{2X}}|\psi(t)-t|^2\,dt .
+\]
+右端在\([X,2X]\)上的积分由Brent、Platt和Trudgian的定理控制。右端多出的区间长度为\(\sqrt{2X}\)。RH下的点态界\(|\psi(t)-t|\ll\sqrt t\log^2t\)使这段积分至多为\(O(X^{3/2}\log^4X)=o(X^2)\)。两项合起来给出式\eqref{eq:r2-bpt-transfer}。\footnote{\href{https://maths-people.anu.edu.au/~brent/pd/rpb274-final.pdf\#page=2}{Brent、Platt和Trudgian，式(1)、式(2)及定理1}。原文的\(0.8603\)是对\(\int_X^{2X}|\psi(t)-t|^2\,dt/X^2\)的上界。}
+
+这个均方随尺度变化，并无极限。由式\eqref{eq:r2-same-point-l2}，在\([\log X,\log(2X)]\)换元可得
+\(X^{-1}\int_X^{2X}|D(t)-H(t)|^2\,dt\ll X^{-1/2}\log^2X\)。
+式\eqref{eq:r2-bpt-transfer}及原文定理1对\(D\)与\(H\)分别给出有界均方，用Cauchy--Schwarz不等式得到
+\[
+ \frac1{X^2}\int_X^{2X} t|D(t)|^2\,dt
+ =\frac1{X^2}\int_X^{2X}|\psi(t)-t|^2\,dt
+    +O(X^{-1/4}\log X).
+\]
+原文定理1给出右侧积分的下界\(1.86\times10^{-4}\)，定理2证明它没有极限。因区间中\(t\le2X\)，式\eqref{eq:r2-bpt-transfer}左侧均方的下极限至少为\(9.3\times10^{-5}\)。若该均方趋于\(L\)，写\(Q(X)=\int_2^X|D(t)|^2\,dt\)，则\((Q(2X)-Q(X))/X\to L\)。沿二倍区间向下求和得\(Q(X)/X\to L\)，再分部积分得上式左端趋于\(3L/2\)，与定理2矛盾。\href{https://maths-people.anu.edu.au/~brent/pd/rpb274-final.pdf\#page=2}{Brent、Platt和Trudgian，定理1和定理2}
+
+\paragraph{前三个零点给出的振荡幅度。}
+写\(A(X)=X^{-1}\int_X^{2X}|D(t)|^2\,dt\)。由前三个正纵坐标的严格包围
+\(14<\gamma_1<15\)、\(21.02<\gamma_2<21.03\)、\(25.01<\gamma_3<25.02\)，取\(\lambda=\gamma_3-\gamma_2\)。有\(3.98<\lambda<4<2\gamma_1\)。\href{https://flintlib.org/doc/tutorials/numerics/zeta.html}{FLINT的零点隔离、编号及前三个区间}
+
+由前节的均方频率展开，\(|D(e^u)|^2\)在频率\(\lambda\)的平均Fourier系数等于
+\[
+ \lim_{Y\to\infty}\frac1Y\int_2^Y |D(e^u)|^2e^{-i\lambda u}\,du
+  =\sum_{\gamma-\gamma'=\lambda}
+   \frac{m(\gamma)m(\gamma')}{(1/2+i\gamma)(1/2-i\gamma')} .
+\]
+这里按不同纵坐标求和，\(m(\gamma)\)为重数。先截成有限和，由频率正交保留相差\(\lambda\)的项。随后用Cauchy--Schwarz不等式将均方近似传给平方的平均，并得右侧绝对收敛。因\(\lambda<2\gamma_1\)，每对纵坐标同号，各项实部均为正。保留\((\gamma_3,\gamma_2)\)与\((-\gamma_2,-\gamma_3)\)就使实部至少为
+\[
+ \frac{2(1/4+21.02\cdot25.01)}{(1/4+21.03^2)(1/4+25.02^2)} .
+\]
+由\(A(e^u)=\int_0^{\log2}e^v|D(e^{u+v})|^2\,dv\)，它的同频系数等于上面系数乘以\((2e^{i\lambda\log2}-1)/(1+i\lambda)\)。单位区间均方一致有界，所以在平均中平移有界长度只产生\(O(Y^{-1})\)的端点误差。又有\(3\pi/4<\lambda\log2<\pi\)，乘子模至少为\(\sqrt{5+2\sqrt2}/\sqrt{17}\)。从\(A\)中减去上、下极限的中点，将平均Fourier系数旋至实轴，用\(|\cos(\lambda u+\alpha)|\)的平均值\(2/\pi\)，得到其模至多为两极限之差除以\(\pi\)。上述有理端点遂给出
+\[
+             \limsup_{X\to\infty} A(X)-\liminf_{X\to\infty} A(X)>0.008 .
+\]
+
+\paragraph{例外集合的大小。}
+对于每个\(\varepsilon>0\)，从\([X,2X]\)中按长度均匀取一点，\(|D(x)|\ge\varepsilon\log x\)的比例至多为
+\[
+ \frac{0.8603+o(1)}{\varepsilon^2\log^2 X}.
+\]
+还能选定同一个例外集合，使其外的所有点同时满足\(D(x)=o(\log x)\)。取
+\[
+ E=\{x\ge 2:|D(x)|>(\log x)^{2/3}\}.
+\]
+在\([2^j,2^{j+1}]\)上用式\eqref{eq:r2-bpt-transfer}和Chebyshev不等式，得到
+\(\int_{E\cap[2^j,2^{j+1}]}dx/x\ll j^{-4/3}\)。对\(j\ge1\)求和即得\(\int_E dx/x<\infty\)。在补集上则有\(|D(x)|/\log x\le(\log x)^{-1/3}\)。第40题逐点要求控制的范围因此缩到一个具有有限对数测度的集合。该集合仍可延伸到任意高的尺度。
+
+% ---------- bridge ----------
+\section{哪些估计能跨过普通RH}\label{sec:r2-bridge}
+
+相邻尺度上已经有两个不同的精度可用。式\eqref{eq:r2-bpt-transfer}控制区间平均，式\eqref{eq:r2-pointwise-transfer}控制同一点上两个误差的差。前一个结果究竟相当于哪条黎曼假设？把短窗的平滑核换掉，能省下几个对数？这两个问题均可从定义回答。
+
+\subsection{有界的二倍区间均方恰与普通RH等价}
+
+对于模\(1\)的平滑和，下列两件事等价：
+\begin{enumerate}
+\item 黎曼\(\zeta\)函数的非平凡零点都满足\(\Re \rho=1/2\)。
+\item 存在常数\(C\)，使所有充分大的实数\(X\)均满足
+\[
+ \frac1X\int_X^{2X}|D(x)|^2\,dx\le C .
+\]
+\end{enumerate}
+对\(\psi\)的经典均方等价可追溯到Cramér，这里将它精确转到原证明用的斜坡差。\href{https://doi.org/10.1007/BF01482072}{Cramér，第4节，第152--153页}
+
+第一个方向由式\eqref{eq:r2-bpt-transfer}成立。反过来，用无条件式\eqref{eq:r2-pointwise-transfer}得
+\[
+ \int_X^{2X}|\psi(x)-x|^2\,dx\ll X^2 .
+\]
+对\(\sigma>1/2\)，Cauchy--Schwarz不等式给出
+\[
+ \int_X^{2X}|\psi(t)-t|t^{-\sigma-1}\,dt
+ \ \ll_\sigma X^{1/2-\sigma}.
+\]
+令\(X=2^j\)求和。于是\(\int_1^\infty(\psi(t)-t)t^{-s-1}\,dt\)在\(\Re s>1/2\)的每个紧集上一致绝对收敛，定义一个全纯函数。在\(\Re s>1\)可交换求和积分，得到
+\[
+ \int_1^\infty(\psi(t)-t)t^{-s-1}\,dt
+   =-\frac{\zeta'(s)}{s\zeta(s)}-\frac1{s-1}.
+\]
+若\(\Re \rho>1/2\)内存在一个零点，右边在该点有极点，与左边的全纯性矛盾。\(s=1\)处两项的极部相消。函数方程将另一半条带的零点配对到这一半，得到普通RH。这里连同点估计一起使用，免去了从均方积分中逐点恢复\(\psi\)的步骤。
+
+\subsection{任意有界总变差的短窗都保留同一低频主项}
+
+让平滑核随\(x\)改变，也可以允许符号改变。固定\(K,M>0\)，每个\(x\)取一个支撑在\([0,K]\)的有限复测度\(\mu_x\)，总质量为\(1\)，总变差至多为\(M\)。考虑\(\psi(x+v\sqrt{x})-(x+v\sqrt{x})\)除以\(\sqrt{x}\)后对\(d\mu_x(v)\)的平均。在普通RH下，从显式公式截取有限个零点后，每个\(\rho=1/2+i\gamma\)的系数为
+\[
+ -e^{i\gamma\log x}\frac1{\rho}
+       \int_0^K(1+v/\sqrt{x})^\rho\,d\mu_x(v) .
+\]
+这里只对有限频段求系数，允许带原子的核。在素数幂处，显式公式的常规半权端点另行计入。
+
+对\(\rho=1/2+i\gamma\)，函数\(u\mapsto(1+u)^\rho\)在实数\(u\ge0\)上导数的模至多为\(|\rho|\)。用质量为\(1\)和总变差的假设，得到
+\[
+ \left|\frac1\rho\int_0^K(1+v/\sqrt{x})^\rho\,d\mu_x(v)
+             -\frac1\rho\right|\le\frac{KM}{\sqrt{x}} .
+\]
+Riemann--von Mangoldt公式及分部求和给出
+\[
+ \sum_{0<\gamma\le T}\frac1{|1/2+i\gamma|}
+       =\frac{(\log T)^2}{4\pi}+O(\log T).
+\]
+把\(T=\sqrt{x}\)代入，补上负纵坐标。逐项误差总共至多为
+\((KM/\sqrt{x})\,2N(\sqrt{x})\ll_{K,M}\log x\)。从而所有这样的核一致满足
+\begin{equation}\label{eq:r2-low-frequency-barrier}
+ \sum_{|\gamma|\le\sqrt{x}}\frac1{|\rho|}
+       \left|\int_0^K(1+v/\sqrt{x})^\rho\,d\mu_x(v)\right|
+   =\frac{(\log x)^2}{8\pi}+O_{K,M}(\log x).
+\end{equation}
+对于报告里的\(D\)，概率密度正是\((1+x^{-1/2})(1+vx^{-1/2})^{-2}\,dv\)，\(0\le v\le1\)。因而逐项取绝对值在低频段已产生两个对数。式\eqref{eq:r2-hard-optimum}测量同一软核与硬截止作差所付的绝对代价，量级为一个对数。这两个代价对应两个不同的算式。在真正的\(D(x)\)里，相位\(e^{i\gamma\log x}\)以及共轭零点的配对都得保留。
+
+质量归一化在证明中有明确作用。例如，取质量为零的\(\delta_1-\delta_0\)，每个低频系数的绝对值均至多为\(1/\sqrt{x}\)，整个低频段的绝对和为\(O(\log x)\)。这个核测量的是相邻两点原始误差的增量。要由它控制原始误差，还要将许多增量带符号地相加并控制其累积。式\eqref{eq:r2-low-frequency-barrier}把寻找相位抵消与改变短窗形状这两件事定量地区分开来。
+
+\subsection{加宽窗口时，截断误差究竟省在哪里}
+
+给定\(1\le a\le\log x\)，把窗宽放大为\(b=a\sqrt{x}\)。相同几何素数和在这段上的归一化差为
+\[
+ D_a(x)=\frac{G_1(x+b)-(1+b/x)G_1(x)}{a}.
+\]
+它的积分表达式中，作用于\(\psi(t)-t\)的正权总质量为\(1/\sqrt{x}\)。在\([x,x+b]\)上，模\(1\)的Brun--Titchmarsh不等式把素数携带的总对数权估为\(O(b\log x/\log b)=O(b)\)。所有不超过\(2x\)的二次以上素数幂携带的总对数权为\(O(\sqrt{x})\)，可由Chebyshev的上界对指数求和得到。因此
+\[
+ |D_a(x)-H(x)|\le
+ \frac{\psi(x+b)-\psi(x)+b}{\sqrt{x}}\ll a
+\]
+对上述范围的\(a\)一致成立。常数项写进\(G_1\)以后，其在差商中贡献\(-\log(2\pi)/\sqrt{x}\)。
+
+由普通RH，置\(h=b/x\)。每个非平凡零点在差商中的精确乘子为
+\begin{equation}\label{eq:r2-var-width}
+ M_\rho(h)=(1+h)\int_0^1 (1+hv)^{\rho-2}\,dv
+   =\frac{(1+h)[(1+h)^{\rho-1}-1]}{h(\rho-1)}.
+\end{equation}
+积分和右端分式分别给出\(O(1)\)和\(O(1/(h|\gamma|))\)。用零点计数估计\(T\ge2\)以上的绝对尾，就得到
+\[
+ H(x)=-\sum_{|\gamma|\le T}\frac{x^{i\gamma}}{\rho}M_\rho(h)
+     +O\!\left(a+\frac{\sqrt{x}\log(2T)}{aT}\right).
+\]
+令\(T=\sqrt{x}\,u/\log x\)，其中\(1\le u\le\log x\)。取\(a=\log x/\sqrt u\)，两个误差项均为\(O(\log x/\sqrt u)\)。只要\(u\to\infty\)，这就是在每个实数\(x\)处误差均为\(o(\log x)\)的一种有限加权零点表示。因此第40题也等价于此\emph{带符号的有限和}为\(o(\log x)\)。当\(u\)有界时这个推导给出\(O(\log x)\)。
+
+绝对尾的量级还可校准。若\(h\to0,\ T\to\infty,\ hT\to\infty\)，则
+\[
+ \sum_{|\gamma|>T}\frac{|M_\rho(h)|}{|\rho|}
+ \sim\frac4{\pi^2}\frac{\log T}{hT}.
+\]
+事实上，精确的单项模为
+\((1+h)|1-(1+h)^{-1/2}e^{i\gamma\log(1+h)}|/[h(\gamma^2+1/4)]\)。
+将振幅\((1+h)^{-1/2}\)换为\(1\)产生\(O(\log T/T)\)的总误差。把正零点计数换成密度\(\log(t/(2\pi))/(2\pi)\,dt\)时，用分部积分和
+\(\big|(|1-e^{it\log(1+h)}|)'\big|\le\log(1+h)\)在几乎处处成立，得相对于\(\log T/(hT)\)的误差\(O(h+1/T)\)。绝对值的周期平均为\(4/\pi\)。其零均值余项有有界原函数，缩放后再分部积分得相对误差\(O(1/(hT))\)。补上负零点并用\(\int_T^\infty\log(t/(2\pi))\,dt/t^2\sim\log T/T\)便得所述常数。带符号的尾可在各项之间发生抵消。
+
+这个比较也能直接对照第40题的已有记录。在完全相同的\(T\)上，它对\emph{不带乘子的尖截断}已经给出\(O((\log x)(1+\log u)/u)\)的归一化误差。取\(T=\sqrt{x}\)，本节的上界为\(O(\sqrt{\log x})\)，原来的为\(O(\log\log x)\)。此处增加的是从几何量\(G_1\)直接造出加权的有限和，以及窗宽与绝对尾的换算。判断问题能否解决，要考察有限和本身在所有\(x\)处的有符号大小。\href{https://drive.google.com/file/d/1zpgI81kSunAhwJ0QF9vqzE1EUxH2IV9s/view}{第40题自身的R001完整记录}\quad\href{https://www.jstage.jst.go.jp/article/kodaimath/40/1/40_79/_pdf/-char/en\#page=2}{Akatsuka的等价定理}
+
+\subsection{即使斜坡和处处很小，也能有很高的稀疏峰}
+
+单尺度的几何估计有多大希望自动控制其差分，可以用一个非负整数权模型作严格检验。取充分大的整数\(j\)，在\(X_j=2^{2^j}\)之后取\(L_j=\lfloor\sqrt{X_j}\log X_j\rfloor\)。一般整数的权为\(w_n=1\)。每个\(X_j\)之后的前\(L_j\)个整数改为\(w_n=2\)，再后\(L_j\)个改为\(w_n=0\)。各块不相交。写
+\[
+ \Psi(t)=\sum_{n\le t}w_n,\qquad
+ G_*(x)=-x\int_x^\infty \frac{\Psi(t)-t}{t^2}\,dt .
+\]
+这个加权计数单调，在任何长度为\(b\)的区间里至多增加\(2(b+1)\)。其斜坡满足与式\eqref{eq:r2-G}相同的微分恒等式\((G_*/x)'=(\Psi(x)-x)/x^2\)（几乎处处）。
+
+在每块内，\(\sum_{n\le t}(w_n-1)\)画出高度\(L_j\)和面积恰为\(L_j^2\)的阶梯三角形。平时\(\lfloor t\rfloor-t\)对\(G_*\)至多贡献1。完整块对积分的贡献至多为\(L_j^2/X_j^2\)。由于\(X_{j+1}=X_j^2\)，对全部尚未结束的块求和得到
+\[
+ |G_*(x)|\ll\log^2(2x)\quad\text{对每个 }x,\qquad
+ G_*(X_j)=-(\log X_j)^2+O(1).
+\]
+例如，若第一座尚未结束的块起于\(X\)，在块间有\(x\le X\le x^2\)，此时\(x\sum_{X_j\ge X}\log^2X_j/X_j\ll\log^2(2x)\)。位于块内时\(X\sim x\)，同一个界成立。
+
+然而在块顶\(x=X_j+L_j\)，接下来\(\sqrt{x}\)长的区间仍在零权段。\(\Psi(x+v)-(x+v)=L_j-v\)，\(0\le v\le\sqrt{x}\)。代入相邻差的积分，即得
+\[
+ \frac{G_*(x+\sqrt{x})-(1+x^{-1/2})G_*(x)}{\log x}\ \longrightarrow\ 1 .
+\]
+而每个充分大的\([Y,2Y]\)至多碰到一座峰。任意固定\(p>0\)均有
+\[
+ \frac1Y\int_Y^{2Y}\left|\frac{\Psi(t)-t}{\sqrt{t}}\right|^pdt
+ \ll_p Y^{-p/2}+Y^{-1/2}(\log Y)^{p+1}\longrightarrow0 .
+\]
+甚至Dirichlet级数\(\sum_n(w_n-1)n^{-s}\)也从\(\Re s>1/2\)全纯延拓到\(\Re s>0\)。将一块首尾两半同位置的项配对，在任一紧集上其块和至多为常数乘\(L_j^2 X_j^{-1-\Re s}\)，各整块正常收敛。在\(0<\Re s\le1/2\)内，单看每个正权半块之和，其模约为\(L_j X_j^{-\Re s}\)，因此自然顺序的原级数在那里发散。这个模型把素数幂权\(\Lambda(n)\)换成上述\(w_n\)。它精确检验了单尺度上界、计数单调性、固定阶均方及解析延拓能否单独推出所需的差分界。要排除这些峰，必须再利用真实素数和或真实周期的算术结构。
+
+% ---------- sampling ----------
+\subsection{第40题可以只在同一二幂层里的整数端点检验}
+
+从第\ref{sec:r2-fixed-target}节的整层供应再走一步，可以把检验位置完全固定。固定\(0<\varepsilon<1/52\)、\(c\ge1\)，把\(b_m=(c2^m)^{1/(2+8\varepsilon)}\)作为层界。记\(\mathcal N\)为满足某个\(m\)有
+\[
+ [n^2,n(n+1)]\ \subseteq\ [b_{m-1},b_m]
+\]
+的正整数\(n\)。普通\(\zeta\)的深黎曼假设等价于
+\begin{equation}\label{eq:r2-square-target}
+ G_1(n(n+1))-(1+1/n)G_1(n^2)=o(\log n)
+       \qquad (n\in\mathcal N,\ n\longrightarrow\infty).
+\end{equation}
+这条解析等价只用到式\eqref{eq:r2-pointwise-transfer}、短区间的素数上界与层界的等比间距。第40题的项目引理用在随后为这些指定的端点选择共同的算术宿主。
+
+正向将第40题的逐点结论代入\(x=n^2\)即可。反向给定大实数\(x\)，取\(n=\lceil\sqrt{x}\rceil\)。若\([n^2,n(n+1)]\)处于同层，就取\(z=n^2\)。若它内部有层界，则\((n+1)^2\)已越过这个层界。下一层界相距\(\asymp_{\varepsilon} n^2\)，所以\([(n+1)^2,(n+1)(n+2)]\)完整落在下一层，取\(z=(n+1)^2\)。两种情况下都有\(0\le z-x\le(4+o(1))\sqrt{x}\)。
+在这段内，Brun--Titchmarsh不等式给出\(\psi(z)-\psi(x)=O(\sqrt{x})\)，可用长度\(5\sqrt{x}\)的区间统一覆盖。比较\(1/\sqrt{x}\)与\(1/\sqrt{z}\)时利用\(\psi(t)=O(t)\)，得到\(H(z)-H(x)=O(1)\)，从而\(D(z)-D(x)=O(1)\)。又\(\log z=\log x+o(1)\)，式\eqref{eq:r2-square-target}便给出所有大实数上的\(D(x)=o(\log x)\)。同样的论证适用于第40题提出的首次上调门槛\(|D(x)|\ll(\log x)^{2-\delta}\)。
+
+这里可以衡量抽样的代价。若两个相邻抽样点之间至多相隔\(B\sqrt{x}\)，其中\(1\le B\le\log x\)，在长度\(B\sqrt{x}\)内使用同一素数上界，得到\(|D(z)-D(x)|\ll 1+B\)。所以可用\(B=o(\log x)\)的网格检验深黎曼假设。若只在稀疏的幂窗口里取样，这个论证就够不到窗外的指定位置。平方采样的两个端点都是整数。式\eqref{eq:r2-fixed-target-page}还为本层内的全部端点给出同一份上同调预算。剩下的任务可以集中为式\eqref{eq:r2-square-target}这一个有明确端点和符号的估计。
+
+% ---------- conclusion ----------
+\section{哪些结果可以带回原来的问题}\label{sec:r2-conclusion}
+
+\subsection{第40题还差哪一个估计}
+
+令\(D(x)=G_1(x+\sqrt{x})-(1+x^{-1/2})G_1(x)\)。Akatsuka的定理把普通\(\zeta\)的深黎曼假设等价地写成\(\psi(x)-x=o(\sqrt{x}\log x)\)。式\eqref{eq:r2-triangle}在每个实数\(x\)处给出两者之差的算术内容，一项一项数的是\((x,x+\sqrt{x}]\)里的素数幂。由式\eqref{eq:r2-pointwise-transfer}，第40题恰好要求
+\[
+ \lim_{X\to\infty}\ \sup_{x\ge X}\frac{|D(x)|}{\log x}=0.
+\]
+这个式子能直接检验一个拟议的几何加强。原证明选择幂窗口。一个有正的对数对数密度的尺度集仍可漏掉无穷多个指定的\(x\)。第40题项目自身的R001-8另有逐点的纸笔构造：对普通\(\zeta\)的每个充分大\(x\)，它给出一个基点宿主及三个辅助扭曲的控制，允许宿主随\(x\)变化。因此，该项目已有的基点覆盖与本轮的同窗共用性是两项不同的输入。未补上的估计是把同一算术比较传过两个权或两个尺度，并在差分中保留符号。若只给适用于全体\(X\)的二倍区间均方，则达到的是第\ref{sec:r2-bridge}节证明的普通RH等价条件。\href{https://drive.google.com/file/d/1zpgI81kSunAhwJ0QF9vqzE1EUxH2IV9s/view}{第40题R001-3、R001-7、R001-8及附录}
+
+式\eqref{eq:r2-square-target}现在把目标缩到同一二幂层内的整数对\(n^2,n(n+1)\)上。根据第40题R001的纸笔输入，每一层可选共同的辅助素数、初始域与上同调预算。固定初始参数后，酉群塔的秩仍依尺度而增。若要在这两座不同秩的塔之间构造对应，除了无穷处一个混合配对，还要控制整格像在各有限素位的相对指数。第\ref{sec:r2-variation}节的格例子使两端具有相同的实Gram和、许多素位上的同余和极小的无穷处算子差，剩余素位的相对对数指标却仍可取到\(\sqrt{x}\log x\)量级。它说明哪一项数据必须由真正的算术周期补上。第\ref{sec:r2-transfer}节则给出另一种检验，直接把每个频率连同其相位代入正弦乘子。
+
+在本轮研读前，第40题对话按「同一团队集中投入12个月，给出完整证明或反例」这个口径独立复评。它回看交接前掌握的信息，将主观估计定为\(0.5\%\)--\(2\%\)。读到第一轮的相邻差归约后仍给\(0.5\%\)--\(2\%\)。交接前并无同口径的既存预测，前一数字是回溯估计。它给的首次上调条件是，对某个固定\(0<\delta<1\)，在所有充分大的\(x\)上证明\(|D(x)|\ll(\log x)^{2-\delta}\)。若达到同样逐点的\(|D(x)|\ll\log x\)，它会大幅上调。最后的目标还要求小\(o\)。本报告获得了更精确的乘子、截断代价和例外集估计，均未给出前一个逐点里程碑。
+
+\subsection{按题号选用结论}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}XX@{}}
+\toprule
+原题号&能够使用的输入&还要从问题自身取得的估计\\
+\midrule
+1\quad 强哥德巴赫&Dirichlet GRH给出圆法主弧所用的算术级数素数计数&沿圆法，须对每个充分大偶数\(N\)使辅弧误差小于该\(N\)的正主项，再核验余下的小偶数。\\\addlinespace[1.5pt]
+30\enspace Hardy--\allowbreak Littlewood\mbox{第二猜想}&在宽\(\sqrt x\)的窗口上得到同点三角权恒等式，宽度放大为\(a\sqrt x\)时的误差界适用于\(1\le a\le\log x\)&原题要求对所有整数\(2\le h\le n\)证明\(\pi(n+h)-\pi(n)\le\pi(h)\)。一个含有超过\(\pi(h)\)个素数的实际区间即可证伪。\\\addlinespace[1.5pt]
+31\quad Shanks--Rényi&各剩余类的差共享一组显式公式，可以在同一\(\log x\)上检验多个差&需让给定排列的全部相邻差同时为正。原项目在模5四方竞赛中已有24种排名中19种针对原始\(\pi(x;5,a)\)的证书。\\\addlinespace[1.5pt]
+36\quad 正则素数&Iwasawa估计中的例外扭转及普通扭转可以分开核算&原证明对固定素数及其塔的估计，需要换成对变化素数\(p\)的控制，确保同一\(p\)没有不规则指标。\\\addlinespace[1.5pt]
+40\quad 深黎曼假设&式\eqref{eq:r2-triangle}、\eqref{eq:r2-sinc}及\eqref{eq:r2-var-width}给出三种可直接检验的表达&全部充分大的\(x\)上的低频相消，或能产生此相消的相邻实际周期估计。\\\addlinespace[1.5pt]
+60\quad Fujii&模4特征的GRH可用于平滑显式公式。项目已给出大平滑指数推翻普遍负发散的情形，以及临界指数\(\alpha_*\)&\(\alpha_*\)是否等于系数绝对值给出的根，取决于目标相位与实际零点纵坐标的所有有限整数关系是否相容。\\\addlinespace[1.5pt]
+64\quad 对数区间哥德巴赫数&普通RH给出平方对数长度的区间结论。第64题项目结合Dirichlet GRH及零点配对估计，对充分大\(x\)已得\(0.764(\log x)^2\)&沿反射筛降到\(C\log x\)，须对每个充分大的\(x\)找到一个奇素数\(p\)，使\((x-p,x-p+C\log x]\)也含奇素数。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+各题的原始表述、文献与项目记录链接见首轮按题号的讨论。\href{https://drive.google.com/file/d/1ZOk-YPCH9dSk1ngiDYWsGCveVvkfonFo/view}{第一轮完整研读报告}
+
+\subsection{本轮研究记录}
+\enlargethispage{1.5\baselineskip}
+
+项目为「黎曼假设证明研读」，轮号R002，来源为Codex对话《各种质数猜想 总指挥》。本次采用标准研究模式。证据整理、数学推导、反例与独立审查并行进行。实际研读于北京时间2026年11月23日19:21:18开始。全文及所需的交叉引用都收在此独立TeX源内，用XeLaTeX重复编译或用Tectonic即可生成PDF。
+
+一小时研读及复核时段于北京时间20:21:18结束，实际墙钟为60分钟。排版、云端回读校验及向各专题对话投递另计。本轮在同一Drive文件中保存完整独立TeX。编译得配套PDF。所引源文件通过固定Git对象哈希和行段核对，PDF中的文件定位、文内跳转及嵌入字体均另行检查。\href{https://drive.google.com/file/d/160Hslj_mdBb_Rhu7It9uPV72o4AFJZvx/view}{R002独立TeX归档}\quad\href{https://drive.google.com/file/d/1T3EqgORG-6WKd6zoCI08Bp6UyLGEpj9a/view}{项目最新进展}
+
+本轮对首轮作了三处实质性的细化。共用窗口的选择顺序能从具体构造追到最后的几何族。Hodge--Tate映射的标量损失可以一直追到\(\zeta_p-1\)并检验其统一尖锐性。相邻平滑与原始误差可以在同一个\(x\)比较。源码核查和有限矩阵验算分别附在相应命题旁。对四站线性规划与局部系数反例使用有限有理数及符号算例核对。一般断言的依据是第\ref{sec:r2-bridge}节及前文各节的数学证明。其余输入中，特别是任意高度的棱柱数据存在性及整体自守表示的构造，本轮继续调用所引定理。后续最能改变第40题判断的是跨秩对应给出可求和的相对整格指数，或从零点侧证明适用于每个\(x\)的相消。
+
+\end{document}

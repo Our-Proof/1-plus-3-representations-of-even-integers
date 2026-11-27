@@ -1,0 +1,45 @@
+cell 0 parameters: k=4 La=42.8328 Lb=43.261128  y=90251.672  z1=23.8299  b3=10.6440  lambda=1.208609  primes<y: 8741
+block3 (a=4): 3 5 7  block2 (a=0): 11 13 17 19 23  weighted block: 8732 primes in [29, 90247]
+uniform: A1=0.516498092  A1/lam=0.427349254  e1(B2)=0.346843434  eta=0.774192688  1-eta=0.225807312  Vlb=V(B3)=0.312500  Vlb*(1-eta)=0.070565
+
+N = 4000000000000000002 (4e18+2), log N = 42.832826; q|N among sieve primes: S3 has 2 of 3, S2 has 5 of 5, Q has 8732 of 8732
+  sampled primes: 100000 (41.77 random draws per prime; expected ~42.83)
+  mean X(N-p) = 0.13982 +- 0.00182 (1 s.e.; sd 0.574, min X -4.63)   true main density for this N = 0.14113   certificate lower bound Vlb(1-eta) = 0.07056   [mean - Dtrue = -0.72 s.e.]
+  fraction good(N-p) = 0.38733 ; fraction X>0 = 0.38733 ; Prop.1 violations 0 ; Prop.2 violations 0
+  fraction with Omega(N-p) <= 1,2,3,4,5 : 0.06266 0.26723 0.55666 0.79199 0.92255
+  Omega histogram (1..12): 6266 20457 28943 23533 13056 5347 1792 472 103 26 3 2 
+
+N = 4000000002231369730 (4e18+2231369730), log N = 42.832826; q|N among sieve primes: S3 has 2 of 3, S2 has 4 of 5, Q has 8729 of 8732
+  sampled primes: 100000 (41.86 random draws per prime; expected ~42.83)
+  mean X(N-p) = 0.14003 +- 0.00141 (1 s.e.; sd 0.447, min X -3.91)   true main density for this N = 0.13760   certificate lower bound Vlb(1-eta) = 0.07056   [mean - Dtrue = +1.72 s.e.]
+  fraction good(N-p) = 0.28926 ; fraction X>0 = 0.28926 ; Prop.1 violations 0 ; Prop.2 violations 0
+  fraction with Omega(N-p) <= 1,2,3,4,5 : 0.04833 0.21509 0.47428 0.71935 0.87474
+  Omega histogram (1..12): 4833 16676 25919 24507 15539 7685 3191 1084 388 122 36 14 
+
+N = 4611686018427387904 (2^62), log N = 42.975125; q|N among sieve primes: S3 has 3 of 3, S2 has 5 of 5, Q has 8732 of 8732
+  sampled primes: 100000 (41.98 random draws per prime; expected ~42.98)
+  mean X(N-p) = 0.07039 +- 0.00130 (1 s.e.; sd 0.413, min X -3.68)   true main density for this N = 0.07056   certificate lower bound Vlb(1-eta) = 0.07056   [mean - Dtrue = -0.13 s.e.]
+  fraction good(N-p) = 0.19395 ; fraction X>0 = 0.19395 ; Prop.1 violations 0 ; Prop.2 violations 0
+  fraction with Omega(N-p) <= 1,2,3,4,5 : 0.03199 0.15624 0.37607 0.61414 0.80213
+  Omega histogram (1..12): 3199 12425 21983 23807 18799 10933 5325 2227 862 297 87 35 
+
+N = 4919118260707931280 (8*47#), log N = 43.039661; q|N among sieve primes: S3 has 0 of 3, S2 has 0 of 5, Q has 8726 of 8732
+  sampled primes: 100000 (42.09 random draws per prime; expected ~43.04)
+  mean X(N-p) = 0.66809 +- 0.00115 (1 s.e.; sd 0.362, min X -1.95)   true main density for this N = 0.67029   certificate lower bound Vlb(1-eta) = 0.07056   [mean - Dtrue = -1.92 s.e.]
+  fraction good(N-p) = 0.94412 ; fraction X>0 = 0.94412 ; Prop.1 violations 0 ; Prop.2 violations 0
+  fraction with Omega(N-p) <= 1,2,3,4,5 : 0.17084 0.54946 0.85830 0.97525 0.99792
+  Omega histogram (1..12): 17084 37862 30884 11695 2267 201 7 0 0 0 0 0 
+
+N = 6000000000000000000 (6e18), log N = 43.238291; q|N among sieve primes: S3 has 1 of 3, S2 has 5 of 5, Q has 8732 of 8732
+  sampled primes: 100000 (42.22 random draws per prime; expected ~43.24)
+  mean X(N-p) = 0.18884 +- 0.00208 (1 s.e.; sd 0.657, min X -4.07)   true main density for this N = 0.18817   certificate lower bound Vlb(1-eta) = 0.07056   [mean - Dtrue = +0.32 s.e.]
+  fraction good(N-p) = 0.51656 ; fraction X>0 = 0.51656 ; Prop.1 violations 0 ; Prop.2 violations 0
+  fraction with Omega(N-p) <= 1,2,3,4,5 : 0.08222 0.33175 0.64125 0.85888 0.95764
+  Omega histogram (1..12): 8222 24953 30950 21763 9876 3337 749 127 20 3 0 0 
+
+N = 5999999999999999998 (6e18-2), log N = 43.238291; q|N among sieve primes: S3 has 3 of 3, S2 has 5 of 5, Q has 8731 of 8732
+  sampled primes: 100000 (42.09 random draws per prime; expected ~43.24)
+  mean X(N-p) = 0.07350 +- 0.00129 (1 s.e.; sd 0.409, min X -3.90)   true main density for this N = 0.07337   certificate lower bound Vlb(1-eta) = 0.07056   [mean - Dtrue = +0.10 s.e.]
+  fraction good(N-p) = 0.19324 ; fraction X>0 = 0.19324 ; Prop.1 violations 0 ; Prop.2 violations 0
+  fraction with Omega(N-p) <= 1,2,3,4,5 : 0.03179 0.15533 0.37628 0.61875 0.80490
+  Omega histogram (1..12): 3179 12354 22095 24247 18615 10768 5261 2211 816 313 103 24 

@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+% Standalone UTF-8 source. Build with XeLaTeX twice, or Tectonic.
+\documentclass[UTF8,11pt,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=24mm,headheight=16pt,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{184A66}
+\hypersetup{linkcolor=ink,urlcolor=ink,pdftitle={黎曼假设证明研读·第三轮},pdflang={zh-CN}}
+\newcommand{\src}[3]{\href{https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/#1\##2}{#3}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setcounter{secnumdepth}{1}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 黎曼假设证明研读·第三轮}
+\fancyhead[R]{\small 2026年11月23日}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.2pt}
+\ctexset{section={format=\Large\bfseries\raggedright},subsection={format=\large\bfseries\raggedright}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ink} 研究记录 R003\quad 2026年11月23日}
+\par\noindent{\huge\bfseries 怎样从许多局部周期读出一个零点\par}
+\vspace{3pt}
+\noindent{\large 黎曼假设证明研读·第三轮}
+\section{同一条证明里的三个选择}
+Alpöge的论证同时处理Dirichlet $L$函数。给定一个本原特征$\psi$，目标是排除$L(s,\psi)$在临界条带右半部的零点。源码最后几行调用已经汇集好的结果。要看出方法的力量，须追到此前的三个选择：局部Hodge权应放在哪些位置，许多局部整除量怎样在同一目标格上兑现，以及该保留哪一组特征。这里沿着后两步回看第一步。\src{Main.lean}{L1-L12}{固定版本的最终陈述}；\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf}{Robin Zhang的导读，第2--6节}。
+
+在有限素数$p$处，局部周期计算给出随奇数$\nu$变化的正部和，基本项形如$\log p\,(A/p^\nu-w_\nu)_+$。这里$A$是微分阶的尺度，$w_\nu$由沿Frobenius轨道遇到的Hodge权给出。大的$w_\nu$会削弱整除量。证明安排一个集合$T_2$放置厚权，使长轨道的一小段最多遇到两次。另一个集合$T$负责选择周期列并控制特征的系数。两种集合分别进入局部界和最终平均。
+
+不同素数处的强整除可以落在不同列。把某列在一个素数处的下界与另一列在另一素数处的下界相乘，会把两个周期误当成一个。原证明把周期实现为通往同一个整格的映射，先控制映射的高度，再比较源格与目标格的斜率。此时真正需要的是，经过筛选，像仍覆盖目标格的足够多方向。两条二阶矩估计正好能回答这一问。
+
+最后的几何不等式只有一个方向。若几个$L$函数在同一点都有零点，组合的留数含有它们带权的重数和。选取正的实系数，就能让这些重数相加。原证明给每个非平凡幂留下同样多的系数。本轮算出这种均衡安排在原抽样区间内的最优性，也给出只保留一对特征的可检验替代品。
+
+\smallskip
+\noindent\textbf{本轮的数学增量。}第2节给出轨道占点限制的必要性和素数幂损失的逐项公式。第3节求解选择特征权重的有限极值问题。第4--6节从原有两个矩条件推出更细的余维界，再利用同一份Harder--Narasimhan斜率表去掉原斜率下界中的对数损失。两个尺度上的反例和一个取等模型给出这些推导的适用边界。文中链接指向原证明使用的条件与步骤。
+
+\newpage
+\section{为什么须排除三点间的一切小整数比}
+把循环群写成$\mathbb Z/n\mathbb Z$。在源码选取的整数代表中，每个厚位置$s$满足$4Ls<n$。对于任意三个不同厚位置，构造排除
+\[
+ j(s_2-s_1)=i(s_3-s_1),\qquad 0<i<j\le L.
+\]
+这是把Behrend同球面选点用在多个比例上的原因。若轨道的三个不同时间$a,a+i,a+j$均遇到厚位置，消去公差得到这个等式模$n$成立。短支撑保证两边的差绝对值小于$n$，模等式便成为整数等式。当方向的阶大于$L$，窗中三个时间确实对应三个不同点。底层Spacing引理的闭窗口取$L+1$个时刻；循环字中只取$L$个时刻同样适用。阶至多$4L$时，一整圈至多遇到一个\emph{不同位置}。\src{Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickOrbit.lean}{L21-L135}{长窗与短轨的两段证明}。
+
+\textbf{三项等差自由还不够。}取$n=256,L=7$及$S=\{1,3,7\}$。三点均满足短支撑，且三个数中任取两数之和均不等于剩余一数的两倍，模256也一样。步长1的轨道却在三个奇数时刻$1,3,7$依次击中。消去公差得到$3(3-1)=7-1$。这正是普通三项等差自由会漏掉的比例。反过来，只要$S$有两个不同点$s,t$，方向$t-s$的阶至少为$n/|t-s|>4L$，从$s$出发头两步就能遇到两点。故在同时控制所有长阶方向的要求下，统一上限2已经最小。
+
+\textbf{两次命中究竟损失多少。}对一个顶行，先比较理想核与带权核。对素数$p$及$A>0$，逐项恒等式给出
+\[
+ \frac{Ap}{p^2-1}-\sum_{\nu\ge1,\ \nu\ {\rm odd}}(A/p^\nu-w_\nu)_+
+ =\sum_{\nu\ge1,\ \nu\ {\rm odd}}\min(w_\nu,A/p^\nu).
+\]
+取整数$1\le J\le L$。若前$J$步中最多两处厚权，厚权至多$B$、薄权至多$b_0$，令$j_+$为大于$J$的首个奇数，则上式右端至多
+\[
+ 2B+\lceil J/2\rceil b_0+\frac{A p^{-j_+}}{1-p^{-2}} .
+\]
+前段对命中按次计费，末段用几何级数结清。短阶轨道可能反复回到唯一厚位置，重复经过须重复计入。这是一个顶行的比较式；完整周期还含其他行、分母及截断误差。
+
+\textbf{厚集能有多大。}在$n>4L$时对步长1的所有起点累加，每一点被$L+1$个窗覆盖，故$(L+1)|S|\le2n$。原构造则保证
+\[
+ |S|\ \ge\ (n/L)\exp[-C\sqrt{\log n\,\log(2L)}].
+\]
+若$n$随$x$作正固定幂增长，想保住$|S|/n=x^{-o(1)}$，则$L=x^{o(1)}$既足以使用这个构造，也由窗口计数所要求。证明选用的对数长度落在此范围内。\src{Formalism/BehrendSets/StatementE.lean}{L30-L58}{带比例限制的存在定理与闭窗口}。
+
+\newpage
+\section{为什么给每个非平凡幂同样的系数}
+取$r=\operatorname{ord}(\psi)\ge2$。在阶为$r$的循环商群上，记各陪集所占份额为$p_j$，总和为1，并以$\widehat p(k)=\sum_j p_j e^{-2\pi i jk/r}$记其Fourier系数。源码在核上取纳入率$\delta$，其他陪集上取$3\delta/4$。等规模陪集的归一化期望份额便正比于$(4,3,\ldots,3)$。一次实际选点还会有计数误差，源码另行控制。\src{Development/AutomorphicArithmetic/ThickFrames/topsGroup.lean}{L65-L110}{原抽样与误差条件}；\src{Development/AutomorphicArithmetic/PrimitiveCosets/TopsSum.lean}{L75-L103}{份额如何变成特征和}。
+
+\textbf{所有幂的共同权重可以有多大？}设各$p_j>0$，且$\max p_j/\min p_j\le R$，其中$R\ge1$。Fourier反演给出
+\[
+ \sum_{k=1}^{r-1}\Re\widehat p(k)=r p_0-1,\qquad
+ p_0\le\frac{R}{R+r-1}.
+\]
+第一式来自在原点对全部字符求和，第二式只用$p_j\ge p_0/R$。因此
+\[
+ \max_p\min_{1\le k<r}\Re\widehat p(k)=\frac{R-1}{R+r-1}.
+\]
+右端是前式中$r-1$项平均值的上界。取权$(R,1,\ldots,1)$归一化，每个非平凡系数都达到这个上界。取等迫使全部$j\ne0$满足$p_j=p_0/R$，所以在指定原点的约定下最优分布唯一。代入$R=4/3$，得到原证明的$1/(3r+1)$。
+
+\textbf{只识别一个共轭对。}取$r=6$，令下列数字逐行除以其总和。
+\begin{center}
+\begin{tabular}{lrrrrrrl}
+\toprule
+设计 & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & 非平凡系数\\
+\midrule
+源码期望比例 &4&3&3&3&3&3& 全部$1/19$\\
+只留共轭对 &16&15&13&12&13&15& $k=\pm1$处$1/14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第二行分子为$14+2\cos(2\pi j/6)$，余下三个非平凡系数严格为零。两行的最大最小比均为$4/3$。进一步，若只许$\pm1$有相同实系数$a\ge0$，反演强制$p_j=(1+2a\cos(2\pi j/6))/6$，端点比给出$a\le1/14$。第二行也恰好取到自己问题的最优值。
+
+原有坏轨道概率引理允许每个位置使用$[3\delta/4,\delta]$中的不同概率。把表中第二行按最大值缩放至$\delta$，可进入这一步和有限选择引理，抽出的实际份额会近似理想份额。完整几何论证随后调用写有原份额的特征比较式，还要吸收辅助二次扭曲与几何误差。更换有限分布后的端到端算术估计仍待建立。\src{Development/AutomorphicArithmetic/ThickFrames/NotGoodLe.lean}{L84-L96}{坏轨道引理的实际概率范围}；\src{Development/AutomorphicArithmetic/ThickFrames/select.lean}{L70-L78}{从期望到同一个子集}；\src{Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean}{L50-L70}{固定几何比较的调用点}。
+
+\newpage
+\section{删去部分周期列后，还能覆盖多少方向}
+设$B_i:V_i\to W$是有限维复内积空间间的线性映射，权$c_i>0$，总源维数$D=\sum_i\dim V_i>0$，目标维数$d=\dim W>0$。两个矩所见的算子为
+\[
+ K=\bigoplus_i c_i B_i^*B_i,\qquad Q=\sum_i c_i B_i B_i^* .
+\]
+它们迹相等。假设$\|K-I\|_{\mathrm{HS}}^2\le eD$，$0\le e<1$，且$d\,\tr(Q^2)\le(1+\eta)(\tr Q)^2$，$\eta\ge0$。源码在这里用$e\le1/4$。每个$V_i$保留一个子空间，总共删去$qD$维。记所有保留像之和的余维为$zd$。以下估计同时区分删去的维数和删去的能量。\src{Formalism/HarderNarasimhan/StatementFrameF.lean}{L11-L24}{原始两个矩与余维结论}。
+
+\textbf{从源中最多删掉多少迹。}令$E$为源上投到被删部分的分块正交投影，$m=\tr K/D$。由假设$m>0$。将$K-I$分解为无迹部分和标量部分，得到
+\[
+ D^{-1}\|K-mI\|_{\mathrm{HS}}^2\le e-(m-1)^2 .
+\]
+又有$D^{-1}\|E-qI\|_{\mathrm{HS}}^2=q(1-q)$。对两个无迹部分用Cauchy--Schwarz，便有
+\[
+ \frac{\tr(EK)}{\tr K}\le q+
+ \sqrt{q(1-q)}\,\frac{\sqrt{e-(m-1)^2}}{m}
+ \le q+\sqrt{\frac{e}{1-e}\,q(1-q)}.
+\]
+最后一步平方后化为$(m-(1-e))^2\ge0$。记这条上界与1的较小值为$t$。特别地，删去维数为零时，源矩误差无论多大，都不会造成任何迹损失。
+
+\textbf{从靶上消失的方向必须付出多少迹。}令$P$为投到保留像之和的正交补的投影。由于$PB_i$在保留子空间上为零，逐个取平方范数得$\tr(PQ)\le\tr(EK)$。另一方面，对$P-zI$及$Q-(\tr Q/d)I$用同样的无迹估计，有
+\[
+ z-\sqrt{\eta z(1-z)}\ \le\ \frac{\tr(PQ)}{\tr Q}\ \le\ t .
+\]
+若$z>t$，移项平方，解所得二次不等式；若$z\le t$，同一上界自动成立。两种情形一起给出
+\[
+ \boxed{\displaystyle z\le
+ \frac{2t+\eta+\sqrt{\eta^2+4\eta t(1-t)}}{2(1+\eta)}.}
+\]
+例如完全没有删列时有$z\le\eta/(1+\eta)$。靶的迹比恰为1时有$z\le t$。对任意$\eta$还有简便式$z\le2t+\eta$，由$\sqrt{\eta z}\le(\eta+z)/2$即得。下一节将用它把余维沿着全部斜率阈值积分。
+
+\newpage
+\section{一个取等的矩阵，以及斜率端省下的损失}
+令$W=\mathbb C^4$。八个一维源分别映到标准基方向：前两个依次映到$e_1,e_2$，各带权$10/7$；接下来的六个分别映到$e_3,e_4$，每个方向三次，各带权$5/7$。映射把单位向量送到相应单位向量。删去头两列。源矩和靶矩可以直接对角化，
+\[
+ \frac{\|K-I\|_{\rm HS}^2}{8}=\frac{2\cdot9+6\cdot4}{8\cdot49}=\frac3{28},
+ \qquad Q=\tfrac17\operatorname{diag}(10,10,15,15).
+\]
+于是$q=1/4,\ m=25/28,\ \eta=1/25,\ t=2/5$。真实余维比例是$1/2$。上页方框右侧也等于$1/2$。原证明的便用界$\eta+4q+4\sqrt e$在此例大于1。这说明在原始矩条件下，同时在源和靶上作中心化有时能把无信息的界变成精确答案。
+
+\textbf{把改进带回斜率。}假设调整后的源斜率平均至少为$s$，每个至多$s+u$，$u>0$。低于$s-\tau$的比例$q$至多为$v=u/(u+\tau)$。在$0\le v\le1-e$上，$v+\sqrt{e v(1-v)/(1-e)}$单调增加，之后截为1。单调性可由凹性和其在$1-e$的左导数为正验证，$e=0$时直接成立。因此在上页的$t$中可用$v$代$q$。源斜率过滤的保留像落入相应靶过滤，故低靶斜率的个数也获得同一个余维上界。\src{Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean}{L210-L227}{源斜率阈值}；\src{Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean}{L292-L314}{保留像与目标计数}。
+
+设$H\ge0$满足靶斜率最低为$s-H$或更高，先在完整目标空间上计数。逐斜率使用$(s-\lambda)_+=\int_0^H{\bf1}_{\lambda<s-\tau}\,d\tau$。把$z\le2t+\eta$代入，所得平均短缺上界为
+\[
+ 2u\log(1+H/u)
+ +4\sqrt{\frac e{1-e}}\bigl(\sqrt{uH}-u\arctan\sqrt{H/u}\bigr)+\eta H .
+\]
+其中$\int_0^H\sqrt{v(1-v)}\,d\tau=2\sqrt{uH}-2u\arctan\sqrt{H/u}$。当$\eta=0$时由$z\le t$，前两项的系数均可减半。$u=0$时所有源斜率均为$s$，用右极限即可。若实际靶只占扩充靶维数的至少$1-\delta_{\rm geom}>0$，满射投影不会增加绝对余维，上界随之除以$1-\delta_{\rm geom}$。\src{Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean}{L343-L382}{原证明对余维作层积分}。
+
+取$u=1,H=100,e=1/16,\eta=0$，不作维数压缩。原斜率损失式为$4\log101+100\approx118.46$，本式为$\log101+(2/\sqrt{15})(10-\arctan10)\approx9.02$。这些是定理允许的一组比较参数。到这里仍在逐个阈值代入最坏比例。回到Lean中定义过滤的那几行，还能把损失算到$2.58$。
+
+\newpage
+\section{保留同一份斜率表，可以把对数损失全部去掉}
+文献补记（11月23日）。署名twinheterodox的11月21日公开稿在命题2.1中已把同一份源斜率表的平均截断短缺控制为$uH/(H+u)$，从原有线性余维界中消去了对数。本节进一步把积分中心抬到$s+u$，并同时使用源、靶中心化矩，得到下方的完整界与取等模型。该稿定理3.1还处理给定选列分布的Fourier比较，几何上界列为输入。\href{https://hexagonmath.org/pdf/2611.00828v1\#page=3}{twinheterodox，命题2.1与定理3.1}。
+原证明在每个阈值$\tau$重选子空间，却一直使用同一份源斜率表。其条目为$2\lambda_{ij}+c_K-h_i$，其中$\lambda_{ij}$是源格的斜率，$c_K$是固定归一化常数，$h_i$是第$i$个映射的高度上界。在这张按秩计重的表中均匀抽取一项，记作$X$。源码给出$\mathbb E X\ge s$及$X\le s+u$。实化使每个数域秩都乘上$[K:\mathbb Q]$，在计数比例里正好消去。靶端以相同归一化取一项$Y$，有$Y\ge s-H$，且$\mathbb E Y$就是实际目标格的平均斜率。\src{Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean}{L208-L277}{真实秩计数、源表平均与最大值}。
+
+\textbf{将积分的起点抬到源表上端。}设$H+u>0$，令$a$在$[0,H+u]$上均匀变化。在阈值$s+u-a$删去较低的源方向，其真实比例为$q(a)=\Pr(X<s+u-a)$。每个源方向被删去的阈值区间长度正是$\min(H+u,s+u-X)$，故
+\[
+ \overline q=\frac{\mathbb E\min(H+u,s+u-X)}{H+u}\le \frac{u}{H+u}.
+\]
+横线表示对$a$取平均。原记号的阈值参数为$a-u$，开头一段可以为负。源码中保留像落入相应靶过滤的包含关系对\emph{每个实参数}成立。使用$\tau\ge0$的是后来代入$u/(u+\tau)$的点态上界。\src{Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean}{L277-L327}{任意实阈值的包含关系及原上包络}。
+
+\textbf{只在最后一步取最坏值。}以$z(a)$表示扩充靶上保留像的余维比例，$w(a)$表示源删去的迹份额。第4节的两条估计对每个$a$成立。因$v\mapsto\sqrt{v(1-v)}$在$[0,1]$上凹，分别对两端取平均得
+\[
+ \bar z-\sqrt{\eta\,\bar z(1-\bar z)}
+ \ \le\ \bar w\ \le\ \bar q+\sqrt{e\,\bar q(1-\bar q)/(1-e)} .
+\]
+全部投影仅在有限多个斜率处跳变。记第4节的截断源迹上界为$t_e(q)$，方框中的靶余维上界为$F_\eta(t)$。两者均单调：前者在到达1后封顶，后者是满足$z-\sqrt{\eta z(1-z)}\le t$的最大$z$。实际靶的低斜率比例受扩充靶余维除以$1-\delta_{\rm geom}$控制。利用$Y\ge s-H$积分，有
+\[
+ \boxed{\displaystyle
+ s-\mathbb E Y\le (H+u)\min\left\{1,\,
+ \frac{F_\eta\bigl(t_e(u/(H+u))\bigr)}{1-\delta_{\rm geom}}\right\}-u .}
+\]
+确切地说，$s+u-\mathbb E Y\le\mathbb E(s+u-Y)_+$，而右端等于整个阈值区间上实际靶低斜率比例的积分。$H+u=0$时由$Y\ge s$直接结束。
+
+在$\eta=\delta_{\rm geom}=0$时，上界简化为$\sqrt{e uH/(1-e)}$；若$e$也为零，便得$\mathbb E Y\ge s$。上一页的参数给出$10/\sqrt{15}\approx2.58$。两项改进的来源不同：中心化的迹估计控制删去方向携带的能量，保留真实斜率表则使同一个源方向只能按自己的短缺长度计费一次。
+
+\newpage
+\section{这些结构能带给下游问题什么}
+给定一个待研究的素数误差，首先可以写出它所需的特征组合。若它恰是某一对共轭特征的实部，第3节表明，抽样阶段有办法压低其他非平凡幂的系数。在阶6例子里，留下的信号从$1/19$增至$1/14$。所有实概率都满足$\widehat p(-k)=\overline{\widehat p(k)}$且$\widehat p(0)=1$。因此单次对称抽样天然保留主项并成对保留特征。只有两条上界时直接相减，不能从中推出差的上界。这条方向限制一直传到最后的Mellin论证。
+
+这个六类例子还能区分两种移植途径。把原分布的平移按概率$\nu$相加，每个非平凡Fourier系数都会乘以$\widehat\nu(k)$。若要求消去$\pm1$以外的非平凡方向，则$\nu$也只能有$0,\pm1$三个方向。由$\nu(3)\ge0$得$\Re\widehat\nu(1)\le1/2$，所以保留的实系数至多$1/38$。取$\nu(j)=(1+\cos(2\pi j/6))/6$达到等号。要得到$1/14$，必须改动几何比较之前的列选择。另一个限制来自固定切片$((1,0),t)$：给定循环群特征，四个二次方向在切片上的系数绝对值相同。仅改变$t$的抽样率无法压掉其余三个；原证明另选辅助素数来控制它们。\src{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean}{L16-L59}{固定切片}；\src{Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean}{L19-L28}{三个辅助扭曲}。
+
+第6节的积分也有取等模型。沿用八列例子，给被删的两条源方向赋斜率$s-3$，其余六条赋$s+1$；靶中前两个坐标也赋$s-3$，其余两个赋$s+1$。源平均为$s$，靶平均为$s-1$，保留像在每个阈值均落入相应靶过滤。取$H=3,u=1$，方框正好给出损失$4(1/2)-1=1$。这是满足矩条件及过滤包含关系的例子。将改进用于真实算术周期，还要核对参数表中的其余误差。原构造在归一化后另有随层数$m$和$x/m$增长的损失，仅这两项已有$m+x/m\ge2\sqrt{x}$。\href{https://www.ihes.fr/~rzhang/files/GRH\%20note.pdf\#page=68}{Zhang，第6节参数平衡}。
+
+无投影、靶矩完全均匀的简式也能取等。将上一模型的靶改为五维，仍让前两列各占一个坐标，后六列则在其余三个坐标上各放两列。此时$Q=(10/7)I_5$，$\eta=0$。令$s=0$，源的两种斜率仍为$-3,1$，靶中两个方向斜率$-3$、三个方向斜率1。真实平均短缺为$3/5$，恰等于$\sqrt{(3/28)\cdot1\cdot3/(25/28)}$。
+
+以第40题深黎曼假设为例，临界线上的截断Euler乘积收敛需要控制截断长度变化时的误差。正权检测器通过零点重数读出右半条带内是否存在极点。即使把目标特征的系数从$1/19$增至$1/14$，所读出的仍是同种留数。要从这种构造推进第40题，需要在相应截断尺度上得到可求和的振荡控制，或者直接证明归一化对数乘积的Cauchy性。
+
+\newpage
+\section*{局部补算：两种集合可以怎样分别失败}
+第2节的算术斜坡使用厚、薄位置的权。回到微分公式本身，顶站$s$的Young图第一行长为$A$，另有由沿途各站Young图给出的行容量。把第$\nu$步的行容量记为$b_\nu$，把从$s$再次到达某顶站的最小正奇数步数记为$d$，若没有则取$d=\infty$。在$\nu<d$时，源码使用$(A/p^\nu-b_\nu)_+$；在$\nu=d$时该项为零；在$\nu>d$时又改回$A/p^\nu$。因此顶行的真实贡献满足
+\[
+ \frac{Ap}{p^2-1}-\operatorname{topTerm}(s)
+ =\sum_{\substack{\nu<d\\\nu\ \mathrm{odd}}}\min(b_\nu,A/p^\nu)
+ +\begin{cases}A/p^d,&d<\infty,\\0,&d=\infty.\end{cases}
+\]
+特别地，紧接着遇到另一顶站时$d=1$，整行只剩理想值的$1/p^2$，不论沿途行容量多小。选厚位置的$T_2$可以限制第一项的厚槽数量。选列的$T$还必须让太近的顶站在加权总数中足够少。这解释了为什么原证明要同时保有两种集合的轨道性质。\src{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L153-L176}{顶站与行容量的三段定义}；\src{Formalism/SharpRestriction/Divisibility/ProductZerothFirstParts.lean}{L203-L223}{合入完整局部赋值下界}。
+
+第2节的三点反例也能给出实际数字。在算术斜坡中取$p=5,\ A=5^9$，薄权取1，厚权取25。全薄时，四个非零奇数项依次为390624、15624、624、24，总计406896。使第1、3步变厚后剩406848，再使第7步变厚便只剩406824。多遇到一次厚位置所丢的24在最后一项恰好吃掉了整个斜坡。
+
+这项失败在稠密的例子中同样存在。令$n$随$x$作固定正幂增长，$L\asymp\log x$。在$[0,\lfloor n/(128L)\rfloor]$内选普通无三项等差集$Y$，大小至少为常数倍的$(n/L)\exp(-C\sqrt{\log n})$；第2节的存在定理取固定比例参数2即可。令
+\[
+ S=\{16y+r:y\in Y,\quad r\in\{1,3,7\}\}.
+\]
+若$S$中三数构成等差，模16可知$r_1+r_3-2r_2$是绝对值至多12的16的倍数，只能为零。这迫使三个$r$相等，继而三个$y$也相等。对充分大的$n$，每个$s\in S$都满足$4Ls<n$。这个集合有$n x^{-o(1)}$个点，每个$16y$出发的长轨道却都有三次奇数步命中。因而再加上短支撑和所需密度，也无法用普通无三项等差条件代替有界比三点条件。
+
+\subsection*{English research record}
+Reading selected Lean proof bodies at commit \texttt{40e56ba}, we derive a bounded-contrast Fourier extremum, a two-moment rank bound and a sharper slope-transfer inequality. All thresholds cut the same source slope list. Integrating that list first removes the logarithmic loss. An eight-column filtered example attains the new bound. The six-class filter still needs a geometric comparison theorem. The displayed refinements have paper proofs and have not been checked in Lean.
+
+\noindent\small 本轮由当前质数猜想综合研读对话接续，实质研读与初次成稿核验为北京时间2026年11月23日22:30--22:51，约21分钟墙钟。四人分工覆盖源码取证、推导、反例、独立复核与综合，时间不按人数累加。R001给出证明主线，R002详解周期和尺度。\href{https://drive.google.com/file/d/1ZOk-YPCH9dSk1ngiDYWsGCveVvkfonFo/view}{第一轮记录}；\href{https://drive.google.com/file/d/160Hslj_mdBb_Rhu7It9uPV72o4AFJZvx/view}{第二轮记录}。
+\end{document}

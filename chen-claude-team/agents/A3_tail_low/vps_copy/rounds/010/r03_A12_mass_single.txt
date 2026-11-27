@@ -1,0 +1,5 @@
+new box population 161901442695532 162154746049756
+wheel (3, 5, 7, 11) D29 deficiency upper 13037906675
+wheel (3, 5, 7, 13) D29 deficiency upper 14141118276
+wheel (3, 5, 11, 13) D29 deficiency upper 17161572450
+best (3, 5, 7, 11) deficiency upper 13037906675 relative 0.0022548371454016365 primitive P2 numerator cost upper 12482362085

@@ -1,0 +1,22 @@
+integral assignments, max queries per target 74880 5
+chosen uniform ranks, complementary-prime upper radius
+1 210173
+2 240203
+3 270223
+5 330313
+10 585517
+20 945941
+30 1306289
+40 1681619
+50 2132113
+60 2507473
+80 3393373
+100 4669627
+length, guaranteed hits from low-rank rows, rank/radius 1000000 40 8 420397
+length, guaranteed hits from low-rank rows, rank/radius 2000000 189 27 1186147
+length, guaranteed hits from low-rank rows, rank/radius 5000000 1311 57 2357297
+length, guaranteed hits from low-rank rows, rank/radius 10000000 4704 98 4489477
+length, guaranteed hits from low-rank rows, rank/radius 100000000 149186 194 11981941
+length, guaranteed hits from low-rank rows, rank/radius 1000000000 1676354 194 11981941
+length, guaranteed hits from low-rank rows, rank/radius 1000000000000 1696792288 194 11981941
+shortest width with a one-test hit by this construction 324505

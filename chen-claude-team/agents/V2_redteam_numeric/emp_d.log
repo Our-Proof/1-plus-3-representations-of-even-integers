@@ -1,0 +1,14 @@
+  x=286         pi(x)=61        sum1/p=2.009442439216097  (S-loglog x-B)*2log^2x = +0.974407   pi(x)/[(x/log x)(1+1.5/log x)] = 0.953480
+  x=1000        pi(x)=168       sum1/p=2.198080127175088  (S-loglog x-B)*2log^2x = +0.375837   pi(x)/[(x/log x)(1+1.5/log x)] = 0.953461
+  x=10000       pi(x)=1229      sum1/p=2.483059947233561  (S-loglog x-B)*2log^2x = +0.209688   pi(x)/[(x/log x)(1+1.5/log x)] = 0.973419
+  x=100000      pi(x)=9592      sum1/p=2.705272179047264  (S-loglog x-B)*2log^2x = +0.080750   pi(x)/[(x/log x)(1+1.5/log x)] = 0.977025
+  x=1000000     pi(x)=78498     sum1/p=2.887328099567673  (S-loglog x-B)*2log^2x = +0.014877   pi(x)/[(x/log x)(1+1.5/log x)] = 0.978275
+  x=10000000    pi(x)=664579    sum1/p=3.041449381279711  (S-loglog x-B)*2log^2x = +0.004975   pi(x)/[(x/log x)(1+1.5/log x)] = 0.979975
+  x=100000000   pi(x)=5761455   sum1/p=3.174975229920525  (S-loglog x-B)*2log^2x = +0.002735   pi(x)/[(x/log x)(1+1.5/log x)] = 0.981385
+  x=1000000000  pi(x)=50847534  sum1/p=3.292755718798970  (S-loglog x-B)*2log^2x = +0.001274   pi(x)/[(x/log x)(1+1.5/log x)] = 0.982604
+primes <= 1e9: 50847534 (expected 50847534)
+(RS-a) upper, x in [286,1e9] at every prime: max (S(p)-loglog p-B)/(1/(2log^2 p)) = 0.927702 at p=293 ; min absolute slack = 1.120e-03 ; violations with p>=286: 0 ; largest prime where the upper bound FAILS: 283
+(RS-a) lower, x->p^- for every prime 286<=p<=1e9: max (loglog p+B-S(p^-))/(1/(2log^2 p)) = -0.000369 at p=905055691 ; min absolute slack = 1.166e-03 ; violations (all p>=3): 0 (last at 0)
+(RS-b) pi(p) / [(p/log p)(1+1.5/log p)] : max over primes 286<=p<=1e9 = 0.982609 at p=998985413 ; violations (all primes): 0 (last at 0)
+time 8.5s
+exit=0

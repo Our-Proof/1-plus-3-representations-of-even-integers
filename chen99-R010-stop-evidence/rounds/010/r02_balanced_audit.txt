@@ -1,0 +1,6 @@
+Euler B10 cap / C10 cap 2082248327/500000 48922067331/250000
+D10 strict upper 4207991111/1000000
+delta / certified strict decimal / simpler fraction 1/20 6441/125000 1/20
+delta / certified strict decimal / simpler fraction 1/10 8957/200000 1/23
+delta / certified strict decimal / simpler fraction 1/5 6323/200000 1/32
+delta / certified strict decimal / simpler fraction 1/4 25219/1000000 1/40

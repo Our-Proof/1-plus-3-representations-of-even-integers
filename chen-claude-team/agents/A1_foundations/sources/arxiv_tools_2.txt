@@ -1,0 +1,42 @@
+===== Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis
+ID: ['http://arxiv.org/abs/2003.01925v4'] | published ['2020-03-04T07:46:22Z'] | updated ['2022-02-07T14:26:07Z']
+TITLE: ['Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis']
+AUTHORS: ['Anne-Maria Ernvall-Hytönen', 'Neea Palojärvi']
+JREF: [] DOI: [] COMMENT: []
+ABS: ['We prove an explicit error term for the $ψ(x,χ)$ function assuming the Generalized Riemann Hypothesis. Using this estimate, we prove a conditional explicit bound for the number of primes in arithmetic progressions.']
+--
+===== explicit Chebotarev density theorem under GRH
+===== Explicit short intervals for primes in arithmetic progressions on GRH
+ID: ['http://arxiv.org/abs/1606.08616v2'] | published ['2016-06-28T08:55:58Z'] | updated ['2019-01-14T08:47:43Z']
+TITLE: ['Explicit Short Intervals for Primes in Arithmetic Progressions on GRH']
+AUTHORS: ['Adrian W. Dudek', 'Loïc Grenié', 'Giuseppe Molteni']
+JREF: ['International Journal of Number Theory, 2019'] DOI: ['10.1142/S1793042119500441'] COMMENT: ['A misprint in a formula has been corrected; all constants appearing in the conclusions have improved considerably']
+ABS: ["We prove explicit versions of Cramér's theorem for primes in arithmetic progressions, on the assumption of the generalized Riemann hypothesis."]
+--
+===== Primes in explicit short intervals on RH
+ID: ['http://arxiv.org/abs/1503.05403v2'] | published ['2015-02-24T20:28:53Z'] | updated ['2015-10-02T20:03:21Z']
+TITLE: ['Primes in explicit short intervals on RH']
+AUTHORS: ['Adrian Dudek', 'Loïc Grenié', 'Giuseppe Molteni']
+JREF: [] DOI: ['10.1142/S1793042116500858'] COMMENT: ['Corrected Corollary 4.1. Minor changes to the bibliography. To appear in Int. J. Number Theory']
+ABS: ['On the assumption of the Riemann hypothesis, we give explicit upper bounds on the difference between consecutive prime numbers.']
+--
+===== On Goldbach numbers in short intervals
+ID: ['http://arxiv.org/abs/2512.23534v1'] | published ['2025-12-29T15:18:11Z'] | updated ['2025-12-29T15:18:11Z']
+TITLE: ['On Goldbach numbers in short intervals']
+AUTHORS: ['Andrés Chirre', 'Markus Valås Hagen']
+JREF: [] DOI: [] COMMENT: []
+ABS: ['Assuming the Riemann Hypothesis, we prove that for all $x\\geq 2$, there exists at least one even integer within the interval $(x, x+123\\log^2x]$, that can be expressed as the sum of two primes. This result is an improvement over the recent work of Cully-Hugill and Dudek, who obtained the constant $9696$ instead of $123$.']
+--
+ID: ['http://arxiv.org/abs/1910.05187v2'] | published ['2019-10-11T13:44:16Z'] | updated ['2022-04-20T11:26:13Z']
+TITLE: ['Goldbach Numbers in Short Intervals -- A Nonnegative Model Approach']
+AUTHORS: ['Lasse Grimmelt']
+JREF: [] DOI: [] COMMENT: ['15 pages, updated version fixes typos. To appear in Ann Scuola Norm-Sci']
+ABS: ["We decrease the length of the shortest interval for which almost all even integers in it are the sum of two primes. This is achieved by applying a version of the Circle Method that uses two minorants together with a nonnegative model for one of them. Compared to Harman's previous strongest result of this type, we in this way do not need any vector sieve type inequality and so require neither additional majorants nor strong density requirements for the minorants."]
+--
+===== explicit mean-value estimate for the PNT in intervals
+ID: ['http://arxiv.org/abs/2206.00433v2'] | published ['2022-05-25T00:46:28Z'] | updated ['2023-08-21T02:20:33Z']
+TITLE: ['An explicit mean-value estimate for the PNT in intervals']
+AUTHORS: ['Michaela Cully-Hugill', 'Adrian W. Dudek']
+JREF: [] DOI: [] COMMENT: ['Accepted for publication in the Journal of the Australian Mathematical Society']
+ABS: ["This paper gives an explicit version of Selberg's 1943 mean-value estimate for the prime number theorem in intervals under the Riemann hypothesis. Two applications are given: for primes in short intervals, and Goldbach numbers (sums of two primes) in short intervals. Under the Riemann hypothesis, we show there exists a prime in $(y,y+32277\\log^2 y]$ for at least half the $y\\in[x,2x]$ for all $x\\geq 2$, and at least one Goldbach number in $(x,x+9696 \\log^2 x]$ for all $x\\geq 2$."]
+--

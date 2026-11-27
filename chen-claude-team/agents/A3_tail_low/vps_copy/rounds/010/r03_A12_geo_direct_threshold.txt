@@ -1,0 +1,3 @@
+('Rtri', 'Rp') smallest included h 8347961 excluded nearest 8347943 count 54769 cap 13528867639518 quota 13528929766104 unused 62126586
+('Rtri', 'Rp', 'R3a') smallest included h 8659597 excluded nearest 8659411 count 52211 cap 19318323781991 quota 19318588704143 unused 264922152
+('Rtri', 'Rp', 'R3a', 'R3b') smallest included h 8944717 excluded nearest 8944457 count 49963 cap 24010581772864 quota 24010928983425 unused 347210561

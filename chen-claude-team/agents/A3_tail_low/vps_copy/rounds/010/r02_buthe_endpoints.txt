@@ -1,0 +1,11 @@
+triple upper 9674468736636557 saved vs old triple 12707447785540 new M with latest full wheel four/five 10014049087887399
+h, lower 17 451165820216036
+h, lower 19 391740532234109
+h, lower 23 306877873989499
+h, lower 29 226770858622081
+h, lower 31 207511904397876
+h, lower 37 156778040787120
+h, lower 41 135763446931382
+h, lower 43 126973981629165
+h, lower 47 111741883604432
+pi endpoint cache CacheInfo(hits=8896, misses=3330, maxsize=None, currsize=3330)

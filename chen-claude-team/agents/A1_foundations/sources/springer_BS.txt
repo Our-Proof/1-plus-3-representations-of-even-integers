@@ -1,0 +1,420 @@
+ 
+
+ An explicit version of Chen’s theorem assuming the Generalized Riemann Hypothesis | The Ramanujan Journal | Springer Nature Link 
+
+ Skip to main content 
+
+ Log in 
+
+ Menu 
+
+ Find a journal
+
+ Publish with us
+
+ Track your research
+
+ Search 
+
+ Saved research 
+
+ Cart 
+
+ Home 
+
+ The Ramanujan Journal 
+
+ Article 
+
+ An explicit version of Chen’s theorem assuming the Generalized Riemann Hypothesis
+
+ Published: 03 May 2024 
+
+ Volume 64 , pages 1213–1242 ( 2024 )
+
+ Cite this article 
+
+ Save article 
+
+ View saved research 
+
+ The Ramanujan Journal 
+
+ Aims and scope
+
+ Submit manuscript
+
+ Matteo Bordignon 1 & 
+ Valeriia Starichkova 2  
+
+ 324 Accesses 
+
+ 2 Citations 
+
+ 3 
+ Altmetric
+
+ Explore all metrics 
+
+ Abstract
+ We prove that assuming the Generalized Riemann Hypothesis every even integer larger than \(\exp (\exp (14))\) can be written as the sum of a prime number and a number that has at most two prime factors.
+
+ This is a preview of subscription content, log in via an institution 
+
+ to check access.
+
+ Access this article
+
+ Log in via an institution 
+
+ Subscribe and save
+
+ Springer+ 
+
+ from £29.99 /Month
+
+ Receive 10 units per month
+
+ Download 1 article/chapter for 1 unit
+
+ Get selected eBooks for 7 units
+
+ Cancel anytime
+
+ View plans 
+
+ Buy Now
+
+ Buy article PDF £ 29.95 
+
+ Price includes VAT (United Kingdom)
+
+ Instant access to the full article PDF.
+
+ Institutional subscriptions 
+
+ Similar content being viewed by others
+
+ The ternary Goldbach problem with a prime and two isolated primes
+
+ Article 
+
+ 01 January 2017 
+
+ The Ternary Goldbach Problem with a Prime and Two Isolated Primes
+
+ Chapter 
+
+ © 2017 
+
+ Some explicit results on the sum of a prime and an almost prime
+
+ Article 
+
+ 29 October 2025 
+
+ Explore related subjects
+
+ Discover the latest articles, books and news in related subjects, suggested using machine learning. 
+
+ Group Theory and Generalizations 
+
+ Special Functions 
+
+ Number Theory 
+
+ Mathematics 
+
+ Computational Number Theory 
+
+ Real Functions 
+
+ Analytical Techniques in Number Theory 
+
+ Data availability
+
+ An explicit version of Chen’s theorem assuming the Generalized Riemann Hypothesis contains all of the information required to reproduce the datasets generated in the study.
+
+ Notes
+ We can assume \(N > \exp (\exp (10))\) since the final bound for N is higher.
+
+ References
+ Bordignon, M., Johnston, D.R., Starichkova, V.: An explicit version of Chen’s theorem. arxiv:2207.09452 (2022)
+
+ Broadbent, S., Kadiri, H., Lumley, A., Ng, N., Wilk, K.: Sharper bounds for the Chebyshev function \(\theta (x)\) . Math. Comput. 90 (331), 2281–2315 (2021)
+ Article  
+ MathSciNet  
+
+ Google Scholar  
+
+ Büthe, J.: A Brun–Titchmarsh inequality for weighted sums over prime numbers. Acta Arith. 166 (3), 289–299 (2014)
+ Article  
+ MathSciNet  
+
+ Google Scholar  
+
+ Büthe, J.: An analytic method for bounding \(\psi (x)\) . Math. Comput. 87 (312), 1991–2009 (2018)
+ Article  
+ MathSciNet  
+
+ Google Scholar  
+
+ Deshouillers, J.-M., Effinger, G., te Riele, H., Zinoviev, D.: A complete Vinogradov \(3\) -primes theorem under the Riemann hypothesis. Electron. Res. Announc. Am. Math. Soc. 3 , 99–104 (1997)
+ Article  
+ MathSciNet  
+
+ Google Scholar  
+
+ Ernvall-Hytönen, A.-M., Palojärvi, N.: Explicit bound for the number of primes in arithmetic progressions assuming the generalized Riemann hypothesis. Math. Comput. 91 (335), 1317–1365 (2022)
+ MathSciNet  
+
+ Google Scholar  
+
+ Greaves, G.: Sieves in Number Theory, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) [Results in Mathematics and Related Areas (3)], vol. 43. Springer, Berlin (2001)
+
+ Google Scholar  
+
+ Helfgott, H.: The ternary Goldbach problem. arXiv:1501.05438 (2015)
+
+ Iwaniec, H., Kowalski, E.: Analytic Nmber Theory. American Mathematical Society Colloquium Publications, vol. 53. American Mathematical Society, Providence (2004)
+
+ Google Scholar  
+
+ Johnston, D.R., Starichkova, V.V.: Some explicit results on the sum of a prime and an almost prime. arXiv:2208.01229 (2022)
+
+ Kaniecki, L.: On Šnirelman’s constant under the Riemann hypothesis. Acta Arith. 72 (4), 361–374 (1995)
+ Article  
+ MathSciNet  
+
+ Google Scholar  
+
+ Nathanson, M.B.: Additive Number Theory. Graduate Texts in Mathematics. The Classical Bases, vol. 164. Springer, New York (1996)
+ Book  
+
+ Google Scholar  
+
+ Oliveira e Silva, T., Herzog, S., Pardi, S.: Empirical verification of the even Goldbach conjecture and computation of prime gaps up to \(4\cdot 10^{18}\) . Math. Comput. 83 (288), 2033–2060 (2014)
+ Article  
+
+ Google Scholar  
+
+ Ramaré, Olivier: Explicit Average Orders: News and Problems, Number Theory Week 2017, vol. 118, pp. 153–176. Banach Center, Warsaw (2019)
+
+ Google Scholar  
+
+ Robin, G.: Estimation de la fonction de Tchebychef \(\theta \) sur le \(k\) -ième nombre premier et grandes valeurs de la fonction \(\omega (n)\) nombre de diviseurs premiers de \(n\) . Acta Arith. 42 (4), 367–389 (1983)
+ Article  
+ MathSciNet  
+
+ Google Scholar  
+
+ Rosser, J.B., Schoenfeld, L.: Approximate formulas for some functions of prime numbers. Ill. J. Math. 6 (1), 64–94 (1962)
+ MathSciNet  
+
+ Google Scholar  
+
+ Rosser, J.B., Schoenfeld, L.: Sharper bounds for the Chebyshev functions \(\theta (x)\) and \(\psi (x)\) . Math. Comput. 29 (129), 243–269 (1975)
+ MathSciNet  
+
+ Google Scholar  
+
+ Schoenfeld, L.: Sharper bounds for the Chebyshev functions \(\theta (x)\) and \(\psi (x)\) . II. Math. Comput. 30 (134), 337–360 (1976)
+ MathSciNet  
+
+ Google Scholar  
+
+ Vinogradov, I.M.: Representation of an odd number as a sum of three primes. Dokl. Akad. Nauk. SSR 15 , 291–294 (1937)
+
+ Google Scholar  
+
+ Yamada, T.: Explicit Chen’s theorem. arXiv:1511.03409 (2015)
+
+ Download references 
+
+ Acknowledgements
+ We would like to thank Tim Trudgian, S. supervisor, for his help in developing this paper and his insightful comments. We would also like to thank Daniel Johnston for his helpful suggestions and remarks.
+
+ Author information
+ Authors and Affiliations
+ Department of Algebra, Faculty of Mathematics and Physics, Charles University, Prague, Czech Republic
+ Matteo Bordignon
+
+ UNSW Canberra, School of Science, Canberra, ACT, Australia
+ Valeriia Starichkova
+
+ Authors Matteo Bordignon View author publications 
+ Search author on: PubMed   Google Scholar 
+
+ Valeriia Starichkova View author publications 
+ Search author on: PubMed   Google Scholar 
+
+ Contributions
+ The authors contributed equally to this work.
+ Corresponding author
+ Correspondence to
+ Valeriia Starichkova .
+
+ Ethics declarations
+
+ Conflict of interest
+
+ The authors declare no conflict of interest.
+
+ Additional information
+ Publisher's Note
+ Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+ M. Bordignon: B. research was supported by OP RDE project No. CZ. \(02.2.69/0.0/0.0/18\_053/0016976\) International mobility of research, technical and administrative staff at Charles University.
+
+ Rights and permissions
+ Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.
+ Reprints and permissions 
+
+ About this article
+
+ Cite this article
+ Bordignon, M., Starichkova, V. An explicit version of Chen’s theorem assuming the Generalized Riemann Hypothesis.
+ Ramanujan J 64 , 1213–1242 (2024). https://doi.org/10.1007/s11139-024-00866-x
+ Download citation 
+ Received : 27 December 2022 
+
+ Accepted : 25 February 2024 
+
+ Published : 03 May 2024 
+
+ Version of record : 03 May 2024 
+
+ Issue date : August 2024 
+
+ DOI : https://doi.org/10.1007/s11139-024-00866-x 
+
+ Share this article
+ Anyone you share the following link with will be able to read this content:
+ Get shareable link Sorry, a shareable link is not currently available for this article.
+
+ Copy shareable link to clipboard 
+
+ Provided by the Springer Nature SharedIt content-sharing initiative
+
+ Keywords
+ Linear sieve 
+ Goldbach-type results 
+ Primes in arithmetic progressions 
+ Mathematics Subject Classification
+ Primary 11P32 
+ 11N36 
+ Secondary 11N13 
+
+ Access this article
+
+ Log in via an institution 
+
+ Subscribe and save
+
+ Springer+ 
+
+ from £29.99 /Month
+
+ Receive 10 units per month
+
+ Download 1 article/chapter for 1 unit
+
+ Get selected eBooks for 7 units
+
+ Cancel anytime
+
+ View plans 
+
+ Buy Now
+
+ Buy article PDF £ 29.95 
+
+ Price includes VAT (United Kingdom)
+
+ Instant access to the full article PDF.
+
+ Institutional subscriptions 
+
+ Advertisement
+
+ Search
+
+ Search by keyword or author 
+
+ Search 
+
+ Navigation
+
+ Find a journal
+
+ Publish with us
+
+ Track your research
+
+ Footer Navigation
+
+ Discover content
+
+ Journals A-Z 
+
+ Books A-Z 
+
+ Subjects A-Z 
+
+ Publish with us
+
+ Journal finder 
+
+ Publish your research 
+
+ Language editing 
+
+ Open access publishing 
+
+ Products and services
+
+ Our products 
+
+ Librarians 
+
+ Societies 
+
+ Partners and advertisers 
+
+ Our brands
+
+ Springer 
+
+ Nature Portfolio 
+
+ BMC 
+
+ Palgrave Macmillan 
+
+ Apress 
+
+ Discover 
+
+ Corporate Navigation
+
+ Your privacy choices/Manage cookies 
+
+ Your US state privacy rights 
+
+ Accessibility statement 
+
+ Terms and conditions 
+
+ Privacy policy 
+
+ Help and support 
+
+ Legal notice 
+
+ Cancel contracts here 
+
+ 143.58.155.135 
+
+ Not affiliated
+
+ © 2026 Springer Nature
+

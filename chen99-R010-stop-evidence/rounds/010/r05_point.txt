@@ -1,0 +1,3 @@
+integral assignments, max queries per target 74880 5
+N, s,r,t, first, spare, b 4005000000792210422 2 1 1 6066061 69759691 2
+first/17, chosen quotient, chosen/19 and remainder 2332556785548133 39653465353687631 (2087024492299349, 0)

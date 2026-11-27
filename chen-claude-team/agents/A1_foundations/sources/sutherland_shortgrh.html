@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorter Lean proof of RH and GRH for Dirichlet L-functions: verification files</title>
+<style>
+  :root { --bg:#eef4fa; --fg:#18202a; --muted:#56616e; --line:#c9d7e6; --card:#ffffff; --accent:#1c4f8f; --ok:#1f6b3a; --wait:#8a5a00; --code:#dfe9f4; --band:#1c4f8f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f161e; --fg:#e3e9f0; --muted:#98a5b3; --line:#2a3a4c; --card:#17212c; --accent:#8fbcf0; --ok:#7fd09a; --wait:#e3b55c; --code:#1d2a38; --band:#3d77bd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 17px/1.55 Georgia, "Times New Roman", serif; border-top: 8px solid var(--band); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p { margin: 10px 0; }
+  .sub { color: var(--muted); margin: 0 0 4px; }
+  .stamp { font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+  a { color: var(--accent); }
+  code, pre, .hash { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 3px; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 6px; overflow-x: auto; margin: 10px 0; }
+  .hash { word-break: break-all; color: var(--muted); }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .ok { color: var(--ok); font-weight: 600; white-space: nowrap; }
+  .wait { color: var(--wait); font-weight: 600; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  ul { padding-left: 22px; } li { margin: 5px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Verification files for the shorter Lean proof of RH and of GRH for Dirichlet L-functions</h1>
+<p class="sub">Source: <a href="https://github.com/lsernau/grh-lean">github.com/lsernau/grh-lean</a>, commit <code>72fead10</code>, published 25 November 2026.</p>
+<p class="stamp">Andrew Sutherland (MIT), checks run with Claude Code. <!--STAMP-->Page last updated 2026-11-26 17:27 UTC. The end-to-end run for Schoenfeld’s bound is in progress; all other checks have finished.<!--/STAMP--></p>
+<p class="stamp">This page concerns the shorter proof only. The checks of the original 17-million-line proof are recorded on a <a href="../grh/">separate page</a>.</p>
+
+<h2>Summary</h2>
+<!--SUMMARY-->
+<p>The repository contains two Lean 4 projects, a “readable” edition (<code>grh/</code>, 803 files, about 300,000 lines of code) and a “compact” edition (<code>grh-compact/</code>, 794 files, about 76,000 lines of code). Each proves the same five theorems as the original proof: Mathlib's <code>RiemannHypothesis</code> and four statements about zeros of the Riemann zeta function and of Dirichlet L-functions. Both use Lean v4.35.0 and Mathlib at commit <code>56a00585</code>.</p>
+<p>Both editions compile without errors, and in both the five theorems depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Every module of both editions has been replayed through the Lean kernel. Exports of the five theorems made independently on two machines are byte-identical, and nanoda, con-leche and con-ron accept them for both editions. The <code>--compare</code> modes of con-leche and con-ron each confirm all five theorems against the challenge file.</p>
+<p><code>lake comparator --paranoid</code> (Lean v4.35.0) reports “Your solution is okay!” for both editions. It builds the project in a sandbox, compares the five statements with the challenge file, checks the axioms, and then runs Lean's kernel and every external checker shipped with Lean: nanoda, lean4lean, con-leche, con-ron and the paranoid build of Lean's own checker. For the compact edition it passed independently on two machines. For the readable edition it passed on the larger machine; lean4lean needs 332 GB of memory for that edition, more than the smaller machine has, so the run there was stopped without a verdict (see the note below the table).</p>
+<!--/SUMMARY-->
+
+<h2>What was verified</h2>
+<p>All times are UTC. "Sandboxed" means the step ran with no network access and with only the project folder writable.</p>
+<div class="wrap">
+<table>
+<tr><th>Check</th><th>Readable edition</th><th>Compact edition</th></tr>
+<!--ROWS-->
+<tr><td>Sandboxed <code>lake build</code> of the whole project (machine A)</td><td><span class="ok">pass</span><br>9,852 jobs, no errors; 32 min 12 s, finished 23:05:36 (<a href="readable-build.log">log</a>)</td><td><span class="ok">pass</span><br>9,843 jobs, no errors; 33 min 32 s, finished 23:06:56 (<a href="compact-build.log">log</a>)</td></tr>
+<tr><td><code>#print axioms</code> for the five theorems (the repository's <code>scripts/PrintAxioms.lean</code>)</td><td><span class="ok">pass</span><br>each depends on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only (<a href="readable-axioms.log">log</a>)</td><td><span class="ok">pass</span><br>each depends on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only (<a href="compact-axioms.log">log</a>)</td></tr>
+<tr><td><code>lake comparator --paranoid</code> (Lean v4.35.0) on a fresh clone, machine B: build, statement comparison, axiom check, then in sequence nanoda, Lean paranoid kernel, lean4lean, nanoda again, con-leche, con-ron and Lean default kernel</td><td><span class="ok">pass</span><br>build inside the judge's sandbox passed (9,850 jobs); statement comparison and axiom check pass; nanoda, Lean paranoid kernel, lean4lean, nanoda (second pass), con-leche, con-ron and Lean default kernel all accept; “Your solution is okay!”; exit 0 at 02:47:54 on 26 November, 4 h 9 min 59 s after starting at 22:37:54, of which about 2 h 40 min was lean4lean (see the note below) (<a href="readable-lake-comparator-paranoid-remote.log">log</a>)</td><td><span class="ok">pass</span><br>build inside the judge's sandbox passed (9,841 jobs); statement comparison and axiom check pass; nanoda, Lean paranoid kernel, lean4lean, nanoda (second pass), con-leche, con-ron and Lean default kernel all accept; “Your solution is okay!”; exit 0 at 00:49:14 on 26 November, 2 h 11 min 19 s after starting at 22:37:54 (<a href="compact-lake-comparator-paranoid-remote.log">log</a>)</td></tr>
+<tr><td><code>lake comparator --paranoid</code> (Lean v4.35.0), machine A, independent second run</td><td><strong>stopped, no verdict.</strong> Started 23:05:43. We stopped its lean4lean process at 00:48:16 on 26 November when it reached 70 GB on <code>New.Variety.tiltTheory</code>, because machine A has 128 GB (<a href="readable-memory-guard.log">guard log</a>). Every other stage accepted: nanoda (both passes), Lean paranoid kernel, con-leche, con-ron and Lean default kernel. The judge therefore ended at 01:34:10 with exit 1 and the message “lean4lean exited with 143”, the code for a process that was terminated; its earlier line “lean4lean kernel rejected the solution” reflects our stopping it, not a finding by lean4lean (<a href="readable-lake-comparator-paranoid-local.log">log</a>). See the note below.</td><td><span class="ok">pass</span><br>statement comparison and axiom check pass; nanoda, Lean paranoid kernel, lean4lean, nanoda (second pass), con-leche, con-ron and Lean default kernel all accept; “Your solution is okay!”; exit 0 at 01:39:22 on 26 November, 2 h 32 min 18 s after starting at 23:07:03 (<a href="compact-lake-comparator-paranoid-local.log">log</a>)</td></tr>
+<tr><td><code>lake comparator</code> without <code>--paranoid</code> (Lean v4.35.0), machine B: build, statement comparison, axiom check, nanoda and Lean default kernel</td><td><span class="ok">pass</span><br>statement comparison and axiom check pass; nanoda accepts; Lean default kernel accepts; “Your solution is okay!”; exit 0 at 00:46:56 on 26 November, after 39 min 3 s (<a href="readable-lake-comparator-remote.log">log</a>)</td><td>not run</td></tr>
+<tr><td>Lean kernel replay of every module (<code>leanchecker</code>, one process per module), sandboxed, machine A</td><td><span class="ok">pass</span><br>803 of 803 modules accepted; 12 min 0 s, finished 23:19:24 (<a href="readable-replay-leanchecker.results.txt">results</a>)</td><td><span class="ok">pass</span><br>794 of 794 modules accepted; 12 min 8 s, finished 23:19:32 (<a href="compact-replay-leanchecker.results.txt">results</a>)</td></tr>
+<tr><td>Exports made by <code>lake comparator</code> on machines A and B, compared</td><td><span class="ok">pass</span><br>challenge and solution exports byte-identical on the two machines; solution 4,485,867,644 bytes, sha256 <span class="hash">baf221c8…6fc1</span></td><td><span class="ok">pass</span><br>challenge and solution exports byte-identical on the two machines; solution 5,172,274,528 bytes, sha256 <span class="hash">ab7b4223…115b</span></td></tr>
+<tr><td>con-leche <code>--compare</code> (branch <code>compare</code>, <code>5dc36dc1</code>): challenge export against solution export, machine B</td><td><span class="ok">pass</span><br>accepts: all five theorems “justified by the solution”; 216,571 solution and 52,173 challenge declarations accepted; exit 0 at 23:19:06 (<a href="readable-standalone-con-leche-compare.log">log</a>)</td><td><span class="ok">pass</span><br>accepts: all five theorems “justified by the solution”; 204,583 solution and 52,173 challenge declarations accepted; exit 0 at 23:19:01 (<a href="compact-standalone-con-leche-compare.log">log</a>)</td></tr>
+<tr><td>con-ron <code>--compare</code> (<code>master</code>, <code>3f22699b</code>): challenge export against solution export, machine B</td><td><span class="ok">pass</span><br>accepts: all five theorems “justified by the solution”; exit 0 at 23:19:16 (<a href="readable-standalone-con-ron-compare.log">log</a>)</td><td><span class="ok">pass</span><br>accepts: all five theorems “justified by the solution”; exit 0 at 23:19:19 (<a href="compact-standalone-con-ron-compare.log">log</a>)</td></tr>
+<tr><td>con-leche bundled with Lean v4.35.0, on the solution export, machine B</td><td><span class="ok">pass</span><br>accepted 216,571 declarations (<code>--verified</code>); 1 min 16 s (<a href="readable-standalone-con-leche.log">log</a>)</td><td><span class="ok">pass</span><br>accepted 204,583 declarations (<code>--verified</code>); 1 min 53 s (<a href="compact-standalone-con-leche.log">log</a>)</td></tr>
+<tr><td>con-ron bundled with Lean v4.35.0, on the solution export, machine B</td><td><span class="ok">pass</span><br>accepted 216,571 declarations (<code>--verified</code>); 1 min 9 s (<a href="readable-standalone-con-ron.log">log</a>)</td><td><span class="ok">pass</span><br>accepted 204,583 declarations (<code>--verified</code>); 1 min 16 s (<a href="compact-standalone-con-ron.log">log</a>)</td></tr>
+<tr><td>lean4lean bundled with Lean v4.35.0, on the solution export, machine B</td><td><span class="ok">pass</span><br>checked 216,568 declarations; 2 h 35 min 5 s, exit 0 at 01:49:24 on 26 November; peak memory 332 GB. Of that time, 2 h 12 min went on the one definition <code>New.Variety.tiltTheory</code> (<a href="readable-standalone-lean4lean.log">log</a>). See the note below.</td><td><span class="ok">pass</span><br>checked 204,580 declarations; 28 min 39 s, exit 0 at 23:42:58 (<a href="compact-standalone-lean4lean.log">log</a>)</td></tr>
+<tr><td>Lean default kernel (<code>leanchecker --from-export</code>), on the solution export, machine B</td><td><span class="ok">pass</span><br>accepts; 29 min 29 s, exit 0 at 23:42:24 (<a href="readable-standalone-lean-default-kernel.log">log</a>)</td><td><span class="ok">pass</span><br>accepts; 33 min 5 s, exit 0 at 23:46:00 (<a href="compact-standalone-lean-default-kernel.log">log</a>)</td></tr>
+<!--/ROWS-->
+</table>
+</div>
+<!--NOTES-->
+<p>Machine A is a 16-core AMD Ryzen AI Max+ 395 with 128 GB of memory; machine B is a 192-core AWS <code>r8a.48xlarge</code> with 1.5 TB. The two machines ran from separate clones of the same commit. <code>lake comparator</code> builds the project itself inside its own <code>bwrap</code> sandbox, so the runs on machine B are independent of the builds on machine A; the runs on machine A reuse the build in the first row.</p>
+<p>The rows below the two <code>lake comparator</code> rows are separate runs of individual checkers on copies of the exports that <code>lake comparator</code> itself made on machine B (A&nbsp;=&nbsp;readable, B&nbsp;=&nbsp;compact in the scripts). They were run in parallel so that each result is available without waiting for the judge to reach that checker in its sequence. The lean4lean shipped with Lean v4.35.0 does not read this toolchain's compiled files (“incompatible header”), so lean4lean was run on the exports only, not module by module.</p>
+<p><strong>lean4lean on the readable edition.</strong> lean4lean accepts both editions, but at very different cost. On the compact edition it finished in 28 min 39 s using 7 GB of memory. On the readable edition it took 2 h 35 min and 332 GB, of which 2 h 12 min (7,917,635 ms by its own report) went on the single definition <code>New.Variety.tiltTheory</code> (<code>src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean</code>, line 650); the compact edition defines <code>tiltTheory</code> differently. Lean's own kernel, in its default and paranoid builds, checks the whole readable export in about half an hour with under 8 GB. In practice this means <code>lake comparator --paranoid</code> on the readable edition needs a machine with well over 332 GB of memory and about four hours. On machine A, which has 128 GB, we stopped lean4lean at 70 GB, so that run has no verdict.</p>
+<p><strong>Declaration counts.</strong> The readable export contains 216,571 declaration records and the compact export 204,583; these are the numbers con-leche and con-ron report. Four of those records are the constants of Lean's built-in quotient type (<code>Quot</code>, <code>Quot.mk</code>, <code>Quot.lift</code>, <code>Quot.ind</code>). lean4lean reports three fewer in each edition (216,568 and 204,580), which is what one gets if those four are counted as a single declaration; we have not confirmed this in lean4lean's source.</p>
+<p><strong>Export sizes.</strong> The compact edition has the shorter source but the larger export (5.17 GB against 4.49 GB). An export records fully elaborated proof terms, not source text. 165,163 declarations, from Mathlib and Lean's libraries, appear in both exports and account for about 1.75 GB in each. The remainder is 51,408 declarations and about 2.73 GB in the readable edition, against 39,420 declarations and about 3.42 GB in the compact edition: fewer declarations, but larger proof terms on average. These byte figures charge each term to the first declaration that uses it, so they are approximate (<a href="export-attribution.py">script</a>).</p>
+<!--/NOTES-->
+
+<h2>An arithmetic consequence: Schoenfeld’s bound</h2>
+<!--SCHOENFELD-->
+<p>Schoenfeld proved in 1976 that the Riemann Hypothesis implies an explicit bound for the Chebyshev function ψ: |ψ(x) − x| &lt; √x log²x / (8π) for all x ≥ 73.2 (L. Schoenfeld, <a href="https://doi.org/10.1090/S0025-5718-1976-0457374-X">Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II</a>, Math. Comp. 30 (1976), 337–360, Theorem 10). The converse also holds. The repository <a href="https://github.com/AndrewVSutherland/schoenfeld-rh-lean">github.com/AndrewVSutherland/schoenfeld-rh-lean</a> proves the equivalence in Lean, on the same Lean and Mathlib versions as the shorter proof:</p>
+<pre>theorem schoenfeld_strict_bound_iff_riemannHypothesis :
+    (∀ x : ℝ, 73.2 ≤ x → |Chebyshev.psi x - x| &lt; Real.sqrt x * Real.log x ^ 2 / (8 * Real.pi)) ↔
+      RiemannHypothesis</pre>
+<p>Combined with <code>riemannHypothesis</code> from the compact edition, it gives the bound itself as a Lean theorem whose statement uses Mathlib only:</p>
+<pre>theorem schoenfeld_strict_bound :
+    ∀ x : ℝ, 73.2 ≤ x → |Chebyshev.psi x - x| &lt; Real.sqrt x * Real.log x ^ 2 / (8 * Real.pi)</pre>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>The equivalence: <code>lake comparator --paranoid</code> (Lean v4.35.0) on a fresh clone of schoenfeld-rh-lean at commit <code>0e52d7b1</code>, machine A</td><td><span class="ok">pass</span><br>“Your solution is okay!”, exit 0 at 17:23:34 UTC on 26 November, 6 min 19 s after the Mathlib cache was fetched. Lean paranoid kernel, lean4lean, nanoda, con-leche, con-ron and Lean default kernel all accept; 64,053 declarations (<a href="schoenfeld-lake-comparator-paranoid.log">log</a>, <a href="schoenfeld-timeline.txt">timeline</a>)</td></tr>
+<tr><td>The equivalence: <code>#print axioms</code> and source scan</td><td><span class="ok">pass</span><br>depends on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only; no <code>axiom</code>, <code>native_decide</code>, <code>unsafe</code> or <code>#eval</code> in the sources, and <code>sorry</code> only in <code>Challenge.lean</code></td></tr>
+<tr><td>The bound itself: <code>lake comparator --paranoid</code> (Lean v4.35.0) on the end-to-end project, machine A; compiles the compact edition and schoenfeld-rh-lean from source</td><td><span class="wait">running</span><br>no verdict yet. Started 17:24:14 UTC on 26 November; expected at about 20:30 UTC</td></tr>
+</table>
+<p>The end-to-end project is the small download <a href="schoenfeld-bound.tar.gz">schoenfeld-bound.tar.gz</a>: a challenge file, a one-line solution, and a script that clones grh-lean at commit <code>72fead10</code> and schoenfeld-rh-lean at commit <code>0e52d7b1</code>, both unmodified. The judge compiles both from source inside its sandbox.</p>
+<p>About the Schoenfeld repository: it is 3,700 lines of Lean of its own, plus 62 modules taken unchanged from <a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd">PrimeNumberTheoremAnd</a> (Riemann's ξ function, its Hadamard factorization, the digamma series) and one file taken from <a href="https://github.com/AIOvernight/rh-prime-error">rh-prime-error</a> (the converse direction); all three are under the Apache 2.0 licence. It was written by AI agents and, like the proof above, has passed machine checks only. The repository proves an equivalence; the bound itself depends on the proof of the Riemann Hypothesis checked on this page.</p>
+
+<!--/SCHOENFELD-->
+
+<h2>The statements</h2>
+<p>The five theorems are stated in <code>src/Statements.lean</code>, which imports only Mathlib, and <code>src/Main.lean</code>. <code>Statements.lean</code> is byte-for-byte the same file in the two editions, and its four definitions are textually identical to those in the original proof's <code>Statements.lean</code>. The theorem names and the list of permitted axioms in <code>comparator.json</code> are also the same as in the original proof.</p>
+<p>The Mathlib underneath is not the same: the original proof used Mathlib at commit <code>0df444a3</code> (21 August 2026) with Lean v4.33.1, and this one uses commit <code>56a00585</code> (13 October 2026) with Lean v4.35.0. We compared the two challenge exports, which contain everything the five statements depend on, declaration by declaration and up to renaming of bound variables (<a href="compare-closures.py">script</a>). The four definitions in <code>Statements.lean</code>, the types of the five theorems, and Mathlib's <code>riemannZeta</code>, <code>RiemannHypothesis</code>, <code>DirichletCharacter</code>, <code>DirichletCharacter.LFunction</code>, <code>ZMod.LFunction</code>, <code>HurwitzZeta.hurwitzZeta</code>, <code>mellin</code>, <code>Complex.Gamma</code>, <code>Real</code> and <code>Complex</code> are the same terms in both. Lower down the two are not identical. Of the 50,232 declarations that appear under the same name in both exports, 39,482 are the same and 10,750 differ in some respect, ranging from reorganised definitions of basic algebraic classes to a renamed universe variable; 1,460 names occur only in the original's export and 1,941 only in this one. So the statements proved here are word for word those of the original proof and are built from the same top-level definitions, but they are statements about a later Mathlib, and we have not checked formally that the two versions are equivalent.</p>
+<pre>theorem riemannHypothesis : RiemannHypothesis
+theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+theorem LFunction_eq_zero_re : DirichletLZerosOnLine
+theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+
+def RiemannZetaZerosOnLine : Prop :=
+  ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2
+
+def DirichletLNonvanishingRightOfHalf : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+    1 / 2 &lt; s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
+
+def DirichletLZerosOnLine : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+    0 &lt; s.re → s.re &lt; 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
+
+def PrimitiveDirichletLZerosOnLine : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+    ∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2</pre>
+<p>The kernels check elaborated terms, not source text. <a href="explicit-statements.out">This file</a> prints the five statements as Lean v4.35.0 elaborates them with <code>pp.all</code>, so that no notation, coercion or implicit argument is hidden (<a href="explicit-statements.lean">script</a>); the output is identical in the two editions. For example, <code>RiemannHypothesis</code> elaborates to:</p>
+<!--EXPLICIT-->
+<pre>def RiemannHypothesis : Prop :=
+∀ (s : Complex),
+  @Eq.{1} Complex (riemannZeta s) (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero)) →
+    Not
+        (@Exists.{1} Nat fun (n : Nat) =&gt;
+          @Eq.{1} Complex s
+            (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+              (@Neg.neg.{0} Complex Complex.instNeg
+                (@OfNat.ofNat.{0} Complex (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} Complex (nat_lit 2) Complex.instNatCast RiemannHypothesis._proof_1)))
+              (@HAdd.hAdd.{0, 0, 0} Complex Complex Complex (@instHAdd.{0} Complex Complex.instAdd)
+                (@Nat.cast.{0} Complex Complex.instNatCast n)
+                (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne))))) →
+      @Ne.{1} Complex s (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)) →
+        @Eq.{1} Real (Complex.re s)
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@OfNat.ofNat.{0} Real (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast RiemannHypothesis._proof_1)))</pre>
+<!--/EXPLICIT-->
+
+<h2>Source scan</h2>
+<p>Before building, both editions were searched for constructs that add assumptions, run code during compilation, or change how terms are checked. Neither contains any <code>axiom</code> declaration, <code>native_decide</code>, <code>#eval</code>, <code>unsafe</code>, <code>opaque</code>, <code>implemented_by</code>, <code>extern</code>, <code>initialize</code>, custom <code>elab</code>, <code>macro</code> or <code>syntax</code>, or any kernel-related option. The only uses of <code>sorry</code> are in <code>Challenge.lean</code>, where they stand in for the proofs to be compared. Every file imports only Mathlib or the project's own modules. This scan is a text search and is a precaution, not a proof; the axiom audit and the kernel checks above are what establish the result.</p>
+
+<h2>Downloads</h2>
+<!--DOWNLOADS-->
+<h3>Statements</h3>
+<ul>
+<li><a href="explicit-statements.out">explicit-statements.out</a> (7,580 bytes): the five statements as elaborated, with <code>pp.all</code></li>
+<li><a href="explicit-statements.lean">explicit-statements.lean</a> (393 bytes): the script that prints them</li>
+</ul>
+<h3>Exports</h3>
+<ul>
+<li><a href="readable-solution.ndjson.zst">readable-solution.ndjson.zst</a> (573.8 MB): solution export of the readable edition, as made by <code>lake comparator</code>; 4,485,867,644 bytes uncompressed, sha256 <span class="hash">baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1</span></li>
+<li><a href="compact-solution.ndjson.zst">compact-solution.ndjson.zst</a> (664.1 MB): solution export of the compact edition; 5,172,274,528 bytes uncompressed, sha256 <span class="hash">ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b</span></li>
+<li><a href="challenge.ndjson.zst">challenge.ndjson.zst</a> (46.7 MB): challenge export, the same for both editions; 354,827,875 bytes uncompressed, sha256 <span class="hash">20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694</span></li>
+<li><a href="exports.sha256">exports.sha256</a> (259 bytes): hashes of the three uncompressed exports</li>
+</ul>
+<h3>Readable edition</h3>
+<ul>
+<li><a href="readable-build.log">readable-build.log</a> (57,352 bytes): sandboxed build log</li>
+<li><a href="readable-axioms.log">readable-axioms.log</a> (1,254 bytes): axiom audit</li>
+<li><a href="readable-timeline.txt">readable-timeline.txt</a> (184 bytes): start and finish times on machine A</li>
+<li><a href="readable-lake-comparator-paranoid-remote.log">readable-lake-comparator-paranoid-remote.log</a> (65,588 bytes): <code>lake comparator --paranoid</code>, machine B</li>
+<li><a href="readable-lake-comparator-paranoid-remote-timeline.txt">readable-lake-comparator-paranoid-remote-timeline.txt</a> (82 bytes): its start and finish times</li>
+<li><a href="readable-lake-comparator-paranoid-local.log">readable-lake-comparator-paranoid-local.log</a> (7,902 bytes): <code>lake comparator --paranoid</code>, machine A</li>
+<li><a href="readable-modules.txt">readable-modules.txt</a> (29,987 bytes): list of modules</li>
+<li><a href="readable-replay-leanchecker.results.txt">readable-replay-leanchecker.results.txt</a> (42,081 bytes): per-module <code>leanchecker</code> results and times</li>
+<li><a href="readable-replay-timeline.txt">readable-replay-timeline.txt</a> (178 bytes): replay start and finish times</li>
+<li><a href="readable-export-timeline.txt">readable-export-timeline.txt</a> (158 bytes): export times, size and hash</li>
+<li><a href="readable-standalone-con-leche-compare.log">readable-standalone-con-leche-compare.log</a> (2,603 bytes): con-leche <code>--compare</code></li>
+<li><a href="readable-standalone-con-ron-compare.log">readable-standalone-con-ron-compare.log</a> (1,339 bytes): con-ron <code>--compare</code></li>
+<li><a href="readable-standalone-con-leche.log">readable-standalone-con-leche.log</a> (858 bytes): bundled con-leche on the export</li>
+<li><a href="readable-standalone-con-ron.log">readable-standalone-con-ron.log</a> (851 bytes): bundled con-ron on the export</li>
+<li><a href="readable-standalone-lean4lean.log">readable-standalone-lean4lean.log</a> (6,264 bytes): bundled lean4lean on the export</li>
+<li><a href="readable-standalone-lean-default-kernel.log">readable-standalone-lean-default-kernel.log</a> (857 bytes): Lean default kernel on the export</li>
+<li><a href="readable-lake-comparator-remote.log">readable-lake-comparator-remote.log</a> (7,291 bytes): <code>lake comparator</code> without <code>--paranoid</code>, machine B</li>
+<li><a href="readable-lake-comparator-remote-timeline.txt">readable-lake-comparator-remote-timeline.txt</a> (71 bytes): its start and finish times</li>
+<li><a href="readable-memory-guard.log">readable-memory-guard.log</a> (95 bytes): record of our stopping lean4lean on machine A</li>
+</ul>
+<h3>Compact edition</h3>
+<ul>
+<li><a href="compact-build.log">compact-build.log</a> (186,575 bytes): sandboxed build log</li>
+<li><a href="compact-axioms.log">compact-axioms.log</a> (1,252 bytes): axiom audit</li>
+<li><a href="compact-timeline.txt">compact-timeline.txt</a> (184 bytes): start and finish times on machine A</li>
+<li><a href="compact-lake-comparator-paranoid-remote.log">compact-lake-comparator-paranoid-remote.log</a> (199,379 bytes): <code>lake comparator --paranoid</code>, machine B</li>
+<li><a href="compact-lake-comparator-paranoid-remote-timeline.txt">compact-lake-comparator-paranoid-remote-timeline.txt</a> (82 bytes): its start and finish times</li>
+<li><a href="compact-lake-comparator-paranoid-local.log">compact-lake-comparator-paranoid-local.log</a> (166,718 bytes): <code>lake comparator --paranoid</code>, machine A</li>
+<li><a href="compact-modules.txt">compact-modules.txt</a> (27,457 bytes): list of modules</li>
+<li><a href="compact-replay-leanchecker.results.txt">compact-replay-leanchecker.results.txt</a> (39,430 bytes): per-module <code>leanchecker</code> results and times</li>
+<li><a href="compact-replay-timeline.txt">compact-replay-timeline.txt</a> (178 bytes): replay start and finish times</li>
+<li><a href="compact-export-timeline.txt">compact-export-timeline.txt</a> (158 bytes): export times, size and hash</li>
+<li><a href="compact-standalone-con-leche-compare.log">compact-standalone-con-leche-compare.log</a> (2,539 bytes): con-leche <code>--compare</code></li>
+<li><a href="compact-standalone-con-ron-compare.log">compact-standalone-con-ron-compare.log</a> (1,338 bytes): con-ron <code>--compare</code></li>
+<li><a href="compact-standalone-con-leche.log">compact-standalone-con-leche.log</a> (860 bytes): bundled con-leche on the export</li>
+<li><a href="compact-standalone-con-ron.log">compact-standalone-con-ron.log</a> (851 bytes): bundled con-ron on the export</li>
+<li><a href="compact-standalone-lean4lean.log">compact-standalone-lean4lean.log</a> (11,258 bytes): bundled lean4lean on the export</li>
+<li><a href="compact-standalone-lean-default-kernel.log">compact-standalone-lean-default-kernel.log</a> (857 bytes): Lean default kernel on the export</li>
+</ul>
+<h3>Schoenfeld's bound</h3>
+<ul>
+<li><a href="schoenfeld-lake-comparator-paranoid.log">schoenfeld-lake-comparator-paranoid.log</a> (14,874 bytes): output of <code>lake comparator --paranoid</code> on schoenfeld-rh-lean at commit <code>0e52d7b1</code></li>
+<li><a href="schoenfeld-timeline.txt">schoenfeld-timeline.txt</a> (100 bytes): start and finish times of that run</li>
+<li><a href="schoenfeld-source-files.sha256">schoenfeld-source-files.sha256</a> (14,120 bytes): hashes of every file in the clone that was judged</li>
+<li><a href="schoenfeld-bound.tar.gz">schoenfeld-bound.tar.gz</a> (2,727 bytes): the end-to-end project: challenge, solution, configuration and setup script</li>
+</ul>
+<h3>Scripts and source hashes</h3>
+<ul>
+<li><a href="sandbox.sh">sandbox.sh</a> (463 bytes): the offline sandbox wrapper used on machine A</li>
+<li><a href="build.sh">build.sh</a> (423 bytes): build and axiom audit</li>
+<li><a href="judge-local.sh">judge-local.sh</a> (674 bytes): <code>lake comparator --paranoid</code> on machine A</li>
+<li><a href="judge-remote.sh">judge-remote.sh</a> (500 bytes): <code>lake comparator --paranoid</code> on machine B</li>
+<li><a href="replay.sh">replay.sh</a> (745 bytes): per-module replay driver</li>
+<li><a href="replay_in.sh">replay_in.sh</a> (503 bytes): the part of it that runs inside the sandbox</li>
+<li><a href="export.sh">export.sh</a> (669 bytes): separate export</li>
+<li><a href="source-files.sha256">source-files.sha256</a> (192,400 bytes): hashes of every file in the repository at the commit checked</li>
+<li><a href="standalone-checkers.sh">standalone-checkers.sh</a> (1,215 bytes): the separate checker runs on machine B</li>
+<li><a href="judge-plain-remote.sh">judge-plain-remote.sh</a> (493 bytes): <code>lake comparator</code> without <code>--paranoid</code> on machine B</li>
+<li><a href="memory-guard.sh">memory-guard.sh</a> (386 bytes): the script that stops lean4lean on machine A above 70 GB</li>
+<li><a href="compare-closures.py">compare-closures.py</a> (2,485 bytes): computes a structural hash of every declaration in an export, used to compare the challenge export with the original proof's</li>
+<li><a href="export-attribution.py">export-attribution.py</a> (1,244 bytes): counts the records in an export and attributes its bytes to declarations</li>
+</ul>
+<p>SHA-256 hashes of every file here are in <a href="SHA256SUMS">SHA256SUMS</a>.</p>
+<!--/DOWNLOADS-->
+
+<h2>Check it yourself</h2>
+<p>On Linux with <a href="https://github.com/leanprover/elan">elan</a> and <code>bubblewrap</code> installed:</p>
+<pre>git clone https://github.com/lsernau/grh-lean &amp;&amp; cd grh-lean
+git checkout 72fead102f663d5c7a407964a13dc0cf9d977207
+cd grh-compact            # or: cd grh
+lake exe cache get
+ulimit -s unlimited
+PATH="$(dirname "$(elan which lean)"):$PATH" lake comparator --paranoid</pre>
+<p><strong>The readable edition needs a very large machine for this command.</strong> With <code>--paranoid</code>, lean4lean on the readable edition (<code>cd grh</code>) used 332 GB of memory and the whole run took about four hours; on a machine with less memory it will run out. The compact edition peaked at about 7 GB in lean4lean and finished in about two and a half hours on a 16-core desktop. For the readable edition on an ordinary machine, drop <code>--paranoid</code>: plain <code>lake comparator</code> runs Lean's kernel and nanoda only, and took 39 minutes on machine B.</p>
+<p>Two practical points. <code>lake comparator</code> looks for the bundled checkers on the <code>PATH</code>, which is why the toolchain's <code>bin</code> folder is added above; without it the command stops at once with "<code>nanoda</code> kernel <code>nanoda_bin</code> was not found". On a machine with very many cores, <code>lake exe cache get</code> may need a higher open-file limit (<code>ulimit -n 65536</code>).</p>
+
+<h2>Provenance</h2>
+<!--PROVENANCE-->
+<ul>
+<li>Repository <a href="https://github.com/lsernau/grh-lean">github.com/lsernau/grh-lean</a>, commit <code>72fead102f663d5c7a407964a13dc0cf9d977207</code>, the only commit, cloned at 22:29 UTC on 25 November 2026. SHA-256 of <code>git archive HEAD</code>: <span class="hash">9138cf2f5862e64f823ed676e8d37333c0717e1a13cd8f74f6b735ab2d1ba57c</span>. Hashes of all 1,625 files are in <a href="source-files.sha256">source-files.sha256</a>.</li>
+<li>Lean v4.35.0 (commit <code>eb6cafb7</code>) from the official release, installed with elan. All checkers used are the binaries shipped in that release.</li>
+<li>Mathlib at commit <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code> with the dependency versions pinned in the repository's <code>lake-manifest.json</code>, which was not changed. Mathlib's compiled files came from the official cache (<code>lake exe cache get</code>); the checks that work from an export re-check everything the five theorems depend on, Mathlib included.</li>
+<li>No file in the repository was modified. The only files added were our own scripts and outputs, placed under <code>.lake/</code>.</li>
+</ul>
+<!--/PROVENANCE-->
+
+<h2>Caveats</h2>
+<ul>
+<li>These checks show that Lean accepts proofs of the five stated theorems from the three standard axioms. They say nothing about whether the argument has been read or understood by a mathematician, and the repository itself says that it has passed machine checks only.</li>
+<li>A passing check establishes the statements as Lean elaborates them. Whether those statements say what the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet L-functions are understood to say is a matter of reading <code>Statements.lean</code> and Mathlib's definitions of <code>riemannZeta</code>, <code>DirichletCharacter.LFunction</code> and <code>RiemannHypothesis</code>.</li>
+<li>The repository is a single commit by its authors, who describe it as a shorter rewriting of the original proof. We checked the commit named at the top of this page and nothing else.</li>
+</ul>
+
+</main>
+</body>
+</html>

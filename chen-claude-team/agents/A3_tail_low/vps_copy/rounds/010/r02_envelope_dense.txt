@@ -1,0 +1,2 @@
+reference T, profile count 80 834
+lower 4755552318509141 gain vs old 167659701021 nodes 3660203 boxes CacheInfo(hits=6044247, misses=102, maxsize=None, currsize=102)

@@ -1,0 +1,2 @@
+GM normalized two-end error cap 0.13257655574086413 extra margin over N^.75/(9L) 0.006816998341625208
+BMOR integer prime count lower 74420 after removing <=63 distinct prime divisors 74357 upper target 12156841915449020416

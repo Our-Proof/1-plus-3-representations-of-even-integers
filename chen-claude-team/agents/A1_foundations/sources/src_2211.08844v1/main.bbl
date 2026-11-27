@@ -1,0 +1,98 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BJS22}
+M.~Bordignon, D.R. Johnston, and V.~Starichkova, \emph{An explicit version of
+  {C}hen's theorem}, arxiv:2207.09452 (2022).
+
+\bibitem{BroadbentSamuelKadiri2021}
+S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng, and K.~Wilk, \emph{Sharper bounds
+  for the {C}hebyshev function {$\theta(x)$}}, Math. Comp. \textbf{90} (2021),
+  no.~331, 2281--2315.
+
+\bibitem{Buthe1}
+J.~B\"uthe, \emph{A {B}run-{T}itchmarsh inequality for weighted sums over prime
+  numbers}, Acta Arith. \textbf{166} (2014), no.~3, 289--299.
+
+\bibitem{Buthe2018}
+J.~B\"{u}the, \emph{An analytic method for bounding {$\psi(x)$}}, Math. Comp.
+  \textbf{87} (2018), no.~312, 1991--2009.
+
+\bibitem{CH_L_21}
+M.~Cully-Hugill and E.~S. Lee, \emph{Explicit interval estimates for prime
+  numbers}, Preprint on arXiv:2103.05986 (2021), Submitted.
+
+\bibitem{Davenport}
+H.~Davenport, \emph{Multiplicative {N}umber {T}heory}, Graduate Texts in
+  Mathematics, vol.~74, Springer-Verlag, New York, 2000, Third Edition.
+
+\bibitem{Des}
+J.-M. Deshouillers, G.~Effinger, H.~te~Riele, and D.~Zinoviev, \emph{A complete
+  {V}inogradov {$3$}-primes theorem under the {R}iemann hypothesis}, Electron.
+  Res. Announc. Amer. Math. Soc. \textbf{3} (1997), 99--104. \MR{1469323}
+
+\bibitem{ErnvallPalojarvi2020}
+A.-M. Ernvall-Hyt\"{o}nen and N.~Paloj\"{a}rvi, \emph{Explicit bound for the
+  number of primes in arithmetic progressions assuming the generalized
+  {R}iemann hypothesis}, Math. Comp. \textbf{91} (2022), no.~335, 1317--1365.
+
+\bibitem{Greaves}
+G.~Greaves, \emph{Sieves in {N}umber {T}heory}, Ergebnisse der Mathematik und
+  ihrer Grenzgebiete (3) [Results in Mathematics and Related Areas (3)],
+  vol.~43, Springer-Verlag, Berlin, 2001. \MR{1836967}
+
+\bibitem{Helf}
+H.~Helfgott, \emph{The ternary {G}oldbach problem}, arXiv:1501.05438 (2015).
+
+\bibitem{KadiriLumley2014}
+H.~Kadiri and A.~Lumley, \emph{Short effective intervals containing primes},
+  Integers \textbf{14} (2014), Paper No. A61, 18.
+
+\bibitem{Kan}
+L.~Kaniecki, \emph{On \v{S}nirelman's constant under the {R}iemann hypothesis},
+  Acta Arith. \textbf{72} (1995), no.~4, 361--374. \MR{1348203}
+
+\bibitem{Nathanson1996}
+M.B. Nathanson, \emph{Additive {N}umber {T}heory}, Graduate Texts in
+  Mathematics, vol. 164, Springer-Verlag, New York, 1996, The classical bases.
+
+\bibitem{O_H_P_14}
+T.~Oliveira~e Silva, S.~Herzog, and S.~Pardi, \emph{Empirical verification of
+  the even {G}oldbach conjecture and computation of prime gaps up to {$4\cdot
+  10^{18}$}}, Math. Comp. \textbf{83} (2014), no.~288, 2033--2060.
+
+\bibitem{Guy}
+G.~Robin, \emph{Estimation de la fonction de {T}chebychef $\theta$ sur le
+  $k$-ième nombre premier et grandes valeurs de la fonction $\omega(n)$ nombre
+  de diviseurs premiers de $n$}, Acta Arith. \textbf{42} (1983), no.~4,
+  367--389.
+
+\bibitem{RosserSchoenfeld1962}
+J.B. Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of
+  prime numbers}, Illinois Journal of Mathematics \textbf{6} (1962), no.~1,
+  64--94.
+
+\bibitem{RosserSchoenfeld1975}
+J.B. Rosser and L.~Schoenfeld, \emph{Sharper bounds for the {C}hebyshev
+  functions $\theta(x)$ and $\psi(x)$}, Math. Comp. \textbf{29} (1975),
+  no.~129, 243--269.
+
+\bibitem{Schoenfeld1976}
+L.~Schoenfeld, \emph{Sharper bounds for the {C}hebyshev functions $\theta(x)$
+  and $\psi(x)$. {II}}, Math. Comp. \textbf{30} (1976), no.~134, 337--360.
+
+\bibitem{Vin}
+I.M. Vinogradov, \emph{Representation of an odd number as a sum of three
+  primes}, Dokl.Akad. Nauk. SSR \textbf{15} (1937), 291--294.
+
+\bibitem{Yamada}
+T.~Yamada, \emph{Explicit {C}hen's theorem}, https://arxiv.org/abs/1511.03409
+  (2015).
+
+\end{thebibliography}

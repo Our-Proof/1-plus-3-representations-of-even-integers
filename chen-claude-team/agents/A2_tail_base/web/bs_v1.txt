@@ -1,0 +1,905 @@
+ 
+ An explicit version of Chen’s theorem assuming the Generalized Riemann Hypothesis 
+ Skip to main content 
+ Report GitHub Issue
+ × 
+ Title: 
+ Content selection saved. Describe the issue below:
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract 
+ 1 Introduction 
+ 2 General lemmas 
+ 3 An explicit formula for the linear sieve 
+ 4 An explicit bilinear form assuming GRH 
+ 5 Outline of the proof 
+ 5.1 Lower bound for $S(A,\mathbb{P},z)$ 
+ 5.2 An upper bound for $\sum_{z\leq q<y}S(A_{q},\mathbb{P},z)$ 
+ 5.3 An upper bound for $S(B,\mathbb{P},y)$ 
+ 5.4 Proof of Theorem 
+ 5.5 Proof of Corollary 
+ References 
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2211.08844v1 [math.NT] 16 Nov 2022
+ An explicit version of Chen’s theorem assuming the Generalized Riemann Hypothesis
+ Valeriia Starichkova
+ Abstract
+ We prove that assuming the Generalized Riemann Hypothesis every even integer larger than $\exp(\exp(15.85))$ can be written as the sum of a prime number and a number that has at most two prime factors.
+ 1 Introduction
+ In [ 1 ] , Johnston and the authors of this paper recently built
+upon unpublished work of Yamada [ 20 ] to prove an effective and explicit variant of Chen’s theorem that holds for a limited set of natural numbers. Namely, [ 1 , Corollary 4] states the following.
+ Theorem 1 . 
+ Every even integer $N>\exp(\exp(34.5))$ can be represented as the sum of a prime and a square-free number $\eta>1$ with at most two prime factors. 
+ It is easy to draw a comparison between this result and Goldbach’s weak conjecture, also known as the ternary Goldbach problem.
+ Theorem 2 (Vinogradov–Helfgott) . 
+ For any odd number $N\geq 7$ there exist three primes $p_{1},p_{2}$ and $p_{3}$ , such that 
+ $N=p_{1}+p_{2}+p_{3}.$ 
+ This result was first proved by Vinogradov [ 19 ] with a non explicit constant and, after different papers in this direction, proved for the conjectured range of natural numbers by Helfgott [ 10 ] . We are mainly interested in two notable papers. Kaniecki showed in [ 12 ] that, under the Generalized
+Riemann Hypothesis (GRH), every odd integer is a sum of at most five primes. Deshouillers, Effinger,
+te Riele and Zinoviev demonstrated in [ 7 ] that, under GRH,
+Goldbach’s weak conjecture holds for all $N>7$ . Drawing inspiration from these papers we will improve the range of Theorem 1 assuming GRH and reworking its proof. With this aim we will use the new explicit and complete version of the prime number theorem under GRH proven by Ernvall-Hytönen and Palojärvi [ 8 ] .
+We will now state our main result.
+ Theorem 3 . 
+ Let $\pi_{2}(N)$ denote the number of representations of a given even integer $N$ as the sum of a prime number and a product of at most two prime factors. If $N>\exp(\exp(15.85))$ , then assuming GRH we have 
+ $\pi_{2}(N)>4\cdot 10^{-4}\frac{U_{N}N}{\log^{2}N},$ 
+ where, with $\gamma$ the Euler–Mascheroni constant, 
+ $U_{N}=2e^{\gamma}\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right)\prod_{p>2,p|N}\frac{p-1}{p-2}.$ 
+ There are two main reasons why the assumption of GRH allows to improve upon the unconditional result from Theorem 1 : the potential Siegel zeros contribute significantly to the error terms in [ 1 ] , thus, the GRH simplifies and reduces the error terms we are dealing with in this work. Secondly, the error terms $r(d)$ appearing in the linear sieve (Theorem 4 ) can be expressed via the error terms from the prime number theorem in arithmetic progressions. The assumption of GRH lowers such error terms as shown in [ 8 ] .
+ We will derive an easy corollary from Theorem 3 .
+ Corollary 1 . 
+ Every even integer $N>\exp(\exp(15.85))$ can be represented as the sum of a prime and a square-free number $\eta>1$ with at most two prime factors. 
+ We should note that the main obstruction at proving Corollary 1 for smaller $N$ can be found in the explicit version of the linear sieve, this suggests to the researchers interested in improving the explicit version of Chen’s theorem to focus on improving this result. Another obstruction, and thus a point of interest to improve the explict version of Chen’s theorem, can be found in the size of $\epsilon(u)$ such that
+ $\prod_{u\leq p<z}\left(1-\frac{1}{p-1}\right)^{-1}<\left(1+\epsilon(u)\right)\frac{\log z}{\log u}.$ 
+ see Lemma 8 for the bound we prove for such function.
+ An outline of the paper is as follows. In Section 2 we state several lemmas from the existing literature that will be used in the later sections of the paper. In Section 3 we introduce an explicit version of the linear sieve and some other preliminary results and definitions. In Section 4 we prove an explicit bound for a bilinear form assuming GRH.
+In Section 5 , we first set up all the required preliminaries for sieve methods and introduce some related lemmas. In Subsections 5.1 , 5.2 and 5.3 we obtain upper and lower bounds for the sifted integer sets. We conclude in Subsections 5.4 and 5.5 by proving Theorem 3 and Corollary 1 .
+ 2 General lemmas
+ We require some lemmas in the arguments that follow. Lemmas 2 and 3 are conditional on GRH, Lemmas 4 and 5 could have been slightly improved under GRH, though the improvement would not affect the final result much. Here and below $p$ will denote a prime number.
+ Lemma 1 . 
+ [ 18 , Corollary 1] 
+If the Riemann hypothesis (RH) holds, then 
+ $|\pi(x)-\li(x)|\leq\frac{\sqrt{x}\log x}{8\pi},\quad\text{for}\quad 3\leq x,$ 
+ where 
+ $\li(x)=\int_{0}^{\infty}\frac{dt}{\log t}.$ 
+ Lemma 2 . 
+ [ 16 , Theorem 18] Let $\theta(x)=\sum_{p\leq x}\log p$ . Then 
+ $\theta(x)\leq x\quad\text{for}\quad 0<x\leq 10^{18}.$ 
+ We now introduce the conditional result under GRH that will be fundamental in our argument. Here and below we assume $N>4\cdot 10^{18}$ , since [ 14 ] asserts the Chen’s Theorem is true unconditionally for $N$ up to $4\cdot 10^{18}$ .
+ Lemma 3 . 
+ Let $d$ be a positive integer and $X_{2}$ be a real number such that $3\leq d\leq\sqrt{X_{2}}$ . Assume that GRH holds, then for all $N\geq X_{2}$ and integer $a$ with $(a,d)=1$ 
+ $\displaystyle\left|\pi(N;d,a)-\frac{\li(N)}{\varphi(d)}\right|\leq q_{G}(X_{2})\sqrt{N}\log N,$ 
+ where 
+ $\displaystyle q_{G}(X_{2})$ 
+ $\displaystyle=0.165+\frac{12.683}{\log X_{2}}+\frac{254.980}{\log^{2}X_{2}}+\frac{2607.854}{\log^{3}X_{2}}+\frac{11605.056}{\log^{4}X_{2}}+\frac{1.314\log X_{2}}{X_{2}^{1/4}}+\frac{0.092\log\log X_{2}}{X_{2}^{1/4}}$ 
+ $\displaystyle+\frac{60.883}{X_{2}^{1/4}}+\frac{8.250\log\log X_{2}}{X_{2}^{1/4}\log X_{2}}+\frac{939.260}{X_{2}^{1/4}\log X_{2}}-\frac{237.934}{X_{2}^{1/2}\log X_{2}}\leq 0.640\quad\text{for}\quad X_{2}\geq 4\cdot 10^{18}.$ 
+ Proof.
+ Apply $q\leq\sqrt{N}$ to [ 8 , Theorem 1] .
+∎ 
+ We will use the two following unconditional results as they suffice for our aim.
+ Lemma 4 . 
+ [ 15 , Theorem 11] 
+Let $\omega(N)$ count the number of prime divisors of an integer $N$ without multiplicities, then 
+ $\omega(N)<\frac{1.3841\log N}{\log\log N}\quad\text{for}\quad N\geq 3.$ 
+ (1) 
+ Lemma 5 ( [ 3 , (4.6) and Lemma 4.5] ) . 
+ For $x\geq 10^{9}$ , 
+ $\displaystyle\sum_{n\leq x}\mu^{2}(n)\leq 0.608x,$ 
+ $\displaystyle\sum_{n\leq x}\frac{\mu^{2}(n)}{\varphi(n)}\leq\log x+1.333+\frac{58}{\sqrt{x}}\leq 1.1\log x.$ 
+ 3 An explicit formula for the linear sieve
+ We now introduce the version of the linear sieve proven by Johnston and the authors in [ 1 , Theorem 6 & Table 1] .
+ Theorem 4 . 
+ Let $A=\{a(n)\}_{n=1}^{\infty}$ be an arithmetic function such that 
+ $a(n)\geq 0\quad\text{for all }n,\quad\text{and}\quad|A|=\sum_{n=1}^{\infty}a(n)<\infty.$ 
+ Let $\mathbb{P}$ be a set of prime numbers, and for $z\geq 2$ let 
+ $P(z)=\prod_{\begin{subarray}{c}p\in\mathbb{P}\\
+p<z\end{subarray}}p.$ 
+ Let 
+ $S(A,\mathbb{P},z)=\sum_{\begin{subarray}{c}n=1\\
+(n,P(z))=1\end{subarray}}^{\infty}a(n).$ 
+ For every $n\geq 1$ , let $g_{n}(d)$ be a multiplicative function such that 
+ $0\leq g_{n}(p)<1\quad\text{for all }p\in\mathbb{P}.$ 
+ Define $r(d)$ by 
+ $|A_{d}|=\sum_{\begin{subarray}{c}n=1\\
+d|n\end{subarray}}^{\infty}a(n)=\sum_{n=1}^{\infty}a(n)g_{n}(d)+r(d).$ 
+ Let $\mathbb{Q}\subseteq\mathbb{P}$ , and $Q$ be the product of primes from $\mathbb{Q}$ . Suppose that, for some $\epsilon$ such that $0<\epsilon<1/63$ , the inequality 
+ $\prod_{\begin{subarray}{c}p\in\mathbb{P}\setminus\mathbb{Q}\\
+u\leq p<z\end{subarray}}(1-g_{n}(p))^{-1}\leq(1+\epsilon)\frac{\log z}{\log u},$ 
+ (2) 
+ holds for all $n$ and $1<u<z$ . Then, for any $D\geq z$ we have an upper bound 
+ $S(A,\mathbb{P},z)<(F(s)+\epsilon C_{1}(\epsilon)e^{2}h(s))X+R,$ 
+ and for any $D\geq z^{2}$ we have a lower bound 
+ $S(A,\mathbb{P},z)>(f(s)-\epsilon C_{2}(\epsilon)e^{2}h(s))X-R,$ 
+ where 
+ $s=\frac{\log D}{\log z},$ 
+ $h(s)=\begin{cases}e^{-2}&1\leq s\leq 2\\
+e^{-s}&2\leq s\leq 3\\
+3s^{-1}e^{-s}&s\geq 3,\end{cases}$ 
+ $f(s)$ and $F(s)$ are two functions defined in [ 13 , (9.27) and (9.28)] , $C_{1,2}(\epsilon)$ come from Table 1 , 
+ $X=\sum_{n=1}^{\infty}a(n)\prod_{p|P(z)}(1-g_{n}(p)),$ 
+ and the remainder term is 
+ $R=\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD\end{subarray}}|r(d)|.$ 
+ If there is a multiplicative function $g(d)$ such that $g_{n}(d)=g(d)$ for all $n$ , then 
+ $X=V(z)|A|,\quad\text{where}\quad V(z)=\prod_{p|P(z)}(1-g(p)).$ 
+ $\epsilon^{-1}$ 
+ $C_{1}(\epsilon)$ 
+ $C_{2}(\epsilon)$ 
+ $63$ 
+ $32881$ 
+ $32875$ 
+ $64$ 
+ $7582$ 
+ $7580$ 
+ $65$ 
+ $3890$ 
+ $3890$ 
+ $66$ 
+ $2542$ 
+ $2542$ 
+ $67$ 
+ $1880$ 
+ $1881$ 
+ $68$ 
+ $1480$ 
+ $1500$ 
+ $69$ 
+ $1254$ 
+ $1255$ 
+ $70$ 
+ $1084$ 
+ $1086$ 
+ $71$ 
+ $960$ 
+ $962$ 
+ $72$ 
+ $865$ 
+ $867$ 
+ $73$ 
+ $790$ 
+ $791$ 
+ $74$ 
+ $729$ 
+ $730$ 
+ $\epsilon^{-1}$ 
+ $C_{1}(\epsilon)$ 
+ $C_{2}(\epsilon)$ 
+ $75$ 
+ $678$ 
+ $679$ 
+ $76$ 
+ $635$ 
+ $636$ 
+ $77$ 
+ $598$ 
+ $600$ 
+ $78$ 
+ $566$ 
+ $568$ 
+ $79$ 
+ $538$ 
+ $540$ 
+ $80$ 
+ $514$ 
+ $515$ 
+ $81$ 
+ $492$ 
+ $493$ 
+ $84$ 
+ $438$ 
+ $439$ 
+ $87$ 
+ $398$ 
+ $400$ 
+ $93$ 
+ $341$ 
+ $343$ 
+ $99$ 
+ $303$ 
+ $305$ 
+ $114$ 
+ $247$ 
+ $249$ 
+ $\epsilon^{-1}$ 
+ $C_{1}(\epsilon)$ 
+ $C_{2}(\epsilon)$ 
+ $143$ 
+ $198$ 
+ $200$ 
+ $200$ 
+ $162$ 
+ $164$ 
+ $249$ 
+ $149$ 
+ $150$ 
+ $300$ 
+ $141$ 
+ $142$ 
+ $400$ 
+ $132$ 
+ $134$ 
+ $500$ 
+ $127$ 
+ $129$ 
+ $600$ 
+ $124$ 
+ $126$ 
+ $700$ 
+ $122$ 
+ $124$ 
+ $800$ 
+ $121$ 
+ $122$ 
+ $900$ 
+ $120$ 
+ $121$ 
+ $1000$ 
+ $119$ 
+ $120$ 
+ $1100$ 
+ $118$ 
+ $120$ 
+ $\epsilon^{-1}$ 
+ $C_{1}(\epsilon)$ 
+ $C_{2}(\epsilon)$ 
+ $1200$ 
+ $117$ 
+ $119$ 
+ $1400$ 
+ $117$ 
+ $118$ 
+ $1500$ 
+ $116$ 
+ $118$ 
+ $1600$ 
+ $116$ 
+ $117$ 
+ $1800$ 
+ $115$ 
+ $117$ 
+ $2100$ 
+ $115$ 
+ $116$ 
+ $2300$ 
+ $114$ 
+ $116$ 
+ $3300$ 
+ $113$ 
+ $115$ 
+ $4500$ 
+ $113$ 
+ $114$ 
+ $6100$ 
+ $112$ 
+ $114$ 
+ $12200$ 
+ $112$ 
+ $113$ 
+ $39500$ 
+ $111$ 
+ $113$ 
+ Table 1: Values for $C_{1}(\epsilon)$ and $C_{2}(\epsilon)$ 
+ For our applications we will choose $g_{n}$ such that $g_{n}(p)=\frac{1}{p-1}$ . With this choice we will provide the value of $\epsilon$ , for which ( 2 ) is satisfied under certain conditions. The smaller $\epsilon$ we will be able to take, the better lower bound for $N$ we will achieve. Lemma 8 provides the value of $\epsilon$ we will use in the paper. Any improvement of the lemma would lead to a strong improvement in the range of $N$ in Theorem 3 and it is thus something that would be interesting to pursue with a computational approach.
+ Lemma 6 . 
+ For all $x\geq 9551$ , there exists a prime in the interval $[0.996x,x]$ . 
+ Proof.
+ We use [ 14 , Table 8] for $9551\leq x\leq 4\cdot 10^{18}$ and [ 11 , Theorem 1.1] for $x>4\cdot 10^{18}$ .
+∎ 
+ By increasing the value of $x$ one can obtain much stronger results than Lemma 6 . See [ 11 ] and [ 5 ] for the recent improvements on the length of the intervals containing primes.
+ Lemma 7 . 
+ We have 
+ $\displaystyle\sum_{p<x}\frac{1}{p}\geq\log\log x+M,\quad\text{for}\quad 3\leq x\leq 10^{8},$ 
+ $\displaystyle\sum_{p<x}\frac{1}{p}\geq\log\log x+M-\frac{1.4998\cdot 10^{-4}}{\log x},\quad\text{for}\quad x>10^{8},$ 
+ $\displaystyle\sum_{p\leq x}\frac{1}{p}\leq\log\log x+M+\frac{4.47\cdot 10^{-9}}{\log x},\quad\text{for}\quad x>\exp(1000).$ 
+ (3) 
+ Proof.
+ By [ 16 , (4.20)] we have 
+ $\sum_{p\leq x}\frac{1}{p}=\log\log x+M+\frac{\theta(x)-x}{x\log x}+\int_{x}^{\infty}\frac{(y-\theta(y))(1+\log y)}{y^{2}\log^{2}y}\mathrm{d}y,$ 
+ (4) 
+ where $\theta$ is Chebyshev’s theta function. To obtain ( 3 ), we note that 
+ $\sum_{p\leq x}\frac{1}{p}\leq\log\log x+M+\frac{M_{1}}{\log x}\left(1+\frac{3}{2\log x}\right),$ 
+ where $M_{1}$ is from [ 2 , Table 15] and depends on the lower bound for $x$ . In particular, $x>\exp(1000)$ gives 
+ $\sum_{p\leq x}\frac{1}{p}\leq\log\log x+M+\frac{4.47\cdot 10^{-9}}{\log x}.$ 
+ The lower bound for $3\leq x\leq 10^{8}$ follows from [ 16 , Theorem 20] . To prove the lower bound for $x>10^{8}$ we use again [ 2 , Table 15] for $x=10^{8}$ and get 
+ $\left|\frac{\theta(x)-x}{x\log x}\right|\leq\frac{2.7457\cdot 10^{-3}}{\log^{2}x}\leq\frac{1.491\cdot 10^{-4}}{\log x},$ 
+ (5) 
+ for $x>10^{8}$ . We now split into the cases $x\leq 10^{19}$ and $x>10^{19}$ . In the first case, we have 
+ $\displaystyle\int_{x}^{\infty}\frac{(y-\theta(y))(1+\log y)}{y^{2}\log^{2}y}\mathrm{d}y$ 
+ $\displaystyle=\int_{x}^{10^{19}}\frac{(y-\theta(y))(1+\log y)}{y^{2}\log^{2}y}\mathrm{d}y+\int_{10^{19}}^{\infty}\frac{(y-\theta(y))(1+\log y)}{y^{2}\log^{2}y}\mathrm{d}y.$ 
+ The first integral on the right-hand side is non-negative by [ 4 , Theorem 2] .
+For the second integral we again use [ 2 , Table 15] to obtain 
+ $\displaystyle\left|\int_{10^{19}}^{\infty}\frac{(y-\theta(y))(1+\log y)}{y^{2}\log^{2}y}\mathrm{d}y\right|$ 
+ $\displaystyle\leq 8.6315\cdot 10^{-7}\left(\frac{1}{2\log^{2}(10^{19})}+\frac{1}{\log(10^{19})}\right)$ 
+ $\displaystyle\leq 8.6315\cdot 10^{-7}\left(\frac{1}{2\log(10^{19})}+1\right)\frac{1}{\log x}$ 
+ $\displaystyle\leq\frac{8.73016\cdot 10^{-7}}{\log x}.$ 
+ for $x\leq 10^{19}$ . We combine the last bound with ( 5 ) to get the lower bound for $x>10^{8}$ . 
+ To get the lower bound for $x>10^{19}$ we just note that by [ 2 , Table 15] , 
+ $\displaystyle\left|\int_{x}^{\infty}\frac{(y-\theta(y))(1+\log y)}{y^{2}\log^{2}y}\mathrm{d}y\right|$ 
+ $\displaystyle\leq 8.6315\cdot 10^{-7}\left(\frac{1}{2\log^{2}x}+\frac{1}{\log x}\right)$ 
+ $\displaystyle\leq 8.6315\cdot 10^{-7}\left(\frac{1}{2\log(10^{19})}+1\right)\frac{1}{\log x}$ 
+ $\displaystyle\leq\frac{8.73016\cdot 10^{-7}}{\log x}.$ 
+ ∎ 
+ It is important to mention that the unconditional bounds above, being based on the computational results from [ 2 ] , are better for smaller values of $x$ than the conditional bounds [ 18 , Corollary 2] as this last result aims to give an asymptotic explicit improvement which isn’t necessarily optimal in the initial range. While it should be possible to blend these two results together we believe this would not give a strong improvement in the range we are interested in, and we will thus not further pursue this idea.
+ Lemma 8 . 
+ Let $z>\exp(1000)$ . Then for all $9551\leq u<z$ we have 
+ $\prod_{u\leq p<z}\left(1-\frac{1}{p-1}\right)^{-1}<\left(1+\epsilon(u)\right)\frac{\log z}{\log u},$ 
+ with 
+ $\epsilon(u)=\left(1+\frac{1}{0.996u-1}\right)\left(1+\frac{1.5\cdot 10^{-4}}{\log u}+\frac{2.25\cdot 10^{-8}}{\log^{2}u}\right)\left(1+\frac{1}{u-1}+\frac{1}{(u-1)^{2}}\right)-1.$ 
+ (6) 
+ Proof.
+ We first note that 
+ $\prod_{u\leq p<z}\left(1-\frac{1}{p-1}\right)^{-1}=\prod_{u\leq p<z}\left(\frac{(p-1)^{2}}{p(p-2)}\right)\prod_{u\leq p<z}\left(1-\frac{1}{p}\right)^{-1}.$ 
+ By Lemma 6 we then have 
+ $\displaystyle\prod_{u\leq p<z}\left(\frac{(p-1)^{2}}{p(p-2)}\right)$ 
+ $\displaystyle=\prod_{u\leq p<z}\left(1+\frac{1}{p(p-2)}\right)$ 
+ $\displaystyle\leq\prod_{0.996u\leq p<z}\left(1+\frac{1}{p^{2}}\right)$ 
+ $\displaystyle\leq\prod_{0.996u\leq p<z}\left(1+\frac{1}{p^{2}}\right)$ 
+ $\displaystyle\leq 1+\sum_{n\geq 0.996u}\frac{1}{n^{2}}\leq 1+\frac{1}{0.996u-1}.$ 
+ Thus, 
+ $\prod_{u\leq p<z}\left(1-\frac{1}{p-1}\right)^{-1}<\left(1+\frac{1}{0.996u-1}\right)\prod_{u\leq p<z}\left(1-\frac{1}{p}\right)^{-1}.$ 
+ (7) 
+ Next, we note that 
+ $\prod_{u\leq p<z}\left(1-\frac{1}{p}\right)^{-1}=\exp\left(-\sum_{u\leq p<z}\log\left(1-\frac{1}{p}\right)\right).$ 
+ (8) 
+ Now, by Lemma 7 
+ $\sum_{u\leq p<z}\frac{1}{p}\leq\sum_{p<z}\frac{1}{p}-\sum_{p<u}\frac{1}{p}\leq\log\log z-\log\log u+\frac{1.5\cdot 10^{-4}}{\log u}.$ 
+ (9) 
+ Using ( 8 ), ( 9 ) and that for $0<x\leq 1/2$ , 
+ $\log(1-x)\geq-x-x^{2},\quad e^{x}\leq 1+x+x^{2},$ 
+ we have, 
+ $\displaystyle\prod_{u\leq p<z}\left(1-\frac{1}{p}\right)^{-1}$ 
+ $\displaystyle\leq\frac{\log z}{\log u}\exp\left(\frac{1.5\cdot 10^{-4}}{\log u}\right)\exp\left(\sum_{p\geq u}\frac{1}{p^{2}}\right)$ 
+ $\displaystyle\leq\frac{\log z}{\log u}\left(1+\frac{1.5\cdot 10^{-4}}{\log u}+\frac{2.25\cdot 10^{-8}}{\log^{2}u}\right)\exp\left(\sum_{n\geq u}\frac{1}{n^{2}}\right)$ 
+ $\displaystyle\leq\frac{\log z}{\log u}\left(1+\frac{1.5\cdot 10^{-4}}{\log u}+\frac{2.25\cdot 10^{-8}}{\log^{2}u}\right)\left(1+\frac{1}{u-1}+\frac{1}{(u-1)^{2}}\right).$ 
+ (10) 
+ Using ( 7 ), ( 10 ) and $u>10^{8}$ then gives the desired result.
+∎ 
+ 4 An explicit bilinear form assuming GRH
+ We modify the explicit upper bound for the bilinear form from [ 1 ] under GRH.
+ Lemma 9 ( [ 1 , Lemma 31] ) . 
+ Let $a(n)$ be an arithmetic function with $|a(n)|\leq 1$ for all $n$ . Let $X,Y,Z\geq 25$ be real numbers with $Z<Y$ , and $q_{G}$ be as in Lemma 3 . Let $10^{9}\leq D^{*}$ be such that 
+ $\left(\frac{\sqrt{Y}\log D^{*}}{q_{G}(Y)\log Y\log 2}\right)^{2/3}\leq Z,$ 
+ then for all even $a\in\mathbb{Z}$ 
+ $\sum_{\begin{subarray}{c}d<D^{*}\\
+(a,d)=1\end{subarray}}\mu^{2}(d)\max\left|\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+np\equiv a(\text{mod }d)\end{subarray}}a(n)-\frac{1}{\varphi(d)}\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+(np,d)=1\end{subarray}}a(n)\right|\leq m(X,Y,D^{*})\frac{XY\log^{5/3}D^{*}\log^{1/3}Y}{Y^{1/6}},$ 
+ (11) 
+ where 
+ $\displaystyle m(X,Y,D^{*})$ 
+ $\displaystyle=2.81\penalty\ q_{G}^{1/3}(Y)+\frac{2.809}{q_{G}^{2/3}(Y)\sqrt{Y}\log Y}+\frac{1.721\log^{2/3}D^{*}}{q_{G}^{1/3}(Y)Y^{2/3}\log^{2/3}Y\log\log D^{*}}$ 
+ $\displaystyle+5.498\left(\frac{1}{\sqrt{X}}+\frac{1}{\sqrt{Y}}\right)\frac{Y^{1/6}\log^{1/3}D^{*}}{\log^{1/3}Y}+19.044\frac{D^{*}\log^{1/3}D^{*}}{XY^{5/6}\log^{1/3}Y}.$ 
+ We note that $m(X,Y,D^{*})$ is decreasing in $X,Y$ and increasing in $D^{*}$ . 
+ Proof.
+ By the orthogonality property of the Dirichlet characters 
+ $\displaystyle\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+np\equiv a(\text{mod }d)\end{subarray}}a(n)$ 
+ $\displaystyle=\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\end{subarray}}\frac{a(n)}{\varphi(d)}\sum_{\chi\text{ (mod $d$)}}\overline{\chi}(a)\chi(np)$ 
+ $\displaystyle=\frac{1}{\varphi(d)}\sum_{\chi\text{ (mod $d$)}}\overline{\chi}(a)\sum_{n<X}a(n)\chi(n)\sum_{Z\leq p<Y}\chi(p)$ 
+ $\displaystyle=\frac{1}{\varphi(d)}\sum_{\chi\neq\chi_{0,d}\text{ (mod $d$)}}\overline{\chi}(a)\sum_{n<X}a(n)\chi(n)\sum_{Z\leq p<Y}\chi(p)+\frac{1}{\varphi(d)}\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+(np,d)=1\end{subarray}}a(n),$ 
+ so the bilinear form is bounded by 
+ $\displaystyle\frac{\mu^{2}(d)}{\varphi(d)}\sum_{\chi\neq\chi_{0,d}\text{ (mod $d$)}}\left|\sum_{n<X}a(n)\chi(n)\right|\left|\sum_{Z\leq p<Y}\chi(p)\right|.$ 
+ Every non-trivial character $\chi$ mod $d$ can be uniquely factorized into $\chi=\chi_{0,s}\chi_{1}$ , with $d=sr$ , $r\neq 1$ , $\chi_{0,s}$ the principal character mod $s$ and $\chi_{1}$ a primitive character mod $r$ . Thus the upper bound above can be rewritten as follows 
+ $\displaystyle\sum_{\begin{subarray}{c}rs<D^{*}\\
+r\neq 1\\
+(rs,a)=1\end{subarray}}\frac{\mu^{2}(rs)}{\varphi(sr)}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$})}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\right|\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|,$ 
+ (12) 
+ where $*$ means that the sum is restricted to primitive characters. Let us note that conditions $r\neq 1$ , $(r,a)=1$ imply $r\geq 3$ for even $a$ . We begin by estimating the sum restricted to $3\leq r\leq D_{0}$ , with $D_{0}\leq\sqrt{Z}$ to be defined later. In this case 
+ $\displaystyle\sum_{\begin{subarray}{c}Z\leq p<Y\end{subarray}}\chi(p)=\sum_{a\text{ (mod $r$)}}\chi(a)\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\equiv a\text{ (mod $r$)}\end{subarray}}1=\sum_{a\text{ (mod $r$)}}\chi(a)(\pi(Y;r,a)-\pi(Z;r,a))+E(r),$ 
+ with $|E(r)|\leq 2\varphi(r)$ covering the potential cases when $Y$ or $Z$ is prime. Thus by Lemma 3 
+ $\displaystyle\left|\sum_{\begin{subarray}{c}Z\leq p<Y\end{subarray}}\chi(p)\right|$ 
+ $\displaystyle\leq\left|\sum_{a\text{ (mod $r$)}}\chi(a)\frac{\li(Y)-\li(Z)}{\varphi(r)}\right|+\varphi(r)\max\left\{q_{G}(Z)\sqrt{Z}\log Z,q_{G}(Y)\sqrt{Y}\log N\right\}+2\varphi(r)$ 
+ $\displaystyle=\varphi(r)\left(2+\max\left\{q_{G}(Z)\sqrt{Z}\log Z,q_{G}(Y)\sqrt{Y}\log Y\right\}\right)$ 
+ $\displaystyle\leq\varphi(r)\left(2+q_{G}(Y)\sqrt{Y}\log Y\right)\quad\text{for}\quad 25\leq Z<Y,$ 
+ hence 
+ $\displaystyle\sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|$ 
+ $\displaystyle\leq\varphi^{2}(r)\left(2+q_{G}(Y)\sqrt{Y}\log Y\right)+\sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\omega(s)$ 
+ $\displaystyle\leq D_{0}\left(\frac{1.3841\log D^{*}}{\log\log D^{*}}+2D_{0}+D_{0}q_{G}(Y)\sqrt{Y}\log Y\right).$ 
+ By Lemma 5 we get 
+ $\displaystyle\sum_{\begin{subarray}{c}rs<D^{*}\\
+r\leq D_{0}\end{subarray}}\frac{\mu^{2}(rs)}{\varphi(rs)}\penalty\ \penalty\ $ 
+ $\displaystyle\sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\right|\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|$ 
+ (13) 
+ $\displaystyle\leq D_{0}X\left(\frac{1.3841\log D^{*}}{\log\log D^{*}}+2D_{0}+D_{0}q_{G}(Y)\sqrt{Y}\log Y\right)\left(\sum_{l\leq D^{*}}\frac{\mu^{2}(l)}{\varphi(l)}\right)$ 
+ $\displaystyle\leq 1.1D_{0}X\log D^{*}\left(\frac{1.3841\log D^{*}}{\log\log D^{*}}+2D_{0}+D_{0}q_{G}(Y)\sqrt{Y}\log Y\right).$ 
+ (14) 
+ We are now left with estimating the sum in ( 12 ) restricted to $r\geq D_{0}$ , which can be bounded by 
+ $\sum_{\begin{subarray}{c}s<D^{*}\end{subarray}}\frac{\mu^{2}(s)}{\varphi(s)}\sum_{\begin{subarray}{c}D_{0}<r<D^{*}\end{subarray}}\frac{1}{\varphi(r)}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\right|\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|.$ 
+ (15) 
+ To do so, we divide the interval $D_{0}\leq r\leq D^{*}$ into dyadic subintervals 
+ $D_{k}\leq r\leq 2D_{k},\quad\text{where}\quad D_{k}=2^{k}D_{0},\quad 0\leq k\leq\frac{\log(D^{*}/D_{0})}{\log 2}.$ 
+ Using Cauchy’s inequality and the large sieve inequality [ 6 , Theorem 4, p. 160] we obtain 
+ $\displaystyle\sum_{\begin{subarray}{c}D_{k}\leq r<2D_{k}\end{subarray}}\frac{1}{\varphi(r)}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\right|\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|$ 
+ $\displaystyle\leq\frac{1}{D_{k}}\sum_{\begin{subarray}{c}D_{k}\leq r<2D_{k}\end{subarray}}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left(\frac{r}{\varphi(r)}\right)^{1/2}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\left(\frac{r}{\varphi(r)}\right)^{1/2}\right|\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|$ 
+ $\displaystyle\leq\frac{1}{D_{k}}\left(\sum_{D_{k}\leq r<2D_{k}}\frac{r}{\varphi(r)}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\right|^{2}\right)^{\frac{1}{2}}\cdot\left(\sum_{D_{k}\leq r<2D_{k}}\frac{r}{\varphi(r)}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|^{2}\right)^{\frac{1}{2}}$ 
+ $\displaystyle\leq\frac{1}{D_{k}}\left((X+12D_{k}^{2})(Y+12D_{k}^{2})XY\right)^{\frac{1}{2}}$ 
+ $\displaystyle\leq\left(144(D^{*})^{2}+12(X+Y)+\frac{XY}{D_{0}^{2}}\right)^{1/2}(XY)^{1/2}$ 
+ $\displaystyle\leq\left(12D^{*}+2\sqrt{3}(\sqrt{X}+\sqrt{Y})\sqrt{XY}+\frac{XY}{D_{0}}\right).$ 
+ (16) 
+ Using the bound above for $0\leq k\leq\frac{\log(D^{*}/D_{0})}{\log 2}$ and Lemma 5 , we can bound ( 15 ) as follows 
+ $\displaystyle\sum_{\begin{subarray}{c}s<D^{*}\end{subarray}}\frac{\mu^{2}(s)}{\varphi(s)}\sum_{\begin{subarray}{c}D_{0}<r<D^{*}\end{subarray}}\frac{1}{\varphi(r)}\penalty\ \penalty\ \sideset{}{{}^{*}}{\sum}_{\chi\text{ (mod $r$)}}\left|\sum_{\begin{subarray}{c}n<X\\
+(n,s)=1\end{subarray}}a(n)\chi(n)\right|\left|\sum_{\begin{subarray}{c}Z\leq p<Y\\
+p\nmid s\end{subarray}}\chi(p)\right|$ 
+ $\displaystyle\leq\frac{1.1}{\log 2}\log^{2}D^{*}\left(12D^{*}+2\sqrt{3}(\sqrt{X}+\sqrt{Y})\sqrt{XY}+\frac{XY}{D_{0}}\right).$ 
+ (17) 
+ We choose the optimal value for $D_{0}$ by making the asymptotically main terms of ( 14 ) and ( 17 ) equal, and get 
+ $D_{0}=\left(\frac{\sqrt{Y}\log D^{*}}{q_{G}(Y)\log Y\log 2}\right)^{1/3}.$ 
+ Then ( 14 ) is less than 
+ $\displaystyle\frac{XY\log^{5/3}D^{*}\log^{1/3}Y}{Y^{1/6}}\Bigg($ 
+ $\displaystyle 1.405\penalty\ q_{G}^{1/3}(Y)$ 
+ $\displaystyle+\frac{2.809}{q_{G}^{2/3}(Y)\sqrt{Y}\log Y}+\frac{1.721\log^{2/3}D^{*}}{q_{G}^{1/3}(Y)Y^{2/3}\log^{2/3}Y\log\log D^{*}}\Bigg),$ 
+ whereas ( 17 ) is bounded by 
+ $\displaystyle\frac{XY\log^{5/3}D^{*}\log^{1/3}Y}{Y^{1/6}}\Bigg($ 
+ $\displaystyle 1.405\penalty\ q_{G}^{1/3}(Y)$ 
+ $\displaystyle+5.498\left(\frac{1}{\sqrt{X}}+\frac{1}{\sqrt{Y}}\right)\frac{Y^{1/6}\log^{1/3}D^{*}}{\log^{1/3}Y}+19.044\frac{D^{*}\log^{1/3}D^{*}}{XY^{5/6}\log^{1/3}Y}\Bigg).$ 
+ The bounds above with ( 12 ) allow us to complete the proof of the lemma.
+∎ 
+ 5 Outline of the proof
+ We will use the ideas from [ 1 ] and from [ 13 ] and keep notations form these works.
+ Some of the definitions that will be presented in this section were previously introduced. We decided to include them here to ease readability and make this section self-contained.
+ Fix
+ $z=N^{\frac{1}{8}},\quad y=N^{\frac{1}{3}}.$ 
+ We shall consider the sets
+ $\mathbb{P}=\{p\nmid N\},\quad A=\left\{N-p:p\leq N,p\in\mathbb{P}\right\},\quad A_{p}=\left\{a\in A:p|a\right\}\quad A_{d}=\bigcap_{p|d}A_{p},$ 
+ $B=\left\{N-p_{1}p_{2}p_{3}:z\leq p_{1}<y\leq p_{2}\leq p_{3},p_{1}p_{2}p_{3}<N,(p_{1}p_{2}p_{3},N)=1\right\},$ 
+ where $p,p_{1},p_{2},p_{3}$ denote prime numbers.
+We clearly have $\left|A\right|=\pi(N)-\omega(N)$ and $\left|A_{d}\right|=\pi(N;d,N)-\omega(N;d,N)$ , where $\omega(n;q,a)$ denotes the number of prime factors of $n$ equal $a\pmod{q}$ .
+We also set
+ $P(z)=\prod_{\begin{subarray}{c}p<z\\
+p\in\mathbb{P}\end{subarray}}p,\quad V(z)=\prod_{p|P(z)}\left(1-\frac{1}{p-1}\right),\quad S(A,n)=\left|A-\bigcup_{p|n}A_{p}\right|.$ 
+ The following result of Chen is a key component in the proof of our main theorem.
+ Lemma 10 . 
+ [ 13 , Theorem 10.2] 
+ $\pi_{2}(N)>S(A,\mathbb{P},z)-\frac{1}{2}\sum_{z\leq q<y}S(A_{q},\mathbb{P},z)-\frac{1}{2}S(B,\mathbb{P},y)-2N^{\frac{7}{8}}-N^{\frac{1}{3}}.$ 
+ Thus, to prove Theorem 3 , it suffices to give a good lower bound for $S(A,\mathbb{P},z)$ and upper bounds for $S(B,\mathbb{P},z)$ and $S(A_{q},\mathbb{P},z)$ for each prime $q$ with $z\leq q<y$ using the linear sieve.
+We will now introduce some useful lemmas in the context of Chen’s theorem.
+ Lemma 11 . 
+ For $x\geq 8$ we have 
+ $V(x)=\frac{U_{N}}{\log x}\left(1+\frac{\theta(3\log x+5)}{8\pi\sqrt{x}}\right)\left(1+\frac{2\theta}{x}\right)\left(1+\frac{8\theta\log N}{x}\right)\left(1+\frac{\theta}{x-1}\right),$ 
+ where $|\theta|\leq 1$ and 
+ $U_{N}=2e^{\gamma}\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right)\prod_{\begin{subarray}{c}p>2\\
+p|N\end{subarray}}\frac{p-1}{p-2}.$ 
+ In particular, when $x=N^{1/8}\geq(4\cdot 10^{18})^{1/8}$ , we have 
+ $\frac{U_{N}}{\log x}\left(1-\frac{0.62\log N}{N^{\frac{1}{16}}}\right)<V(x)<\frac{U_{N}}{\log x}\left(1+\frac{0.62\log N}{N^{\frac{1}{16}}}\right)$ 
+ and, when $x=N^{1/3}\geq(4\cdot 10^{18})^{1/3}$ , we have 
+ $\frac{U_{N}}{\log x}\left(1-\frac{0.06\log N}{N^{\frac{1}{6}}}\right)<V(x)<\frac{U_{N}}{\log x}\left(1+\frac{0.06\log N}{N^{\frac{1}{6}}}\right)$ 
+ Proof.
+ Follows from the proof of [ 13 , Theorem 10.3] , making use of [ 18 , Corollary 3] .
+∎ 
+ Lemma 12 . 
+ For all $N\geq\exp(\exp(15))$ 1 1 
+ 1 
+ We can assume $N>\exp(\exp(15))$ since the final bound for $N$ is higher. we have 
+ $\displaystyle\frac{N}{\log N}\leq|A|\leq\left(1+4\cdot 10^{-7}\right)\cdot\frac{N}{\log N}.$ 
+ Proof.
+ By definition of the set $A$ , for $N\geq 3$ , 
+ $||A|-\pi(N)|\leq\omega(N)\leq\frac{1.3841\log N}{\log\log N},$ 
+ hence by ( 1 ), 
+ $\displaystyle\li(N)-\frac{\sqrt{N}\log N}{8\pi}-\frac{1.3841\log N}{\log\log N}\leq|A|\leq\li(N)+\frac{\sqrt{N}\log N}{8\pi}+\frac{1.3841\log N}{\log\log N}.$ 
+ The statement of the lemma now follows from the bound for $\li(N)$ below 
+ $1+\frac{1}{\log N}\leq\li(N)\leq 1+\frac{1}{\log N}+\frac{3}{\log^{2}N}\quad\text{for}\quad N\geq\exp(11),$ 
+ combined with $N\geq\exp(\exp(15))$ .
+∎ 
+ 5.1 Lower bound for $S(A,\mathbb{P},z)$ 
+ Theorem 5 . 
+ Assume that GRH holds. Let $\alpha_{1}$ , $N\geq X_{2}\geq 4\cdot 10^{18}$ , $z=N^{1/8}$ , and $y=N^{1/3}$ be such that 
+ $\frac{\sqrt{X_{2}}}{\log^{A+1}X_{2}}\geq 45,\quad\frac{N^{\alpha_{1}}}{\log^{A+1}N}\geq\exp\left(u\right),\quad 0<\alpha_{1}<\frac{1}{8},$ 
+ (18) 
+ with $u\leq 10^{18}$ such that 
+ $\epsilon:=\epsilon(u)<\frac{1}{63},$ 
+ (19) 
+ where $\epsilon(u)$ is defined by ( 6 ).
+Then 
+ $\displaystyle S(A,\mathbb{P},z)$ 
+ $\displaystyle>8\frac{U_{N}N}{\log^{2}N}\left(1-\frac{0.62\log X_{2}}{X_{2}^{\frac{1}{16}}}\right)\Bigg(\frac{2e^{\gamma}\log(3-8\alpha_{1})}{4-8\alpha_{1}}-\epsilon C_{2}(\epsilon)\frac{3e^{8\alpha_{1}-2}}{4-8\alpha_{1}}$ 
+ $\displaystyle\qquad\qquad-\frac{1}{8}\left(1-\frac{0.62\log X_{2}}{X_{2}^{\frac{1}{16}}}\right)^{-1}\left(2e^{\gamma}\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right)\right)^{-1}\frac{c_{G}(X_{2})}{\log^{A-2}N}\Bigg),$ 
+ with $c_{G}$ defined in Lemma 14 below, $q_{G}$ is defined by Lemma 3 and $C_{2}(\cdot)$ from Table 1 . 
+ Proof.
+ We will apply Theorem 4 with $A$ , $z$ , $\mathbb{P}$ defined above, and thus, with $r(d)=|A_{d}|-|A|/\varphi(d)$ . We set 
+ $\mathbb{Q}:=\mathbb{Q}(u)=\{p\in\mathbb{P},\penalty\ p<u\},\quad D=N^{\frac{1}{2}-\alpha},\quad g(p)=\frac{1}{p-1}\quad\text{for }p\in\mathbb{P}.$ 
+ We can check that all the assumptions of Theorem 4 hold: $D\geq z^{2}$ by ( 18 ), and ( 2 ) holds with $\epsilon=\epsilon(u)$ by ( 19 ) and 8 .
+Hence, we get 
+ $\displaystyle S(A,\mathbb{P},z)$ 
+ $\displaystyle>(f(s)-\epsilon C_{2}(\epsilon)e^{2}h(s))V(z)|A|-\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD\end{subarray}}|r(d)|$ 
+ $\displaystyle\geq\frac{8U_{N}N}{\log^{2}N}\left(1-\frac{0.62\log N}{N^{\frac{1}{16}}}\right)(f(s)-\epsilon C_{2}(\epsilon)e^{2}h(s))-\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD\end{subarray}}|r(d)|$ 
+ $\displaystyle\geq\frac{8U_{N}N}{\log^{2}N}\left(1-\frac{0.62\log N}{N^{\frac{1}{16}}}\right)\left(\frac{2e^{\gamma}\log(3-8\alpha_{1})}{4-8\alpha_{1}}-\epsilon C_{2}(\epsilon)\frac{3e^{8\alpha_{1}-2}}{4-8\alpha_{1}}\right)-\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD\end{subarray}}|r(d)|.$ 
+ In the last line we used $s=\frac{\log D}{\log z}=4-8\alpha_{1}\in[3,4]$ , so that $f(s)=\frac{2e^{\gamma}\log(s-1)}{s}$ and $h(s)=3s^{-1}e^{-s}$ . It remains to bound the error term. We note that by Lemma 2 and ( 18 ), 
+ $QD\leq N^{\frac{1}{2}-\alpha_{1}}\prod_{p<u}p\leq N^{\frac{1}{2}-\alpha_{1}}\exp(\theta(u))\leq N^{\frac{1}{2}-\alpha_{1}}\exp\left(u\right)\leq\frac{\sqrt{N}}{\log^{A+1}N},$ 
+ so Lemmas 13 and 14 below complete the proof of the theorem.
+∎ 
+ For the next lemma we define
+ $E_{\pi}(x;k,l)=\pi(x;k,l)-\frac{\pi(x)}{\varphi(k)}.$ 
+ Lemma 13 . 
+ Suppose $N\geq X_{2}\geq 4\cdot 10^{18}$ , $A\geq-1$ , and $H=\frac{\sqrt{N}}{\log^{A+1}N}$ . Then 
+ $\sum_{\begin{subarray}{c}d\leq H\\
+(d,N)=1\end{subarray}}\mu^{2}(d)|E_{\pi}(N;d,N)|\leq\frac{p_{G}(X_{2})N}{\log^{A}N}$ 
+ with 
+ $\displaystyle p_{G}(X_{2})=0.65(0.02+q_{G}(X_{2}))\leq 0.429\quad\text{for}\quad X_{2}\geq 4\cdot 10^{18},$ 
+ and $q_{G}(X_{2})$ defined in Lemma 3 . 
+ Proof.
+ If $d=1$ , then $|E_{\pi}(N;d,N)|=0$ , so the upper bound from the statement holds. Suppose $d>1$ , then $3\leq d$ since $(d,N)=1$ and $N$ is even. By the triangle inequality 
+ $\displaystyle|E_{\pi}(N;d,N)|$ 
+ $\displaystyle\leq\left|\pi(N;d,N)-\frac{\li(N)}{\varphi(d)}\right|+\frac{1}{\varphi(d)}|\li(N)-\pi(N)|,$ 
+ where the first term can be bounded by Lemma 3 and the bound for the second one is provided by [ 18 , Corollary 1] 
+ $\frac{1}{\varphi(d)}|\li(N)-\pi(N)|\leq\frac{1}{16\pi}\sqrt{N}\log N\quad\text{for}\quad 2.657\leq N.$ 
+ Thus, 
+ $\displaystyle|E_{\pi}(N;d,N)|\leq(0.02+q_{G}(X_{2}))\sqrt{N}\log N,$ 
+ which leads to the following bound 
+ $\displaystyle\sum_{\begin{subarray}{c}d\leq H\\
+(d,N)=1\end{subarray}}\mu^{2}(d)|E_{\pi}(N;d,N)|$ 
+ $\displaystyle\leq 0.65H(0.02+q_{G}(X_{2}))\sqrt{N}\log N$ 
+ $\displaystyle\leq 0.65(0.02+q_{G}(X_{2}))\frac{N}{\log^{A}N},$ 
+ by Lemma 5 .
+∎ 
+ Lemma 14 . 
+ Suppose all the conditions from Lemma 13 are satisfied. Then 
+ $\sum_{\begin{subarray}{c}d\leq H\\
+(d,N)=1\end{subarray}}\mu^{2}(d)|r(d)|\leq\frac{c_{G}(X_{2})N}{\log^{A}N},$ 
+ (20) 
+ with 
+ $\displaystyle c_{G}(X_{2})$ 
+ $\displaystyle=p_{G}(X_{2})+\frac{0.9}{\sqrt{X_{2}}\log\log X_{2}}\leq 0.429\quad\text{for}\quad X_{2}\geq 4\cdot 10^{18}.$ 
+ Proof.
+ We note that 
+ $r(d)=|A_{d}|-\frac{|A|}{\varphi(d)},$ 
+ hence 
+ $|r(d)|\leq|E_{\pi}(N;d,N)|+\omega(N).$ 
+ From Lemmas 4 , 5 and 13 , we have 
+ $\displaystyle\sum_{\begin{subarray}{c}d\leq H\\
+(d,N)=1\end{subarray}}\mu^{2}(d)|r(d)|$ 
+ $\displaystyle\leq\frac{p_{G}(X_{2})N}{\log^{A}N}+0.65\frac{\sqrt{N}}{\log^{A+1}N}\cdot\frac{1.3841\log N}{\log\log N}$ 
+ $\displaystyle\leq\frac{N}{\log^{A}N}\left(p_{G}(X_{2})+\frac{0.9}{\sqrt{X_{2}}\log\log X_{2}}\right).$ 
+ ∎ 
+ 5.2 An upper bound for $\sum_{z\leq q<y}S(A_{q},\mathbb{P},z)$ 
+ Theorem 6 . 
+ Assume that GRH holds. Let $\alpha_{2}$ , $N\geq X_{2}\geq\exp(\exp(15))$ , $z=N^{1/8}$ , and $y=N^{1/3}$ be such that 
+ $\frac{\sqrt{X_{2}}}{\log^{A+1}X_{2}}\geq 10^{9},\quad\frac{N^{\alpha_{2}}}{\log^{A+1}N}\geq\exp\left(u\right),\quad 0<\alpha_{2}<\frac{1}{24},$ 
+ (21) 
+ with $u\leq 10^{18}$ such that 
+ $\epsilon:=\epsilon(u)<\frac{1}{63},$ 
+ (22) 
+ where $\epsilon(u)$ is defined by ( 6 ).
+Let 
+ $k_{x}=8\left(\frac{1}{6}-x\right),$ 
+ then 
+ $\displaystyle\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}S(A_{q},\mathbb{P},z)\leq\frac{8U_{N}N}{\log^{2}N}\left(l_{1}(X_{2})+\frac{l_{2}(X_{2})}{\log^{A-3}N}+\frac{l_{3}(X_{2})}{\log^{A-1}N}\right).$ 
+ where 
+ $\displaystyle l_{1}(X_{2})$ 
+ $\displaystyle=(1+3\cdot 10^{-7})\left(1+\frac{0.62\log X_{2}}{X_{2}^{\frac{1}{16}}}\right)\frac{X_{2}^{1/8}}{X_{2}^{1/8}-1}\Bigg(\frac{e^{\gamma}}{4}\Bigg(\frac{\log(6)+\log\left(\frac{3-8\alpha_{2}}{3-18\alpha_{2}}\right)}{\left(\frac{1}{2}-\alpha_{2}\right)}$ 
+ $\displaystyle+\frac{512}{k_{\alpha_{2}}\log^{2}X_{2}}\Bigg)+\left(\log\frac{8}{3}+\frac{64}{\log^{2}X_{2}}\right)\epsilon C_{1}(\epsilon)e^{2}h(k_{\alpha_{2}})\Bigg),$ 
+ $\displaystyle l_{2}(X_{2})$ 
+ $\displaystyle=\frac{c_{G}(X_{2})}{8}\left(0.55+\frac{1}{\log X_{2}}\right)\left(2e^{\gamma}\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right)\right)^{-1},$ 
+ $\displaystyle l_{3}(X_{2})$ 
+ $\displaystyle=\left(1+\frac{0.62\log X_{2}}{X_{2}^{\frac{1}{16}}}\right)\left(\frac{2e^{\gamma}}{k_{\alpha}}+\epsilon C_{1}(\epsilon)e^{2}h(k_{\alpha})\right)c_{G}(X_{2}),$ 
+ with $p_{G}(X_{2})$ defined in Lemma 13 and $C_{1}(\cdot)$ from Table 1 . 
+ Proof.
+ Let $q$ be a prime with $z\leq q<y$ . If $q|N$ , then for every $N-p\in A_{q}$ , $q$ divides both $N$ and $p$ . The latter cannot be achieved since $(p,N)=1$ . Thus, $S(A_{q},\mathbb{P},z)=0$ for $(q,N)\neq 1$ . Now we assume $(q,N)=1$ . 
+ We will proceed as in the proof of [ 1 , Theorem 47] . Namely, we apply the upper bound linear sieve to get 
+ $S(A_{q},\mathbb{P},z)<(F(s_{q})+\epsilon C_{1}(\epsilon)e^{2}h(s_{q}))V(z)|A_{q}|+R_{q},$ 
+ (23) 
+ with 
+ $R_{q}=\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD_{q}\end{subarray}}|r_{q}(d)|,\quad r_{q}(d)=|A_{qd}|-\frac{|A_{q}|}{\varphi(d)},$ 
+ $Q=Q(u),\quad D_{q}=\frac{D}{q}=\frac{N^{\frac{1}{2}-\alpha_{2}}}{q}\geq z,\quad\text{and}\quad s_{q}=\frac{\log D_{q}}{\log z}.$ 
+ Hence, we are left with bounding 
+ $\displaystyle\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}S(A_{q},\mathbb{P},z)$ 
+ $\displaystyle\leq 8U_{N}\left(1+\frac{0.62\log N}{N^{\frac{1}{16}}}\right)\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}\left|A_{q}\right|\left(\frac{F(s_{q})+\epsilon C_{1}(\epsilon)e^{2}h(s_{q})}{\log N}\right)$ 
+ (24) 
+ $\displaystyle+\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}R_{q}.$ 
+ (25) 
+ We will bound the error term ( 25 ). Since $d|P(z)$ , $d$ is coprime to $q\geq z$ , and thus $\varphi(qd)=\varphi(q)\varphi(d)$ , so we have 
+ $\displaystyle r_{q}(d)$ 
+ $\displaystyle=|A_{qd}|-\frac{|A_{q}|}{\varphi(d)}$ 
+ $\displaystyle=|A_{qd}|-\frac{|A|}{\varphi(qd)}+\frac{|A|}{\varphi(qd)}-\frac{|A_{q}|}{\varphi(d)}$ 
+ $\displaystyle=r(qd)+\frac{r(q)}{\varphi(d)},$ 
+ and hence 
+ $\displaystyle\sum_{\begin{subarray}{c}z\leq q<y\\
+(q,N)=1\end{subarray}}R_{q}$ 
+ $\displaystyle\leq\sum_{\begin{subarray}{c}z\leq q<y\\
+(q,N)=1\end{subarray}}\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD_{q}\end{subarray}}\left|r(qd)\right|+\sum_{\begin{subarray}{c}z\leq q<y\\
+(q,N)=1\end{subarray}}\left|r(q)\right|\sum_{\begin{subarray}{c}d|P(z)\\
+d<QD_{q}\end{subarray}}\frac{1}{\varphi(d)}$ 
+ $\displaystyle\leq\sum_{\begin{subarray}{c}d^{\prime}<QD\\
+(d^{\prime},N)=1\end{subarray}}\left|r(d^{\prime})\right|+\sum_{\begin{subarray}{c}z\leq q<y\\
+(q,N)=1\end{subarray}}\left|r(q)\right|\sum_{d<QD}\frac{\mu^{2}(d)}{\varphi(d)}.$ 
+ To obtain the last line we note that from $qd=q^{\prime}d^{\prime}$ with $z\leq q,q^{\prime}<y$ and $d,d^{\prime}|P(z)$ we get $q=q^{\prime}$ and $d=d^{\prime}$ .
+By ( 21 ) and Lemma 2 , $QD\leq\frac{\sqrt{N}}{\log^{A+1}N}$ , so 
+ $\displaystyle\sum_{\begin{subarray}{c}d^{\prime}<QD\\
+(d^{\prime},N)=1\end{subarray}}\left|r(d^{\prime})\right|\leq\frac{c_{G}(X_{2})N}{\log^{A}N},$ 
+ with $c_{G}$ defined in Lemma 14 . By ( 21 ), $y\leq\frac{\sqrt{N}}{\log^{A+1}N}$ , so we can use Lemmas 5 and 14 to get 
+ $\displaystyle\sum_{\begin{subarray}{c}z\leq q<y\\
+(q,N)=1\end{subarray}}\left|r(q)\right|\sum_{d<QD}\frac{\mu^{2}(d)}{\varphi(d)}\leq\frac{0.55\penalty\ c_{G}(X_{2})N}{\log^{A-1}N}.$ 
+ Let us bound the main term ( 24 ). Since $0<\alpha_{2}<\frac{1}{24}$ , 
+ $\displaystyle s_{q}=\frac{\log D_{q}}{\log z}=8\left(\frac{1}{2}-\alpha_{2}-\frac{\log q}{\log N}\right)\in[1,3],$ 
+ so $F(s_{q})=\frac{2e^{\gamma}}{s_{q}}$ by [ 13 , Theorem 9.8] , hence by using $A_{q}=\frac{|A|}{q-1}+r(q)$ we get 
+ $\displaystyle\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}\left|A_{q}\right|\left(\frac{F(s_{q})+\epsilon C_{1}(\epsilon)e^{2}h(s_{q})}{\log N}\right)$ 
+ $\displaystyle\leq\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}\frac{|A|}{q-1}\left(\frac{e^{\gamma}}{4\log D/q}+\frac{\epsilon C_{1}(\epsilon)e^{2}h(s_{q})}{\log N}\right)$ 
+ (26) 
+ $\displaystyle+\left(\frac{e^{\gamma}}{4\log D/y}+\frac{\epsilon C_{1}(\epsilon)e^{2}h(k_{\alpha})}{\log N}\right)\frac{c_{G}(X_{2})N}{\log^{A}N}.$ 
+ We repeat the argument from the proof of [ 1 , Theorem 47] to bound the first line in ( 26 ) above. By [ 9 , Lemma 1 (ii)] we get 
+ $\displaystyle\sum_{\begin{subarray}{c}z\leq q<y\\
+q\nmid N\end{subarray}}\frac{1}{q\log D/q}$ 
+ $\displaystyle\leq\sum_{z\leq q<y}\frac{1}{q\log D/q}\leq\int_{z}^{y}\frac{1}{t\log t\log D/t}\mathrm{d}t+\frac{64}{\log^{2}N}\frac{1}{\log D/y}$ 
+ $\displaystyle=\frac{\log(6)+\log\left(\frac{3-8\alpha_{2}}{3-18\alpha_{2}}\right)}{\left(\frac{1}{2}-\alpha_{2}\right)\log N}+\frac{64}{\left(\frac{1}{2}-\frac{1}{3}-\alpha_{2}\right)\log^{3}N},$ 
+ where we have used a substitution $t\to N^{\tau}$ to evaluate the integral.
+Using [ 16 , Theorem 5] , we have that 
+ $\displaystyle\sum_{z\leq p\leq y}\frac{1}{p}<\log\log y-\log\log z+\frac{1}{\log^{2}z},$ 
+ since $y\geq 286$ by the initial conditions on $N$ . We note that $z=N^{1/8}$ would be a prime number for an even integer $N$ only if $N=2^{8}=256$ , which would contradict ( 21 ). Thus, $z$ is not a prime, and 
+ $\displaystyle\sum_{z<p\leq y}\frac{1}{p}<\log\log y-\log\log z+\frac{1}{\log^{2}z}.$ 
+ Hence, we complete the proof by noting that ( 26 ) is at most 
+ $\displaystyle\begin{split}&\left|A\right|\frac{N^{1/8}}{N^{1/8}-1}\left(\frac{e^{\gamma}}{4}\left(\frac{\log(6)+\log\left(\frac{3-8\alpha_{2}}{3-18\alpha_{2}}\right)}{\left(\frac{1}{2}-\alpha_{2}\right)\log N}+\frac{512}{k_{\alpha_{2}}\log^{3}N}\right)+\left(\log\frac{8}{3}+\frac{64}{\log^{2}N}\right)\frac{\epsilon C_{1}(\epsilon)e^{2}h(k_{\alpha_{2}})}{\log N}\right),\end{split}$ 
+ where $|A|$ is bounded in Lemma 12 .
+∎ 
+ 5.3 An upper bound for $S(B,\mathbb{P},y)$ 
+ We will now prove an upper bound for $S(B,\mathbb{P},y)$ . This is obtained using Theorem 4 together with a bound on $B$ and introducing a bilinear form that allows to bound the error term using Lemma 9 .
+ Theorem 7 . 
+ Set $0<\epsilon_{1}<1$ . Let $N$ be a positive integer, and $\alpha_{3}$ be a real number satisfying 
+ $\frac{\sqrt{N}}{\log^{A+1}N}\geq 10^{9},\quad\frac{N^{\alpha_{3}}}{\log^{A+1}N}\geq\exp\left(u\right),\quad\quad 0\leq\alpha_{3}<1/16,$ 
+ (27) 
+ with $u\leq 10^{18}$ such that 
+ $\epsilon(u)<\frac{1}{63},$ 
+ (28) 
+ where $\epsilon(u)$ is defined by ( 6 ).
+Then we have 
+ $\displaystyle S(B,\mathbb{P},y)$ 
+ $\displaystyle\leq\frac{U_{N}N}{\log^{2}N}\Big(\left(1+\frac{0.06\log N}{N^{\frac{1}{6}}}\right)$ 
+ $\displaystyle\cdot\left(\frac{2}{\frac{1}{2}-\alpha_{3}}e^{\gamma}+3\epsilon C_{1}(\epsilon)\right)\left(1+\epsilon_{1}\right)\left(\frac{\log y\left(\li(y)-\sqrt{y}\log y/(8\pi)\right)}{y}\right)$ 
+ $\displaystyle\cdot\left(\overline{c}+\frac{64\log\frac{26}{21}}{\log^{2}N}+\left(\log\left(\frac{8}{3}\right)+\frac{64}{\log^{2}N}\right)\left(\frac{3\log(1+\epsilon_{1}))}{\log N}+\frac{27}{\log^{2}N}\right)\right)$ 
+ $\displaystyle+\left(2e^{\gamma}\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right)\right)^{-1}\frac{N^{-1/48}(1+\epsilon_{1})\log^{5}N}{\log(1+\epsilon_{1})}$ 
+ $\displaystyle\cdot\Bigg[0.046\cdot m\left(N^{2/3},(1+\epsilon_{1})N^{1/8},\frac{\sqrt{N}}{\log^{A+1}N}\right)(1+\epsilon_{1})^{-1/6}+0.159N^{-\frac{5}{48}}\Bigg]\Big),$ 
+ with $\overline{c}$ defined in Lemma 15 , $m(\cdot)$ defined in Lemma 9 , and $C_{1}(\cdot)$ from Table 1 . 
+ We start by recalling that
+ $B=\left\{N-p_{1}p_{2}p_{3}:z\leq p_{1}<y\leq p_{2}\leq p_{3},\penalty\ p_{1}p_{2}p_{3}<N,(p_{1}p_{2}p_{3},N)=1\right\},$ 
+ where $p_{1},p_{2},p_{3}$ denote prime numbers.
+We now need to drop the restriction $(p_{1},N)=1$ and relax the condition $p_{1}p_{2}p_{3}<N$ , so that $p_{1}$ and $p_{2}p_{3}$ will range over independent intervals introducing a bilinear form that we will bound using Lemma 9 .
+ Let us fix $0<\epsilon_{1}<1$ and let $j$ be a non-negative integer, such that
+ $w_{j}:=z(1+\epsilon_{1})^{j}<y,$ 
+ which implies
+ $j<\frac{\log(y/z)}{\log(1+\epsilon_{1})}.$ 
+ We introduce sets
+ $\displaystyle B^{(j)}=\{N-p_{1}p_{2}p_{3}:z\leq p_{1}<y\leq p_{2}\leq p_{3},w_{j}p_{2}p_{3}<N,(p_{2}p_{3},N)=1,\penalty\ w_{j}\leq p_{1}<w_{j}(1+\epsilon_{1})\},$ 
+ for
+ $0\leq j\leq j_{0}=\left\lceil\frac{\log y/z}{\log(1+\epsilon_{1})}\right\rceil-1.$ 
+ (29) 
+ Let $\overline{B}=\bigcup_{j}B^{(j)}$ , then $B\subseteq\overline{B}$ , so we have
+ $S(B,\mathbb{P},y)\leq S(\overline{B},\mathbb{P},y)=\sum_{j\leq j_{0}}S(B^{(j)},\mathbb{P},y),$ 
+ (30) 
+ since $B^{(j)}$ are disjoint. We will apply Theorem 4 to sets $B^{(j)}$ . Let us take $0<\alpha_{3}<1/16$ , $N$ and $u$ satisfying ( 27 ) and ( 28 ), and denote $D=N^{\frac{1}{2}-\alpha_{3}}$ , $Q=Q(u)$ , then we have
+ $D\geq y,\quad QD\leq\frac{\sqrt{N}}{\log^{A+1}N},$ 
+ since $\alpha_{3}<1/6$ and by Lemma 2 respectively. We set
+ $s=\frac{\log D}{\log y}=\frac{3}{2}-3\alpha_{3}.$ 
+ (31) 
+ Then Theorem 4 gives
+ $S(B^{(j)},\mathbb{P},y)<\left|B^{(j)}\right|V(y)(F(s)+\epsilon C_{1}(\epsilon)e^{2}h(s))+R^{(j)},$ 
+ with
+ $R^{(j)}=\sum_{\begin{subarray}{c}d<DQ\\
+d|P(y)\end{subarray}}\left|r_{d}^{(j)}\right|,\quad\quad r_{d}^{(j)}=\left|B_{d}^{(j)}\right|-\frac{B^{(j)}}{\varphi(d)},\quad\text{and}\quad B_{d}^{(j)}=\sum_{\begin{subarray}{c}p_{1}p_{2}p_{3}\equiv N\pmod{d}\\
+z\leq p_{1}<y\leq p_{2}\leq p_{3},\penalty\ w_{j}\leq p_{1}<w_{j}(1+\epsilon_{1})\\
+w_{j}p_{2}p_{3}<N,\penalty\ (p_{2}p_{3},N)=1\end{subarray}}1.$ 
+ By Lemma 11 we have $V(y)<3\frac{U_{N}}{\log N}\left(1+\frac{0.06\log N}{N^{\frac{1}{6}}}\right)$ . By the definition of $s$ , $1\leq s\leq 2$ , and therefore $F(s)=\frac{2e^{\gamma}}{s}$ by [ 13 , p. 259] . Thus, for every $j$ 
+ $\displaystyle S(B^{(j)},\mathbb{P},y)<\left|B^{(j)}\right|\frac{U_{N}}{\log N}\left(1+\frac{0.06\log N}{N^{\frac{1}{6}}}\right)\left(\frac{2}{\frac{1}{2}-\alpha_{3}}e^{\gamma}+3\epsilon C_{1}(\epsilon)e^{2}h\left(\frac{3}{2}-3\alpha_{3}\right)\right)+R^{(j)}.$ 
+ Since $1\leq\frac{3}{2}-3\alpha_{3}\leq 2$ , we note that $h\left(\frac{3}{2}-3\alpha_{3}\right)=e^{-2}$ . Therefore, by ( 30 ),
+ $\displaystyle\begin{split}S(\overline{B},\mathbb{P},y)<\left|\overline{B}\right|\frac{U_{N}}{\log N}\left(1+\frac{0.06\log N}{N^{\frac{1}{6}}}\right)\left(\frac{2}{\frac{1}{2}-\alpha_{3}}e^{\gamma}+3\epsilon C_{1}(\epsilon)\right)+R,\end{split}$ 
+ (32) 
+ where $R=\sum_{j\leq j_{0}}R^{(j)}$ . We bound the main term first.
+ We can see that
+ $\left|B^{(j)}\right|\leq(\pi(w_{j}(1+\epsilon_{1}))-\pi(w_{j})+1)\cdot\left|\{(p_{2},p_{3}):y\leq p_{2}\leq p_{3},\penalty\ w_{j}p_{2}p_{3}<N,(p_{2}p_{3},N)=1\}\right|,$ 
+ $B\subseteq\overline{B}\subseteq\left\{N-p_{1}p_{2}p_{3}:z\leq p_{1}<y\leq p_{2}\leq p_{3},\penalty\ p_{1}p_{2}p_{3}<(1+\epsilon_{1})N\right\}.$ 
+ (33) 
+ We will now need an explicit upper bound for the cardinality of $\overline{B}$ that is obtained in a similar way as done by Nathanson in [ 13 , pp. 289–291] .
+ Lemma 15 . 
+ We have, assuming GRH and that $y\geq 2657$ , 
+ $\displaystyle\left|\overline{B}\right|\leq$ 
+ $\displaystyle\left(1+\epsilon_{1}\right)\left(\frac{\log y\left(\li(y)-\sqrt{y}\log y/(8\pi)\right)}{y}\right)N$ 
+ $\displaystyle\cdot\left(\frac{\overline{c}}{\log N}+\frac{64\log\frac{26}{21}}{\log^{3}N}+\left(\log\left(\frac{8}{3}\right)+\frac{64}{\log^{2}N}\right)\left(\frac{3\log(1+\epsilon_{1}))}{\log^{2}N}+\frac{27}{\log^{3}N}\right)\right),$ 
+ with 
+ $\overline{c}=\int_{1/8}^{1/3}\frac{\log(2-3\beta)}{\beta(1-\beta)}d\beta<0.363084.$ 
+ Proof.
+ With $(1+\epsilon_{1})N/(p_{1}p_{2})>p_{3}\geq y\geq 2657$ , by [ 18 , Corollary 1] we obtain 
+ $\pi\left(\frac{(1+\epsilon_{1})N}{p_{1}p_{2}}\right)\leq\left(1+\epsilon_{1}\right)\left(\frac{\log y\left(\li(y)-\sqrt{y}\log y/(8\pi)\right)}{y}\right)\frac{N}{p_{1}p_{2}\log(N/p_{1}p_{2})}.$ 
+ Now since $p_{1}<p_{2}\leq p_{3}$ and $p_{1}p_{2}p_{3}<(1+\epsilon_{1})N$ , we have $p_{1}p_{2}^{2}<(1+\epsilon_{1})N$ and 
+ $p_{3}<\frac{(1+\epsilon_{1})N}{p_{1}p_{2}}.$ 
+ Thus, from the definition ( 33 ) of $\overline{B}$ , 
+ $\displaystyle\left|\overline{B}\right|$ 
+ $\displaystyle\leq\sum_{\begin{subarray}{c}z\leq p_{1}<y\leq p_{2}\leq p_{3}\\
+p_{1}p_{2}p_{3}<(1+\epsilon_{1})N\end{subarray}}1\leq\sum_{\begin{subarray}{c}z\leq p_{1}<y\leq p_{2}\\
+p_{1}p_{2}^{2}<(1+\epsilon_{1})N\end{subarray}}\pi\left(\frac{(1+\epsilon_{1})N}{p_{1}p_{2}}\right)$ 
+ $\displaystyle\leq\left(1+\epsilon_{1}\right)\left(\frac{\log y\left(\li(y)-\sqrt{y}\log y/(8\pi)\right)}{y}\right)N\sum_{z\leq p_{1}<y}\frac{1}{p_{1}}\sum_{y\leq p_{2}<w}\frac{1}{p_{2}\log(N/p_{1}p_{2})},$ 
+ with $w=\sqrt{\frac{(1+\epsilon_{1})N}{p_{1}}}$ . 
+ We now introduce the functions $h_{p}(t)=\left(\log N/pt\right)^{-1}$ and 
+ $H(u)=\int_{y}^{\sqrt{N/u}}h_{u}(t)d\log\log t.$ 
+ Using [ 9 , Lemma 1 (ii)] and [ 17 , Theorem 5] , 
+ $\displaystyle\sum_{y\leq p_{2}<w}\frac{1}{p_{2}\log(N/p_{1}p_{2})}$ 
+ $\displaystyle\leq\int_{y}^{w}h_{p_{1}}(t)d\log\log t+\frac{h_{p_{1}}(w)}{\log^{2}y}$ 
+ $\displaystyle=H(p_{1})+\int_{\sqrt{\frac{N}{p_{1}}}}^{w}h_{p_{1}}(t)d\log\log t+\frac{h_{p_{1}}(w)}{\log^{2}y}$ 
+ $\displaystyle\leq H(p_{1})+\frac{10\log(1+\epsilon_{1})}{\log^{2}N}+\frac{27}{\log^{3}N}.$ 
+ Where, in the last step, we used 
+ $\int_{\sqrt{\frac{N}{p_{1}}}}^{w}h_{p_{1}}(t)d\log\log t\leq\frac{10\log(1+\epsilon_{1})}{\log^{2}N},$ 
+ obtained by the change of variables $t=\sqrt{N/p_{1}}s$ , as done in [ 13 , p. 290] , and 
+ $h_{p_{1}}(w)=\frac{2}{\log\left(\frac{N}{(1+\epsilon_{1})p_{1}}\right)}\leq\frac{3}{\log N}.$ 
+ Therefore, also using [ 17 , Theorem 5] , 
+ $\displaystyle\sum_{z\leq p_{1}<y}\frac{1}{p_{1}}$ 
+ $\displaystyle\sum_{y\leq p_{2}<w}\frac{1}{p_{2}\log(N/p_{1}p_{2})}$ 
+ $\displaystyle\leq\sum_{z\leq p_{1}<y}\frac{H(p_{1})}{p_{1}}+\left(\log\frac{8}{3}+\frac{64}{\log^{2}N}\right)\left(\frac{10\log(1+\epsilon_{1})}{\log^{2}N}+\frac{27}{\log^{3}N}\right).$ 
+ We now note that $H(y)=0$ and, upon using the substitution $t=N^{\tau}$ in the definition of $H$ , $H(z)\leq\frac{0.56}{\log N}$ .
+Using [ 9 , Lemma 1 (ii)] and [ 17 , Theorem 5] and $\int_{z}^{y}H(u)d\log\log u=\frac{\overline{c}}{\log N}$ (see [ 13 , p. 291] ) we thus have 
+ $\displaystyle\sum_{z\leq p_{1}<y}\frac{H(p_{1})}{p_{1}}$ 
+ $\displaystyle<\int_{z}^{y}H(u)d\log\log u+\frac{H(z)}{\log^{2}z}$ 
+ $\displaystyle\leq\frac{\overline{c}}{\log N}+\frac{36}{\log^{3}N}.$ 
+ This concludes the proof of the lemma.
+∎ 
+ Now let us bound the error term of ( 32 ). By the definition of $r_{d}^{(j)}$ , we have
+ $r_{d}^{(j)}=\sum_{\begin{subarray}{c}p_{1}p_{2}p_{3}\equiv N\pmod{d}\\
+z\leq p_{1}<y\leq p_{2}\leq p_{3},\penalty\ w_{j}\leq p_{1}<w_{j}(1+\epsilon_{1})\\
+w_{j}p_{2}p_{3}<N,\penalty\ (p_{2}p_{3},N)=1\end{subarray}}1-\frac{1}{\varphi(d)}\sum_{\begin{subarray}{c}z\leq p_{1}<y\leq p_{2}\leq p_{3}\\
+w_{j}\leq p_{1}<w_{j}(1+\epsilon_{1})\\
+w_{j}p_{2}p_{3}<N,\penalty\ (p_{2}p_{3},N)=1\end{subarray}}1.$ 
+ We now add the condition $(p_{1}p_{2}p_{3},d)=1$ in the second sum. This is equivalent to $(p_{1},d)=1$ , since the condition $(p_{2}p_{3},d)=1$ already follows from the fact that $d$ divides $P(y)$ . Thus, adding the condition $(p_{1}p_{2}p_{3},d)=1$ in the second sum makes it decrease by at most
+ $\frac{1}{\varphi(d)}\sum_{\begin{subarray}{c}p_{1}p_{2}p_{3}<(1+\epsilon_{1})N\\
+p_{1}|d,p_{1}\geq z\end{subarray}}1\leq\frac{(1+\epsilon_{1})N}{\varphi(d)}\sum_{\begin{subarray}{c}p_{1}|d,p_{1}\geq z\end{subarray}}\frac{1}{p_{1}}\leq\frac{(1+\epsilon_{1})Nw(d)}{z\varphi(d)}.$ 
+ We set $a(n)$ to be the characteristic function of the set of integers $n=p_{2}p_{3}$ with $y\leq p_{2}<p_{3}$ and $(N,p_{2}p_{3})=1$ . Then, by applying Lemma 9 , we get for some $0\leq\theta\leq 1$ 
+ $r_{d}^{(j)}=\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+np\equiv N\text{ (mod $d$)}\end{subarray}}a(n)-\frac{1}{\varphi(n)}\sum_{n<X}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+(np,d)=1\end{subarray}}a(n)+\frac{(1+\epsilon_{1})\theta Nw(d)}{z\varphi(d)},$ 
+ with
+ $X=\frac{N}{w_{j}},\quad Y=\min\left(y,(1+\epsilon_{1})w_{j}\right),\quad Z=w_{j},\quad a=N.$ 
+ Let us define $D^{*}=\frac{\sqrt{N}}{\log^{A+1}N}\geq DQ$ .
+It is easy to see that with the above choices, the conditions ( 27 ) and $N\geq 4\cdot 10^{18}$ , Lemma 9 holds. Therefore,
+ $\displaystyle R^{(j)}\leq$ 
+ $\displaystyle\sum_{\begin{subarray}{c}d<D^{*}\\
+d|P(y)\end{subarray}}\left|r_{d}^{(j)}\right|$ 
+ $\displaystyle\leq$ 
+ $\displaystyle\sum_{\begin{subarray}{c}d<D^{*}\\
+d|P(y)\end{subarray}}\left|\sum_{n<\frac{N}{w_{j}}}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+np\equiv N\text{ (mod $d$)}\end{subarray}}a(n)-\frac{1}{\varphi(n)}\sum_{n<\frac{N}{w_{j}}}\sum_{\begin{subarray}{c}Z\leq p<Y\\
+(np,d)=1\end{subarray}}a(n)\right|+\sum_{d<D^{*}}\left(\frac{(1+\epsilon_{1})Nw(d)}{z\varphi(d)}\right)$ 
+ $\displaystyle\leq m(X,Y,D^{*})\frac{XY\log^{5/3}D^{*}\log^{1/3}Y}{Y^{1/6}}+0.762(1+\epsilon_{1})N^{\frac{7}{8}}\log^{2}N$ 
+ $\displaystyle\leq m\left(N^{2/3},(1+\epsilon_{1})N^{1/8},\frac{\sqrt{N}}{\log^{A+1}N}\right)\frac{N^{47/48}(1+\epsilon_{1})^{5/6}\log^{2}N}{2^{5/3}\penalty\ 3^{1/3}}+0.762(1+\epsilon_{1})N^{\frac{7}{8}}\log^{2}N,$ 
+ for each $j=0,1,\ldots,j_{0}$ . Since $j_{0}\leq\frac{5\log N}{24\log(1+\epsilon_{1})}$ by ( 29 ), we get
+ $\displaystyle R$ 
+ $\displaystyle=\sum_{j=0}^{j_{0}}R^{(j)}$ 
+ $\displaystyle\leq 0.046\penalty\ m\left(N^{2/3},(1+\epsilon_{1})N^{1/8},\frac{\sqrt{N}}{\log^{A+1}N}\right)\frac{N^{47/48}(1+\epsilon_{1})^{5/6}\log^{3}N}{\log(1+\epsilon_{1})}+0.159\frac{(1+\epsilon_{1})}{\log(1+\epsilon_{1})}N^{\frac{7}{8}}\log^{3}N$ 
+ $\displaystyle\leq\frac{N^{47/48}(1+\epsilon_{1})\log^{3}N}{\log(1+\epsilon_{1})}\Bigg[0.046\cdot m\left(N^{2/3},(1+\epsilon_{1})N^{1/8},\frac{\sqrt{N}}{\log^{A+1}N}\right)(1+\epsilon_{1})^{-1/6}+0.159N^{-\frac{5}{48}}\Bigg].$ 
+ (34) 
+ The desired result now follows from ( 32 ), Lemma 15 and ( 34 ).
+ 5.4 Proof of Theorem 3 
+ We combine Lemma 10 with the bounds obtained in Theorems 5 , 6 , and 7 . We choose the parameters $N\geq X_{2}=\exp(\exp(15.85))$ , $u=10^{4.27}$ , $\alpha_{1}=\alpha_{2}=\alpha_{3}=10^{-2.61}$ , $A=4$ , $\epsilon_{1}=10^{-20}$ , $\epsilon=\frac{1}{8137}$ , $C_{1}=112$ , and $C_{2}=114$ . All computations were implemented in SageMath 9.3.
+ 5.5 Proof of Corollary 1 
+ Let $\pi^{\prime}_{2}(N)$ be a number of representations of $N$ as a sum of a prime number and a square-free semi-prime number. Then
+ $\pi^{\prime}_{2}(N)\geq\pi_{2}(N)-\sqrt{N}-1,$ 
+ where $1$ counts the representation $N=p+1$ , if such exists, and $\sqrt{N}$ bounds the number integers up to $N$ with two equal prime factors.
+ With the choice of parameters from the previous section we obtain:
+ $\pi^{\prime}_{2}(N)\geq 4\cdot 10^{-4}\frac{U_{N}N}{\log^{2}N}-\sqrt{N}-1>0,$ 
+ the last inequality being checked using SageMath 9.3.
+ References
+ [1] 
+M. Bordignon, D.R. Johnston, and V. Starichkova, An explicit version of
+Chen’s theorem , arxiv:2207.09452 (2022).
+ [2] 
+S. Broadbent, H. Kadiri, A. Lumley, N. Ng, and K. Wilk, Sharper bounds
+for the Chebyshev function $\theta(x)$ , Math. Comp. 90 (2021),
+no. 331, 2281–2315.
+ [3] 
+J. Büthe, A Brun-Titchmarsh inequality for weighted sums over prime
+numbers , Acta Arith. 166 (2014), no. 3, 289–299.
+ [4] 
+J. Büthe, An analytic method for bounding $\psi(x)$ , Math. Comp.
+ 87 (2018), no. 312, 1991–2009.
+ [5] 
+M. Cully-Hugill and E. S. Lee, Explicit interval estimates for prime
+numbers , Preprint on arXiv:2103.05986 (2021), Submitted.
+ [6] 
+H. Davenport, Multiplicative Number Theory , Graduate Texts in
+Mathematics, vol. 74, Springer-Verlag, New York, 2000, Third Edition.
+ [7] 
+J.-M. Deshouillers, G. Effinger, H. te Riele, and D. Zinoviev, A complete
+Vinogradov $3$ -primes theorem under the Riemann hypothesis , Electron.
+Res. Announc. Amer. Math. Soc. 3 (1997), 99–104. MR 1469323
+ [8] 
+A.-M. Ernvall-Hytönen and N. Palojärvi, Explicit bound for the
+number of primes in arithmetic progressions assuming the generalized
+Riemann hypothesis , Math. Comp. 91 (2022), no. 335, 1317–1365.
+ [9] 
+G. Greaves, Sieves in Number Theory , Ergebnisse der Mathematik und
+ihrer Grenzgebiete (3) [Results in Mathematics and Related Areas (3)],
+vol. 43, Springer-Verlag, Berlin, 2001. MR 1836967
+ [10] 
+H. Helfgott, The ternary Goldbach problem , arXiv:1501.05438 (2015).
+ [11] 
+H. Kadiri and A. Lumley, Short effective intervals containing primes ,
+Integers 14 (2014), Paper No. A61, 18.
+ [12] 
+L. Kaniecki, On Šnirelman’s constant under the Riemann hypothesis ,
+Acta Arith. 72 (1995), no. 4, 361–374. MR 1348203
+ [13] 
+M.B. Nathanson, Additive Number Theory , Graduate Texts in
+Mathematics, vol. 164, Springer-Verlag, New York, 1996, The classical bases.
+ [14] 
+T. Oliveira e Silva, S. Herzog, and S. Pardi, Empirical verification of
+the even Goldbach conjecture and computation of prime gaps up to $4\cdot 10^{18}$ , Math. Comp. 83 (2014), no. 288, 2033–2060.
+ [15] 
+G. Robin, Estimation de la fonction de Tchebychef $\theta$ sur le
+ $k$ -ième nombre premier et grandes valeurs de la fonction $\omega(n)$ nombre
+de diviseurs premiers de $n$ , Acta Arith. 42 (1983), no. 4,
+367–389.
+ [16] 
+J.B. Rosser and L. Schoenfeld, Approximate formulas for some functions of
+prime numbers , Illinois Journal of Mathematics 6 (1962), no. 1,
+64–94.
+ [17] 
+J.B. Rosser and L. Schoenfeld, Sharper bounds for the Chebyshev
+functions $\theta(x)$ and $\psi(x)$ , Math. Comp. 29 (1975),
+no. 129, 243–269.
+ [18] 
+L. Schoenfeld, Sharper bounds for the Chebyshev functions $\theta(x)$ 
+and $\psi(x)$ . II , Math. Comp. 30 (1976), no. 134, 337–360.
+ [19] 
+I.M. Vinogradov, Representation of an odd number as a sum of three
+primes , Dokl.Akad. Nauk. SSR 15 (1937), 291–294.
+ [20] 
+T. Yamada, Explicit Chen’s theorem , https://arxiv.org/abs/1511.03409
+(2015).
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+ Click the "Report Issue" ( 
+ ) button, located in the page header.
+ Tip: You can select the relevant text first, to include it in your report.
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions .
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 

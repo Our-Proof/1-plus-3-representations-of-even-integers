@@ -1,0 +1,2 @@
+integral assignments, max queries per target 74880 5
+sources grouped by capacity: [(14, 5760)]

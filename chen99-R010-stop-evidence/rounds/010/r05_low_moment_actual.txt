@@ -1,0 +1,15 @@
+target 4000000000000000012 geometry 5000 47138 47138 48611 49857 50246 true list populations 4194 137 37
+exact ordinary-wheel mass 5481077
+first h 17 F_h 342390 signed deficiency m/phi-F 2837/16
+first h 19 F_h 304336 signed deficiency m/phi-F 3029/18
+first h 23 F_h 249136 signed deficiency m/phi-F 85/22
+first h 29 F_h 195916 signed deficiency m/phi-F -653/4
+second h 323 F_h 19011 signed excess F-m/phi -5909/288
+second h 391 F_h 15349 signed excess F-m/phi -78229/352
+second h 493 F_h 12176 signed excess F-m/phi -3747/64
+second h 437 F_h 13807 signed excess F-m/phi -13505/396
+second h 551 F_h 10798 signed excess F-m/phi -5555/72
+second h 667 F_h 9047 signed excess F-m/phi 13125/88
+partial true A1,A2 1091778 80188 ideal e1,e2 294947/1584 -556331/2112 decimal 186.20391414141415 -263.41429924242425
+partial P2 adverse weighted error signed/excess only 108.99352904040404 372.4078282828283
+relative partial e1,e2 0.0001705219946532743 -0.0032742034622616286

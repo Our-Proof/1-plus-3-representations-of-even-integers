@@ -1,0 +1,30 @@
+===== Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis
+ID: ['http://arxiv.org/abs/2003.01925v4'] | published ['2020-03-04T07:46:22Z'] | updated ['2022-02-07T14:26:07Z']
+TITLE: ['Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis']
+AUTHORS: ERR 'gbk' codec can't encode character '\xf6' in position 24: illegal multibyte sequence
+===== An explicit Chebotarev density theorem under GRH
+===== Explicit short intervals for primes in arithmetic progressions on GRH
+ID: ['http://arxiv.org/abs/1606.08616v2'] | published ['2016-06-28T08:55:58Z'] | updated ['2019-01-14T08:47:43Z']
+TITLE: ['Explicit Short Intervals for Primes in Arithmetic Progressions on GRH']
+AUTHORS: ERR 'gbk' codec can't encode character '\xef' in position 23: illegal multibyte sequence
+===== Counting zeros of Dirichlet L-functions
+ID: ['http://arxiv.org/abs/2005.02989v1'] | published ['2020-05-06T17:44:21Z'] | updated ['2020-05-06T17:44:21Z']
+TITLE: ['Counting Zeros of Dirichlet $L$-Functions']
+AUTHORS: ['Michael A. Bennett', 'Greg Martin', "Kevin O'Bryant", 'Andrew Rechnitzer']
+JREF: ['Math. Comp. 90 (2021), no 329, 1455-1482'] DOI: [] COMMENT: ['22 pages']
+ABS: ['We give explicit upper and lower bounds for $N(T,¦Ö)$, the number of zeros of a Dirichlet $L$-function with character $¦Ö$ and height at most $T$. Suppose that $¦Ö$ has conductor $q>1$, and that $T\\geq 5/7$. If $\\ell=\\log\\frac{q(T+2)}{2¦Ð}> 1.567$, then \\begin{equation*} \\left| N(T,¦Ö) - \\left( \\frac{T}¦Ð \\log\\frac{qT}{2¦Ðe} -\\frac{¦Ö(-1)}{4}\\right) \\right| \\le 0.22737 \\ell + 2 \\log(1+\\ell) - 0.5. \\end{equation*} We give slightly stronger results for small $q$ and $T$. Along the way, we prove a new bound on $|L(s,¦Ö)|$ for $¦Ò<-1/2$.']
+--
+===== Conditional bounds for the least quadratic non-residue and related problems
+ID: ['http://arxiv.org/abs/1309.3595v3'] | published ['2013-09-13T21:49:42Z'] | updated ['2016-12-08T22:37:34Z']
+TITLE: ['Conditional bounds for the least quadratic non-residue and related problems']
+AUTHORS: ['Youness Lamzouri', 'Xiannan Li', 'Kannan Soundararajan']
+JREF: [] DOI: [] COMMENT: ['We thank Emanuel Carneiro and Micah Milinovich for drawing our attention to an error in Lemma 6.1 of the previous version, which affects the asymptotic bounds in Theorems 1.2 and 1.3 there. These results are corrected in this updated version']
+ABS: ['This paper studies explicit and theoretical bounds for several interesting quantities in number theory, conditionally on the Generalized Riemann Hypothesis. Specifically, we improve the existing explicit bounds for the least quadratic non-residue and the least prime in an arithmetic progression. We also refine the classical conditional bounds of Littlewood for $L$-functions at $s=1$. In particular, we derive explicit upper and lower bounds for $L(1,¦Ö)$ and $¦Æ(1+it)$, and deduce explicit bounds for the class number of imaginary quadratic fields. Finally, we improve the best known theoretical bounds for the least quadratic non-residue, and more generally, the least $k$-th power non-residue.']
+--
+===== Fourier optimization and prime gaps
+ID: ['http://arxiv.org/abs/1708.04122v2'] | published ['2017-08-14T14:04:09Z'] | updated ['2018-09-14T14:40:12Z']
+TITLE: ['Fourier optimization and prime gaps']
+AUTHORS: ['Emanuel Carneiro', 'Micah B. Milinovich', 'Kannan Soundararajan']
+JREF: ['Comment. Math. Helv. 94 (2019), no. 3, 533--568'] DOI: ['10.4171/CMH/467'] COMMENT: ['Minor revisions in version 2; to appear in Comment. Math. Helv.; 30 pages']
+ABS: ['We investigate some extremal problems in Fourier analysis and their connection to a problem in prime number theory. In particular, we improve the current bounds for the largest possible gap between consecutive primes assuming the Riemann hypothesis.']
+--

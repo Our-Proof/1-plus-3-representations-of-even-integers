@@ -1,0 +1,5 @@
+max weighted log cap 21404067/500000 renormalized floor 4758924525496483 over void ceiling 1962243459649
+best high-band cap delta, taper epsilon, outside log cap, BT population (Fraction(9, 250), Fraction(1433, 1000000), Fraction(4277147, 100000), 2433577795782980)
+new count lower floor 4760917828801190 gain vs L 5533169993070 over ideal pair void 3955546764356
+multilevel cap (Fraction(9, 125), Fraction(1161, 500000), Fraction(4273341, 100000), 4755906348598436, Fraction(185394548837158734503, 1000000))
+multilevel count lower floor 4762907622735997 gain vs L 7522963927877 over ideal pair void 5945340699163

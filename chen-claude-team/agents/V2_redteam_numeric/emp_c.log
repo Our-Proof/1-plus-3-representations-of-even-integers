@@ -1,0 +1,51 @@
+primes <= 1e8: 5761455 ; pi(1e5..1e8) = 9592 78498 664579 5761455  (expected 9592 78498 664579 5761455)
+
+x = 1e+05   Li(x) = 9628.764  sqrt(x) = 316.2  c0 = 1.0588  c1 = 0.4197
+  m=1                  1 moduli: max |pi-Li/phi|/E = 0.10980 at m=1 a=0 (dev 36.76, E 334.8) ; max dev/sqrt(x) = 0.1163 at m=1
+  prime              200 moduli: max |pi-Li/phi|/E = 0.07451 at m=3 a=1 (dev 30.38, E 407.7) ; max dev/sqrt(x) = 0.0961 at m=3
+  sqfree-composite   292 moduli: max |pi-Li/phi|/E = 0.02570 at m=15 a=1 (dev 14.60, E 568.0) ; max dev/sqrt(x) = 0.0519 at m=115
+  non-sqfree         127 moduli: max |pi-Li/phi|/E = 0.02602 at m=25 a=24 (dev 18.44, E 708.7) ; max dev/sqrt(x) = 0.0616 at m=63
+  classes tested: 24701167 ; violations of Lemma A: 0
+
+x = 1e+06   Li(x) = 78626.504  sqrt(x) = 1000.0  c0 = 1.0636  c1 = 0.3763
+  m=1                  1 moduli: max |pi-Li/phi|/E = 0.12082 at m=1 a=0 (dev 128.50, E 1063.6) ; max dev/sqrt(x) = 0.1285 at m=1
+  prime              200 moduli: max |pi-Li/phi|/E = 0.06475 at m=3 a=1 (dev 82.25, E 1270.3) ; max dev/sqrt(x) = 0.0823 at m=3
+  sqfree-composite   292 moduli: max |pi-Li/phi|/E = 0.02338 at m=15 a=4 (dev 40.31, E 1724.5) ; max dev/sqrt(x) = 0.0484 at m=77
+  non-sqfree         127 moduli: max |pi-Li/phi|/E = 0.02460 at m=9 a=1 (dev 41.42, E 1683.7) ; max dev/sqrt(x) = 0.0453 at m=25
+  classes tested: 24701167 ; violations of Lemma A: 0
+
+x = 1e+07   Li(x) = 664917.360  sqrt(x) = 3162.3  c0 = 1.0931  c1 = 0.3453
+  m=1                  1 moduli: max |pi-Li/phi|/E = 0.09788 at m=1 a=0 (dev 338.36, E 3456.8) ; max dev/sqrt(x) = 0.1070 at m=1
+  prime              200 moduli: max |pi-Li/phi|/E = 0.06525 at m=3 a=1 (dev 264.68, E 4056.6) ; max dev/sqrt(x) = 0.0837 at m=3
+  sqfree-composite   292 moduli: max |pi-Li/phi|/E = 0.02296 at m=21 a=1 (dev 133.78, E 5827.2) ; max dev/sqrt(x) = 0.0423 at m=21
+  non-sqfree         127 moduli: max |pi-Li/phi|/E = 0.02674 at m=9 a=7 (dev 140.56, E 5256.2) ; max dev/sqrt(x) = 0.0455 at m=25
+  classes tested: 24701167 ; violations of Lemma A: 0
+
+x = 1e+08   Li(x) = 5762208.330  sqrt(x) = 10000.0  c0 = 1.1382  c1 = 0.3220
+  m=1                  1 moduli: max |pi-Li/phi|/E = 0.06618 at m=1 a=0 (dev 753.33, E 11382.3) ; max dev/sqrt(x) = 0.0753 at m=1
+  prime              200 moduli: max |pi-Li/phi|/E = 0.04465 at m=3 a=1 (dev 587.17, E 13151.2) ; max dev/sqrt(x) = 0.0587 at m=3
+  sqfree-composite   292 moduli: max |pi-Li/phi|/E = 0.01714 at m=15 a=1 (dev 292.04, E 17038.2) ; max dev/sqrt(x) = 0.0328 at m=39
+  non-sqfree         127 moduli: max |pi-Li/phi|/E = 0.02451 at m=9 a=1 (dev 409.06, E 16688.9) ; max dev/sqrt(x) = 0.0409 at m=9
+  classes tested: 24701167 ; violations of Lemma A: 0
+
+selected moduli (max over a of |pi(x;m,a)-Li(x)/phi(m)| / E(x,m)) at x=1e5,1e6,1e7,1e8:
+  m=1         phi=1        ell= 0.0000  ratios: 0.10980 0.12082 0.09788 0.06618   devs: 36.76 128.50 338.36 753.33
+  m=3         phi=2        ell= 0.5493  ratios: 0.07451 0.06475 0.06525 0.04465   devs: 30.38 82.25 264.68 587.17
+  m=9         phi=6        ell= 1.6479  ratios: 0.02492 0.02460 0.02674 0.02451   devs: 13.79 41.42 140.56 409.06
+  m=15        phi=8        ell= 1.7564  ratios: 0.02570 0.02338 0.02078 0.01714   devs: 14.60 40.31 111.67 292.04
+  m=27        phi=18       ell= 2.7465  ratios: 0.02564 0.01580 0.01764 0.01852   devs: 17.93 33.14 113.85 374.69
+  m=45        phi=24       ell= 2.8550  ratios: 0.01849 0.01502 0.01413 0.01380   devs: 13.20 32.10 92.89 284.01
+  m=105       phi=48       ell= 3.3780  ratios: 0.01328 0.01501 0.01336 0.00894   devs: 10.40 35.05 95.44 199.01
+  m=225       phi=120      ell= 4.4644  ratios: 0.01212 0.01122 0.00828 0.00875   devs: 11.24 30.78 68.98 225.40
+  m=1155      phi=480      ell= 5.5361  ratios: 0.00754 0.00610 0.00487 0.00492   devs: 8.06 19.19 46.24 143.60
+  m=1125      phi=600      ell= 6.0739  ratios: 0.00618 0.00628 0.00478 0.00451   devs: 7.05 21.04 48.20 139.68
+  m=3125      phi=2500     ell= 7.6448  ratios: 0.00382 0.00344 0.00271 0.00256   devs: 5.15 13.55 31.97 92.12
+  m=6561      phi=4374     ell= 8.2396  ratios: 0.00266 0.00265 0.00257 0.00231   devs: 3.80 11.02 31.98 87.62
+  m=15015     phi=5760     ell= 7.8873  ratios: 0.00169 0.00239 0.00202 0.00189   devs: 2.33 9.65 24.44 69.62
+  m=65537     phi=65536    ell=11.0902  ratios: 0.00103 0.00073 0.00070 0.00061   devs: 1.85 3.80 10.85 28.92
+  m=1000003   phi=1000002  ell=13.8155  ratios: 0.00046 0.00015 0.00018 0.00018   devs: 0.99 0.92 3.34 10.24
+  m=9765625   phi=7812500  ell=15.6920  ratios: 0.00041 0.00014 0.00004 0.00005   devs: 1.00 0.99 0.91 3.26
+  m=10000019  phi=10000018 ell=16.1181  ratios: 0.00040 0.00014 0.00004 0.00005   devs: 1.00 0.99 0.93 3.42
+
+time 4.7s
+exit=0

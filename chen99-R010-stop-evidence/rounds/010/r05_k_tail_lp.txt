@@ -1,0 +1,5 @@
+true prefix A1/A2 3061720 807201 true tail A1/A2 2848415 737367 true cross 1591171
+actual tail-pair ideal 737386.6157265295 actual-excess -19.61572652945571 needed tail upper with other three moments fixed 898980.6711192124 relative headroom 0.21914427512827614
+exact relaxed max tail A2 after fixing true cross and true mean 38286639/4 9571659.75 dual multiplier -1/4 cross bracket 0 2044546
+relaxed adverse P2 cost after true cross fixed 8832707.095291987 over quota factor 55.194754602193996
+true void 1846774 P2 integer-sharp void upper 2586233 relaxed K0..3 masses (2586233, 1, 2774395, 120448)

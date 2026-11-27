@@ -1,0 +1,7 @@
+sieve primes 23.54s, odd semiprimes(1258822220) 21.73s
+exhaustive pass 61.73s
+done total 107.37s; final records g=1877 pmin=241 w=655
+
+real	1m47.467s
+user	0m0.000s
+sys	0m0.000s

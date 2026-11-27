@@ -1,0 +1,10 @@
+single exact count 19 all singles signed costs 446871738780 92038436846937
+single other positive lower count 202 all F_p lower sum 199695237341654 ideal population lower times H 299655043613305
+pair band 0 1001 22 primitive upper 366366089114 unrefunded direct 0
+pair band 1001 10001 641 primitive upper 66520042854602 unrefunded direct 147529051902350
+pair band 10001 100001 7793 primitive upper 166390628577101 unrefunded direct 241198219128027
+pair band 100001 1000000 41422 primitive upper 131550769665449 unrefunded direct 162026886452863
+pair band 1000000 10000000 127428 primitive upper 62717747441092 unrefunded direct 66138542216655
+pair band 10000000 25000001 42147 primitive upper 5706678218925 unrefunded direct 5706678218925
+entire primitive sum upper 525737541431999 box quota 8548488476679 missing reduction 517189052955320 factor 61.5006434021917
+low signed segment (all p<=97 and h<=1000) cost 813237827894 box quota fraction 0.09513235352796726
