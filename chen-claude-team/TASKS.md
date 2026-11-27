@@ -22,7 +22,7 @@
 | V1_redteam_logic | 从数学逻辑上攻击 A5 的定理 T₄（全范围 1+4）：逐条引理、对 N 的一致化、GRH 输入的特化、尾部论证 | ✅ 通过：致命 0、需修补 0、表述级 5（[报告](agents/V1_redteam_logic/REPORT.md)） |
 | V2_redteam_numeric | 不看 A5 代码，按 THEOREM.md 的公式独立重算 780 个格子与尾部；做小 N 的经验性检验 | ✅ 通过：50 位区间算术全部格子与尾部成立；6 条表述/实现瑕疵（[报告](agents/V2_redteam_numeric/REPORT.md)） |
 
-子智能体总数：8 + 2 = 10（已用满上限）。
+子智能体总数：8 + 2 = 10（已用满上限）；2026-11-27 用户批准为 1+2 复核追加 V3、V4 两席，共 12。
 
 ## 第三阶段（用户 2026-11-27 批准：先 A，D 后台）
 
@@ -33,6 +33,9 @@
 | A-2 | 按红队结果修补 | 无需修补数学；11 条表述修订由负责人写入 THEOREM.md 第 12 节（未动 A5 原文），未续用 A5 | ✅ |
 | A-3 | 加固：区间算术验证器；E2 原文 | V2 的 50 位区间算术验证器已覆盖，改作参考证书；E2 由负责人改引 Dusart arXiv:1002.0442，已读 TeX 原文（`lead/dusart_1002.0442/`）。**未再派席** | ✅ |
 
-| B | 全范围 1+3（GRH 下） | 用户决定交给 Codex。交接包 `e:\code\chen\handoff_1plus3\`（说明 `HANDOFF.md`）与 `e:\code\chen\handoff_1plus3.zip`（含红队定论的版本，SHA-256 E85D18B9…1DE1073）。红队结论已写入 `handoff_1plus3\REDTEAM_UPDATE.md` | 已交接 |
+| B | 全范围 1+3（GRH 下） | 用户决定交给 Codex。交接包 `e:\code\chen\handoff_1plus3\`（说明 `HANDOFF.md`）与 `e:\code\chen\handoff_1plus3.zip`（含红队定论的版本，SHA-256 E85D18B9…1DE1073）。红队结论已写入 `handoff_1plus3\REDTEAM_UPDATE.md` | 已交接；Codex 完成论文 `paper_1plus3/`。2026-11-27 负责人复核：未发现错误，第 3–8 段未独立重算（[复核报告](review_1plus3/REVIEW.md)） |
+| C | 全范围 1+2（GRH 下）复核 | Codex 07:19 版 `codex-1plus2/`（含 `paper/`），快照在 `review_1plus2/snapshot/` | ✅ 负责人 + 两席：无致命、无需修补；最终代码全量重跑 2,020 格全部为正，最小余量 1.19·10⁻⁵；转换项余项的代码未经独立重写（[复核报告](review_1plus2/REVIEW.md)） |
+| C-1 | 1+2 有限段逻辑红队 | V3_logic_1plus2（Opus），只读论文附录 fin:1–18 | ✅ 致命 0、需修补 0、表述级 7（[报告](agents/V3_logic_1plus2/REPORT.md)） |
+| C-2 | 1+2 实现审计与首格独立重算 | V4_impl_1plus2（Sonnet），代码对照论文 + 首格/最薄格独立重算 + 小规模暴力检验 | ✅ 无影响结论的不一致；普通筛一侧逐位吻合；3 处论证缺口，数值上无影响（[报告](agents/V4_impl_1plus2/REPORT.md)） |
 
 模型与消耗约定（用户 2026-11-27 同意）：机械/计算类任务用 Sonnet，证明审查用 Opus，不再默认 Fable；一次至多 1–2 席；任务书收窄、报告限篇幅。A7 的窗口定理 W1–W3 与 A4 的有限计算没有单独的红队席位，标注为"待复核"。

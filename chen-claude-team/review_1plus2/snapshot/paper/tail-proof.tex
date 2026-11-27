@@ -1,0 +1,464 @@
+\section{The analytic half-line}\label{sec:tail}
+
+Let \(C(N)\) count the primes \(p<N\) for which \(N-p\geq2\) and
+\(\Omega(N-p)\leq2\). Define
+\[
+ U_N=2\ee^{-\gamma}\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
+          \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}.
+\]
+
+\begin{proposition}\label{prop:tail}
+Under \dirichletgrh, \(C(N)>0.0059\,U_N N/L^2\) for every even \(N\)
+with \(L\geq4600\).
+\end{proposition}
+
+\subsection{Sieve parameters and support}
+
+In this section \(a=0.089\), \(b=1/3\), \(z=N^a\), and \(y=N^b\).
+We use strict sieve cutoffs in this section. Let \(\A\) consist of
+\(N-p\) for primes \(p<N\) with \(p\nmid N\). Let \(\B\) be the
+multiset of \(N-qrs\) for primes satisfying
+\(z\leq q<y\leq r\leq s\), \(qrs<N\), and \((qrs,N)=1\).
+Here \(S(\A_d,x)\) counts the elements of \(\A\) divisible by \(d\)
+that survive sifting by primes less than \(x\) and coprime to \(N\).
+Use the same convention for \(S(\B,x)\).
+The weight \(1-\frac12\#\{q\mid m:z\leq q<y,\ q\text{ prime}\}\)
+on a surviving \(m=N-p\) gives
+\begin{equation}\label{eq:tail-chen}
+ C(N)\ \geq\ S(\A,z)-\tfrac12\sum_{z\leq q<y}S(\A_q,z)
+       -\tfrac12 S(\B,y)-2N/z-y-1.
+\end{equation}
+Indeed, the nonsquarefree survivors cost at most \(2N/z\).
+A squarefree survivor with at least three factors has a factor below
+\(y\), since \(y^3=N\). Exactly one such factor forces a triple in
+\(\B\) if \(p\geq y\), and two or more give nonpositive weight.
+The final terms cover primes \(p<y\) and the unit \(m=1\).
+
+We write \(g(p)=1/(p-1)\) on the sieve primes,
+\(V_N(x)=\prod_{p<x,\ p\nmid N}(1-g(p))\), and
+\(\Theta=U_NN/L^2\). Put
+\[
+\begin{gathered}
+ t=0.4786,\qquad t_3=0.474,\qquad D_i=N^{t_i},
+ \quad t_1=t_2=t,\\
+ H_1=H_2=\sqrt N/L^{7/2},\qquad H_3=\sqrt N/L^6,\\
+ T=5\,000\,000,\qquad D_0=T^{87/16},\qquad
+ \eta=0.000392,\qquad \varepsilon=1/41219 .
+\end{gathered}
+\]
+The three levels for \eqref{eq:tail-chen} are \(D_1\), \(D_2/q\), and
+\(D_3\), respectively. Split the sieve primes into \(p\leq5\),
+\(5<p\leq T\), and \(p>T\). The first block is expanded exactly.
+Use the classical upper and lower Rosser weights at level \(D_0\)
+on the middle block and at the prescribed level on the last block.
+A retained decreasing prefix \(p_1,\ldots,p_j\) is tested by
+\(p_1\cdots p_jp_j^2<D\) for odd \(j\) in the upper weight and
+even \(j\) in the lower weight. A failure removes the whole branch.
+
+Write \(a^\pm,c^\pm\) for the pointwise sieve weights on the
+middle and large blocks, and \(I_0,I_1\) for the
+corresponding unsifted indicators. The pointwise inequalities
+\(a^-\leq I_0\leq a^+\), \(c^-\leq I_1\leq c^+\) imply
+\[
+ a^-c^++a^+c^- -a^+c^+\leq I_0I_1\leq a^+c^+ .
+\]
+For the lower bound use \((a^+-I_0)(c^+-I_1)\geq0\) and
+\(a^-\leq I_0\), \(c^-\leq I_1\). The exact factor for \(p\leq5\)
+multiplies both bounds. The coefficient of each modulus has
+absolute value at most 1. In fact the block factorization is
+unique. After removing the common Möbius sign in the lower
+coefficient, the remaining expression is
+\(I^+J^--(I^+-I^-)J^+\), with the four retention indicators in
+\(\{0,1\}\).
+
+On the middle block, the last tested prime bounds the modulus by
+\(D_0/p_j^2\) if it is last, and by \(D_0 p_j/p_{j-1}^2\) if it is
+penultimate. For primes above 5 the latter ratio is at most
+\(11/169\). The two possible preceding primes below 17 are
+11 and 13, and for \(p_{j-1}\geq17\) use \(1/p_{j-1}\).
+Also \(T<(11/169)D_0\) covers a single unchecked prime. On the
+large block the same two cases give a bound \(D/T\) at level \(D\).
+The unchecked lower singleton and upper empty modulus satisfy
+the same bound in their respective applications, since
+\(z<D_1/T\), \(y<D_2/T\), and \(D_3>T\).
+In the factor subtraction the large-block modulus times \(q\)
+is therefore less than \(D_2/T\). Including the exact block, the
+support in branch \(i\) is bounded by
+\[
+ D_i\,\frac{165}{169}T^{71/16}<H_i .
+\]
+The two distinct logarithmic slacks at \(L=4600\) exceed
+\(0.4974\) and \(0.5728\). Their derivatives for \(L\geq4600\)
+are \(1/2-t_i-\beta_i/L>0\), where
+\((\beta_1,\beta_2,\beta_3)=(7/2,7/2,6)\).
+
+\subsection{Main masses of the composite weights}
+
+On the middle block the normalized upper and lower gaps from
+the product \(V_0=\prod_{5<p\leq T}(1-g(p))\), with the
+appropriate primes omitted, are both at most \(\eta\).
+The integer calculation for the full block bounds the gaps by
+\[
+ \frac{112811404454539}{2^{58}}
+ \quad\text{and}\quad
+ \frac{112796438262402}{2^{58}},
+\]
+respectively. Here is the recurrence underlying the calculation.
+Set \(h=\log 2/32\), let \(j(p)=\lfloor\log p/h\rfloor\), and let
+\(J=\lceil\log D_0/h\rceil=3873\). Each retained prefix and each
+first rejected prefix has at most \(K=22\) primes, as follows by
+testing the product of the smallest possible primes. The prefix
+product is less than \(D_0\). For a rejection at position \(j\geq3\)
+this follows from the previous test of the same
+parity and the strict ordering of the two new primes. The first
+one or two positions satisfy the product bound directly.
+
+In decreasing order, use the source label sum \(B\) and the parity
+of its prefix length as state variables. An added prime of label \(j\) can pass
+a checked test only if \(B+3j<J\). It can fail only if
+\(B+\min(K-1,\lfloor B/j\rfloor)+3(j+1)\geq J\).
+For each test retain both possibilities where the intervals overlap.
+If \(A\) is the permitted shift of the state and \(F_0\) extracts
+the states admitting failure, an unselected prime has factor
+\(1+t_p\) and a selected prime has factor \(t_p=1/(p-2)\).
+For a block of equal labels the two update polynomials are
+\[
+ D(v)=\prod_{p}(1+t_p+t_pv),\qquad E(v)=\frac{D(v)-1}{1+v}.
+\]
+Apply \(D(A)\) to the current state and add \(F_0E(A)\) to the
+accumulated gap. The coefficients of \(E\) are nonnegative
+because including a further prime replaces \(E\) by
+\((1+t_p+t_pv)E+t_p\). All terms in this upper-bound computation
+are nonnegative. Inserting primes removed by \(N\) can only raise the
+bound. The accompanying program rounds the updates upward on the
+\(2^{-58}\) grid and checks the widths of its packed coefficients.
+
+For all \(1<u<v\) the large block satisfies
+\begin{equation}\label{eq:tail-prod}
+ \prod_{\substack{u\leq p<v\\p>T}}(1-1/(p-1))^{-1}
+   < (1+\varepsilon)\frac{\log v}{\log u}.
+\end{equation}
+For \(T\leq u<v\leq32\,000\,000\), the product verifier computes
+the largest ordered decrease of
+\(\log\log x-\sum_{T<p<x}\log(1+1/(p-2))\).
+It checks both sides of each prime discontinuity and the lower
+endpoint \(T\). The function increases between discontinuities.
+It uses a fixed-point sum of the first two logarithm terms,
+with the discarded cubic tail at most \(1/(6(T-2)^2)\).
+At anchors 2048 apart it evaluates \(\log\log x\) and its first
+two derivatives on a \(2^{-100}\) grid. The third derivative
+is between 0 and \(1/x^3\) in this range. Including the Taylor
+and rounding bounds, the largest ordered decrease is below
+\(0.000024260265\). For an upper endpoint greater than
+\(S=32\,000\,000\) the same decrease is bounded by
+\[
+ \max\left\{\frac{2}{\sqrt S\log S},
+            \frac{6.836\cdot10^{-6}}{\log(10^{12})}\right\}
+ +\frac{2.964\cdot10^{-6}}{\log T}+\frac{2}{T-2}
+ <0.000021050947.
+\]
+The first two terms use reciprocal-prime estimates for the
+upper and lower endpoints. The last bounds the summed
+difference between \(\log(1+1/(p-2))\) and \(1/p\). Both
+decrease bounds are smaller than \(\log(1+\varepsilon)\).
+For \(u<T\) one may raise the effective lower endpoint to
+\(T\), and for \(v\leq T\) the product is empty.
+Deleting prime divisors of \(N\) preserves \eqref{eq:tail-prod}.
+\cite[Lemma 16]{BJS}\cite[Lemma 3.2]{JS}
+
+Let \(f,F\) be the classical linear-sieve functions, and put
+\[
+ k(s)=
+ \begin{cases}
+  1 & 1\leq s\leq2,\\
+  \ee^{2-s} & 2\leq s\leq3,\\
+  3\ee^{2-s}/s & s\geq3,
+ \end{cases}
+ \quad
+ l(s)=f(s)-108\varepsilon k(s),\qquad
+ w(s)=F(s)+106\varepsilon k(s).
+\]
+Applying the explicit linear-sieve bounds on the large block
+gives normalized masses at least \(l(s)\) and at most \(w(s)\),
+where \(s=\log D/\log x\). The constants 106 and 108 apply
+to our \(\varepsilon<1/10000\) by monotonicity of the
+nonnegative recurrence for \(\tau_n\), after multiplication by
+\(\tau_{n-1}\), in the parameter \(\varepsilon\). Here
+\(t/a>2\), \((t-b)/a>1\), and \(t_3/b>1\) on the
+respective branches. The inequality \eqref{eq:tail-prod} holds
+at every internal pair of sieve cutoffs.
+\cite[Proposition 13, Lemma 11 and Table 1]{BJS}
+
+If the actual middle-block gaps are \(0\leq a_0,b_0\leq\eta\),
+the normalized composite lower mass is at least
+\((1+a_0)l(s)-(a_0+b_0)w(s)\).
+Since \(w(s)\geq l(s)\), this is at least
+\((1+\eta)l(s)-2\eta w(s)\).
+The composite upper mass is at most \((1+\eta)w(s)\).
+
+\subsection{The ordinary terms}
+
+The following bounds apply for \(L\geq4600\), with \(v_*=10^{-10}\).
+\begin{gather}
+ U_N>0.74,\qquad
+ (1-v_*)\frac{U_N}{\log x}
+       \leq V_N(x)\leq (1+v_*)\frac{U_N}{\log x}
+          \quad(x=z,y),\label{eq:tail-v}\\
+ N/L\leq|\A|\leq (1+2/L)N/L,\qquad
+ \pi(x)\leq(1+4/L)x/\log x \quad(x\geq y),\label{eq:tail-pi}\\
+ \left|\,|\A_d|-\frac{|\A|}{\varphi(d)}\,\right|
+       \leq 0.195\sqrt N L
+       \quad\bigl((d,N)=1,\ d\leq\sqrt N\bigr).
+       \label{eq:tail-ap}
+\end{gather}
+For \eqref{eq:tail-v}, write \(C_x=\prod_{2<p<x}(1-(p-1)^{-2})\)
+and \(C_\infty=\lim_{x\to\infty}C_x\). The exact factorization is
+\[
+ \frac{V_N(x)\log x}{U_N}
+ =\left(\ee^\gamma\log x\prod_{p<x}(1-1/p)\right)
+      \frac{C_x}{C_\infty}
+      \prod_{\substack{p\mid N\\p\geq x}}\left(1-\frac1{p-1}\right).
+\]
+The relative deviations of these factors
+from their limiting expressions are bounded by
+\(3\log x/(8\pi\sqrt x)\), \(\exp(1/(x-2))-1\), and
+\(\omega(N)/(x-1)\), respectively. Each bound is small
+enough at \(\log x\geq aL\) and decreases there.
+For \(U_N>0.74\) it suffices to multiply the factors for
+\(3\leq p\leq1000\) by the lower bound \(1-1/999\)
+for the remaining product. The resulting rational exceeds
+\(0.6595\), and \(\ee^\gamma<1.782\).
+\cite[Corollary 1.3]{LN}
+
+For \eqref{eq:tail-pi} use the RH error
+\(\sqrt x\log x/(8\pi)\) for \(\pi(x)-\li(x)\).
+For \(t'=\log x\geq20\) one has
+\[
+ \frac{x}{t'}(1+1/t')<\li(x)<
+                 \frac{x}{t'}(1+1/t'+3/(t')^2).
+\]
+Both inequalities follow by differentiation after checking at
+\(t'=20\) with the exponential-integral series.
+Omitting the primes dividing \(N\) costs at most \(L/\log 2\).
+For the upper estimate at \(x\geq y\), the relative error
+\((t')^2\ee^{-t'/2}/(8\pi)\) is at most
+\(L^2\ee^{-L/6}/(72\pi)\), which is less than \(1/L-27/L^2\)
+in the indicated range. \cite[Corollary 1]{Schoenfeld}
+
+For \eqref{eq:tail-ap} apply the pointwise GRH estimate with
+\(\li(N)/\varphi(d)\) as center. For odd \(d>1\) use
+\(\varphi(d)\geq2\) to change the center to
+\(\pi(N)/\varphi(d)\), then allow \(2L/\log 2\)
+for the deleted primes. For \(d=1\) the discrepancy is zero.
+Writing \(q_+(t')\) for the coefficient in \cite[Lemma 3]{BS}
+with its single negative term omitted and with \(t'=\log x\),
+one has \(q_+(4600)+1/(16\pi)+2\ee^{-2300}/\log 2<0.195\).
+We also use \(q_+(409.4)<0.64\).
+The positive summands of \(q_+\) are nonincreasing past \(409.4\).
+
+Thus the lower main term for \(S(\A,z)/\Theta\) is
+\begin{equation}\label{eq:tail-m0}
+ M_0=\frac{1-v_*}{a}\bigl[(1+\eta)l(t/a)-2\eta w(t/a)\bigr].
+\end{equation}
+For each \(q\) in the ordinary subtraction we expand directly
+using \(|\A_{qd}|=|\A|/(\varphi(q)\varphi(d))+r(qd)\).
+The support condition for \(qd\) and \eqref{eq:tail-ap} apply,
+and each \(qd\) has a unique prime factor at least \(z\).
+The combined progression charge for the first two branches,
+counting all integer moduli up to \(H_1,H_2\), is at most
+\begin{equation}\label{eq:tail-ap-budget}
+ E_{\rm AP}(L)=\frac{0.2925}{0.74\sqrt L}
+\end{equation}
+in units of \(\Theta\).
+
+On \(x\geq z\), the error in
+\(\sum_{p<x}1/p-\log\log x\) from the prime harmonic
+constant is less than \(L^{-2}\) \cite[Corollary 1.3]{LN}.
+Using partial summation with the monotone weight
+\(F((t-\log q/L)/a)+106\varepsilon\) gives the following
+upper main term for the factor subtraction, with its half
+weight already included.
+\begin{equation}\label{eq:tail-m1}
+\begin{split}
+ M_1(L)={}&
+ \frac{(1+\eta)(1+2/L)(1+v_*)}{2a(1-10^{-15})}\\
+ &{}\cdot\left[
+  \int_a^b F((t-u)/a)\frac{\dd u}{u}
+   +106\varepsilon\log(b/a)
+   +\frac{2(F((t-b)/a)+106\varepsilon)}{L^2}
+ \right].
+\end{split}
+\end{equation}
+The factor \(1-10^{-15}\) bounds \(1-1/z\) from below,
+while \(k(s)\leq1\) on the whole range. The endpoint and
+variation errors for a nonnegative monotone weight are at
+most \(2L^{-2}\) times its maximum.
+
+\subsection{The switched term}
+
+Partition \([z,y)\) into successive blocks \([Z,Y)\) with
+\(Y=\min((1+\delta)Z,y)\), where \(\delta=10^{-4}\).
+Within a block replace \(rs<N/q\) by \(rs\leq X=N/Z\).
+Let \(n=rs\) with \(y\leq r\leq s\), and let \(\alpha_n\)
+be its indicator. This is an indicator because the factors
+are ordered. Bounding the switch by the enlarged blocks
+permits arbitrary \(N-qn\), since the finite sieve inequality
+depends only on the divisibility of this integer. The total
+number of pairs in the enlarged blocks is at most
+\[
+ \frac{(1+\delta)(1+4/L)N}{L}
+ \left[c(a,b)+\frac{2}{L^2}
+   +\left(\log(b/a)+\frac{2}{L^2}\right)
+          \left(\frac{6\ell}{L}+\frac{8}{L^2}\right)\right],
+ \qquad \ell=\log(1+\delta),
+\]
+where
+\[
+ c(a,b)=\int_a^b\frac{\log(2-3u)}{u(1-u)}\dd u .
+\]
+To see this, fix \(q\) and allow
+\(y\leq r\leq\sqrt{(1+\delta)N/q}\),
+\(s\leq(1+\delta)N/(qr)\). By \eqref{eq:tail-pi}
+the normalized inner prime sum over \(r\) uses
+\(1/\log(N/(qr))\) as the weight in reciprocal-prime
+summation. Its maximum is at most \(4/L\), so the
+error is at most \(8/L^3\). Extending the integral in
+\(r\) from \(\sqrt{N/q}\) to
+\(\sqrt{(1+\delta)N/q}\) costs at most \(6\ell/L^2\).
+The unextended integral equals
+\(\log(2-3u)/(L(1-u))\) for \(u=(\log q)/L\).
+It decreases and is between \(0\) and \(1/L\);
+the outer reciprocal-prime sum costs at most \(2/L^3\)
+in error. The extra inner terms are multiplied by at
+most \(\log(b/a)+2/L^2\).
+
+The upper sieve on the enlarged blocks has main mass at
+most \((1+\eta)V_N(y) w(t_3/b)\) times the pair count,
+once its progression remainders are taken with center
+\(1/\varphi(d)\) times that count. Since \(t_3/b<2\),
+the upper bound for the converted main term in units
+of \(\Theta\), including the half weight, is
+\begin{equation}\label{eq:tail-m2}
+\begin{split}
+ M_2(L)={}&
+ \frac{(1+\eta)(1+v_*)}{2}
+ \left(\frac{2\ee^\gamma}{t_3}+\frac{106\varepsilon}{b}\right)
+ (1+\delta)(1+4/L)\\
+ &{}\cdot\left[c(a,b)+\frac{2}{L^2}
+   +\left(\log(b/a)+\frac{2}{L^2}\right)
+            \left(\frac{6\ell}{L}+\frac{8}{L^2}\right)\right].
+\end{split}
+\end{equation}
+
+We now bound the progression remainders in a single block.
+Write \(W=XY\) and \(H=H_3\), so that
+\(N\leq W\leq(1+\delta)N\) and \(X\geq N^{2/3}\).
+For squarefree \(d<H\), \((d,N)=1\), character orthogonality
+for \(qn\equiv N\bmod d\) gives the principal term
+with \((qn,d)=1\) imposed and nonprincipal terms. For the
+latter write \(d=rs_0\) with \(r\) the primitive conductor
+and \((r,s_0)=1\). At fixed \(s_0\) the imprimitive
+extension just removes the integers in the two columns
+sharing a factor with \(s_0\).
+
+For \(1<r\leq R_0=Y^{1/6}\), both endpoints of the prime
+interval admit the pointwise GRH estimate since \(r^2\leq Z\).
+Its main term vanishes in a nonprincipal character sum.
+The absolute prime sum, including the omitted primes at
+\(s_0\), is at most
+\(\varphi(r)(2+1.28\sqrt Y\log Y)+\omega(s_0)\).
+Use \(X\) for the other column, at most \(\varphi(r)\)
+characters per conductor, and
+\(\sum_{s_0\leq H}\mu^2(s_0)/\varphi(s_0)\leq1.1\log H\).
+The low-conductor contribution is consequently at most
+\[
+ 1.1X\log H\left[(2+1.28\sqrt Y\log Y)R_0^2
+                    +\frac{\log H}{\log2}R_0\right]
+ \leq 6WL^2\ee^{-aL/6}.
+\]
+The coefficient \(1.28\) allows an error at each endpoint.
+\cite[Lemmas 3 and 5]{BS}
+
+For \(r\in[R,2R)\), \(R=2^j R_0\), keep the constraint
+\(r<H/s_0\). Cauchy--Schwarz and the multiplicative
+large sieve bound the primitive-character contribution,
+including the factor \(1/\varphi(r)\), by
+\[
+ \frac{\sqrt{(X+12R^2)(Y+12R^2)W}}{R}
+ \leq 12R\sqrt W+\sqrt{12}(\sqrt X+\sqrt Y)\sqrt W+W/R .
+\]
+The squared norms are at most \(X\) and \(Y\) because both
+columns have coefficients of magnitude at most 1. Within
+the sum for one \(s_0\), use
+\(\sum R<2H/s_0\), \(\sum1/R\leq2/R_0\), and at most
+\(2\log H\) nonempty dyadic blocks. The leading term sums
+to at most \(72H\sqrt W\), since
+\(\sum_{s_0}\mu^2(s_0)/(s_0\varphi(s_0))<\ee<3\).
+The other two terms sum to at most
+\(16WL^2\ee^{-aL/2}+2.2WL\ee^{-aL/6}\), using the
+same reciprocal-totient bound. Adding the low conductors
+gives \(72H\sqrt W+25WL^2\ee^{-aL/6}\). \cite{MV}
+
+Removing \((qn,d)=1\) from the center costs at most
+\(2W\omega(d)/(z\varphi(d))\) per modulus. Every prime
+of \(qn\) is at least \(z\). Summing with
+\(\omega(d)\leq\log H/\log 2\) costs at most \(WL^2/z\).
+There are fewer than \(L/\ell\) blocks. Thus, with the
+half weight in \eqref{eq:tail-chen}, the normalized
+total remainder for the switched term is at most
+\begin{equation}\label{eq:tail-rect}
+ E_{\rm sw}(L)=
+ \frac{36\sqrt{1+\delta}}{0.74\ell L^3}
+ +\frac{13(1+\delta)L^5}{0.74\ell}\ee^{-aL/6}.
+\end{equation}
+
+\subsection{Positivity on the half-line}
+
+The directed budget for \eqref{eq:tail-m0}--\eqref{eq:tail-rect}
+at \(L=4600\) is
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Directed bound\\
+\midrule
+\(M_0\), lower & \(11.22156617\)\\
+\(M_1\), upper & \(9.09698611\)\\
+\(M_2\), upper & \(2.11281111\)\\
+\(E_{\rm AP}\), upper & \(0.00582795\)\\
+\(E_{\rm sw}\), upper & \(0.00000585\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The residual terms in \eqref{eq:tail-chen}, divided by \(\Theta\),
+are less than \(3\cdot10^{-7}\) throughout the half-line.
+For the budget, write \(A(s)=sF(s)/(2\ee^\gamma)\) and
+\(B(s)=sf(s)/(2\ee^\gamma)\). The delay equations
+\(A'(s)=B(s-1)/(s-1)\) and \(B'(s)=A(s-1)/(s-1)\)
+hold for \(s>3\) and \(s>2\), respectively, with
+\(A=1\) on \([1,3]\) and \(B=0\) on \([1,2]\).
+The integral for \(M_1\) only needs \(A(s)\) for \(s<5\).
+On \([3,5]\) this is
+\(1+\int_3^s\log(u-2)\dd u/(u-1)\).
+For \(s=t/a\in(5,6)\) the lower bound for \(B(s)\) includes
+the positive correction
+\[
+ \int_4^s\frac{\dd u}{u-1}
+                \int_3^{u-1}\frac{\log(v-2)}{v-1}\dd v
+\]
+to \(\log(s-1)\). The budget program uses one-sided
+quadrature for these integrals and for \(c(a,b)\),
+and rational bounds for the logarithms and exponentials.
+In \eqref{eq:tail-m1} it takes \(F\) at the right endpoint
+of each \(u\)-cell and \(1/u\) at the left endpoint.
+For \(c(a,b)\) the integrand is nonnegative decreasing
+on \([a,b]\). All numerical enclosures are made outwards.
+
+\begin{proof}[Proof of Proposition~\ref{prop:tail}]
+The sieve bounds just proved give \(M_0-M_1(L)-M_2(L)
+-E_{\rm AP}(L)-E_{\rm sw}(L)-3\cdot10^{-7}\) as a lower
+bound for \(C(N)/\Theta\). The positive lower term is
+constant. The upper main terms and both remainder bounds
+are nonincreasing for \(L\geq4600\). For the exponential
+term in \eqref{eq:tail-rect} this uses \(aL/6>5\).
+At \(4600\) the directed difference exceeds \(0.0059\).
+\end{proof}

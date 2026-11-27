@@ -1,0 +1,149 @@
+> python -B spectral.py --cover 65.125 65.25 --width .0078125 --z .0935 --y .349 --theta .374 .378 .382 .384 .386 .388 .390 .394 --mass-refine 6 --middle-ramp .025 --long-upper-ramp .8 --beta-weight --ordinary-fold 47 --prime-log-steps 4 --fold-small 47 --hybrid-spacings --primitive-moments --prime-spacings --exact-log 19 --split .54 .8
+[65.125,65.133] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999461954 half-upper=0.823444080 squares=0.000428253 end=0.000006669 switch budget=0.175582953
+  theta=0.3740 cutoff=8.0000 main<=0.171294106 remainder<=0.005107908 endpoint<=0.000000001 net>=-0.000819059 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169455881 remainder<=0.006138561 endpoint<=0.000000001 net>=-0.000011489 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167071724 remainder<=0.007942142 endpoint<=0.000000001 net>=0.000569088 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.166516275 remainder<=0.008482129 endpoint<=0.000000001 net>=0.000584550 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.165978190 remainder<=0.009068175 endpoint<=0.000000001 net>=0.000536588 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.164753953 remainder<=0.010405915 endpoint<=0.000000001 net>=0.000423085 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.164212853 remainder<=0.011151641 endpoint<=0.000000001 net>=0.000218460 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.162542250 remainder<=0.013729485 endpoint<=0.000000001 net>=-0.000688781 double=0 hybrid=6
+[65.133,65.141] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999462981 half-upper=0.823298214 squares=0.000428146 end=0.000006670 switch budget=0.175729953
+  theta=0.3740 cutoff=8.0000 main<=0.171446925 remainder<=0.005099689 endpoint<=0.000000001 net>=-0.000816660 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169607060 remainder<=0.006127958 endpoint<=0.000000001 net>=-0.000005064 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167220776 remainder<=0.007927121 endpoint<=0.000000001 net>=0.000582057 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.166664832 remainder<=0.008465683 endpoint<=0.000000001 net>=0.000599439 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.166126266 remainder<=0.009050166 endpoint<=0.000000001 net>=0.000553522 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.164900937 remainder<=0.010384584 endpoint<=0.000000001 net>=0.000444433 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.164359354 remainder<=0.011128273 endpoint<=0.000000001 net>=0.000242327 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.162687260 remainder<=0.013699288 endpoint<=0.000000001 net>=-0.000656595 double=0 hybrid=6
+[65.141,65.148] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999464004 half-upper=0.823152780 squares=0.000428039 end=0.000006670 switch budget=0.175876516
+  theta=0.3740 cutoff=8.0000 main<=0.171611777 remainder<=0.005091430 endpoint<=0.000000001 net>=-0.000826689 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169770143 remainder<=0.006117316 endpoint<=0.000000001 net>=-0.000010942 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167381563 remainder<=0.007912069 endpoint<=0.000000001 net>=0.000582885 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.166825085 remainder<=0.008449208 endpoint<=0.000000001 net>=0.000602224 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.166286002 remainder<=0.009032130 endpoint<=0.000000001 net>=0.000558385 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.165059494 remainder<=0.010363232 endpoint<=0.000000001 net>=0.000453791 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.164517390 remainder<=0.011104888 endpoint<=0.000000001 net>=0.000254239 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.162843689 remainder<=0.013669089 endpoint<=0.000000001 net>=-0.000636261 double=0 hybrid=6
+[65.148,65.156] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999465024 half-upper=0.823007174 squares=0.000427932 end=0.000006671 switch budget=0.176023248
+  theta=0.3740 cutoff=8.0000 main<=0.171764768 remainder<=0.005083200 endpoint<=0.000000001 net>=-0.000824719 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169354252 remainder<=0.006493068 endpoint<=0.000000001 net>=0.000175930 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167530783 remainder<=0.007897069 endpoint<=0.000000001 net>=0.000595398 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.166973808 remainder<=0.008432791 endpoint<=0.000000001 net>=0.000616651 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.166434244 remainder<=0.009014158 endpoint<=0.000000001 net>=0.000574847 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.165206643 remainder<=0.010341954 endpoint<=0.000000001 net>=0.000474653 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.164664056 remainder<=0.011081584 endpoint<=0.000000001 net>=0.000277609 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.162988862 remainder<=0.013638994 endpoint<=0.000000001 net>=-0.000604607 double=0 hybrid=6
+[65.156,65.164] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999466039 half-upper=0.822861894 squares=0.000427825 end=0.000006672 switch budget=0.176169649
+  theta=0.3740 cutoff=8.0000 main<=0.171917699 remainder<=0.005075000 endpoint<=0.000000001 net>=-0.000823048 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169505036 remainder<=0.006481527 endpoint<=0.000000001 net>=0.000183087 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167679943 remainder<=0.007882121 endpoint<=0.000000001 net>=0.000607586 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.167122473 remainder<=0.008416430 endpoint<=0.000000001 net>=0.000630748 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.166582429 remainder<=0.008996247 endpoint<=0.000000001 net>=0.000590975 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.165353734 remainder<=0.010320749 endpoint<=0.000000001 net>=0.000495167 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.164810664 remainder<=0.011058360 endpoint<=0.000000001 net>=0.000300626 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.163133978 remainder<=0.013609001 endpoint<=0.000000001 net>=-0.000573329 double=0 hybrid=6
+[65.164,65.172] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999467050 half-upper=0.822716958 squares=0.000427717 end=0.000006673 switch budget=0.176315703
+  theta=0.3740 cutoff=8.0000 main<=0.172083120 remainder<=0.005066829 endpoint<=0.000000001 net>=-0.000834245 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169668136 remainder<=0.006470028 endpoint<=0.000000001 net>=0.000177541 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167841287 remainder<=0.007867226 endpoint<=0.000000001 net>=0.000607192 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.167283280 remainder<=0.008400127 endpoint<=0.000000001 net>=0.000632298 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.166742716 remainder<=0.008978399 endpoint<=0.000000001 net>=0.000594590 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.165512839 remainder<=0.010299618 endpoint<=0.000000001 net>=0.000503248 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.164969246 remainder<=0.011035216 endpoint<=0.000000001 net>=0.000311242 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.163290947 remainder<=0.013579111 endpoint<=0.000000001 net>=-0.000554354 double=0 hybrid=6
+[65.172,65.180] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999468058 half-upper=0.822571886 squares=0.000427611 end=0.000006674 switch budget=0.176461889
+  theta=0.3740 cutoff=8.0000 main<=0.172236187 remainder<=0.005058688 endpoint<=0.000000001 net>=-0.000832984 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169819054 remainder<=0.006458568 endpoint<=0.000000001 net>=0.000184268 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.167990580 remainder<=0.007852382 endpoint<=0.000000001 net>=0.000618928 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.167432076 remainder<=0.008383880 endpoint<=0.000000001 net>=0.000645934 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.166891032 remainder<=0.008960612 endpoint<=0.000000001 net>=0.000610247 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.165660060 remainder<=0.010278559 endpoint<=0.000000001 net>=0.000523271 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.165115984 remainder<=0.011012151 endpoint<=0.000000001 net>=0.000333755 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.163436192 remainder<=0.013549323 endpoint<=0.000000001 net>=-0.000523625 double=0 hybrid=6
+[65.180,65.188] logz=6.0000 logy=22.6250 K_-= 255 Vlo=0.122630096 lower=0.999469061 half-upper=0.822426896 squares=0.000427503 end=0.000006674 switch budget=0.176607989
+  theta=0.3740 cutoff=8.0000 main<=0.171825202 remainder<=0.005352159 endpoint<=0.000000001 net>=-0.000569372 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.169969945 remainder<=0.006447143 endpoint<=0.000000001 net>=0.000190902 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.168139845 remainder<=0.007837591 endpoint<=0.000000001 net>=0.000630554 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.167580846 remainder<=0.008367689 endpoint<=0.000000001 net>=0.000659455 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.167039320 remainder<=0.008942887 endpoint<=0.000000001 net>=0.000625782 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.165807255 remainder<=0.010257572 endpoint<=0.000000001 net>=0.000543162 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.165262696 remainder<=0.010989166 endpoint<=0.000000001 net>=0.000356128 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.163581411 remainder<=0.013519637 endpoint<=0.000000001 net>=-0.000493058 double=0 hybrid=6
+[65.188,65.195] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999470061 half-upper=0.828828407 squares=0.000427396 end=0.000006675 switch budget=0.170207584
+  theta=0.3740 cutoff=8.0000 main<=0.165972726 remainder<=0.005021397 endpoint<=0.000000001 net>=-0.000786539 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.164180670 remainder<=0.006061869 endpoint<=0.000000001 net>=-0.000034954 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.162412914 remainder<=0.007385435 endpoint<=0.000000001 net>=0.000409236 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.161872954 remainder<=0.007892480 endpoint<=0.000000001 net>=0.000442151 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.161349874 remainder<=0.008443072 endpoint<=0.000000001 net>=0.000414639 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.160159781 remainder<=0.009696271 endpoint<=0.000000001 net>=0.000351533 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.159633769 remainder<=0.010397595 endpoint<=0.000000001 net>=0.000176221 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158009755 remainder<=0.012819039 endpoint<=0.000000001 net>=-0.000621209 double=0 hybrid=6
+[65.195,65.203] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999471057 half-upper=0.828682145 squares=0.000427289 end=0.000006676 switch budget=0.170354948
+  theta=0.3740 cutoff=8.0000 main<=0.166123341 remainder<=0.005012797 endpoint<=0.000000001 net>=-0.000781189 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.164329659 remainder<=0.006050776 endpoint<=0.000000001 net>=-0.000025486 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.162560298 remainder<=0.007371061 endpoint<=0.000000001 net>=0.000423590 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162019848 remainder<=0.007876750 endpoint<=0.000000001 net>=0.000458351 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.161496293 remainder<=0.008425844 endpoint<=0.000000001 net>=0.000432812 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.160305120 remainder<=0.009675875 endpoint<=0.000000001 net>=0.000373955 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.159778631 remainder<=0.010375258 endpoint<=0.000000001 net>=0.000201060 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158153143 remainder<=0.012790192 endpoint<=0.000000001 net>=-0.000588386 double=0 hybrid=6
+[65.203,65.211] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999472048 half-upper=0.828535707 squares=0.000427183 end=0.000006677 switch budget=0.170502483
+  theta=0.3740 cutoff=8.0000 main<=0.166286110 remainder<=0.005004226 endpoint<=0.000000001 net>=-0.000787852 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.164490670 remainder<=0.006039722 endpoint<=0.000000001 net>=-0.000027907 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.162719575 remainder<=0.007356736 endpoint<=0.000000001 net>=0.000426173 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162178596 remainder<=0.007861073 endpoint<=0.000000001 net>=0.000462816 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.161654528 remainder<=0.008408673 endpoint<=0.000000001 net>=0.000439283 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.160462187 remainder<=0.009655547 endpoint<=0.000000001 net>=0.000384751 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.159935182 remainder<=0.010352996 endpoint<=0.000000001 net>=0.000214306 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158308102 remainder<=0.012761442 endpoint<=0.000000001 net>=-0.000567060 double=0 hybrid=6
+[65.211,65.219] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999473036 half-upper=0.828389316 squares=0.000427077 end=0.000006678 switch budget=0.170649967
+  theta=0.3740 cutoff=8.0000 main<=0.166436897 remainder<=0.004995685 endpoint<=0.000000001 net>=-0.000782615 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.164639828 remainder<=0.006028705 endpoint<=0.000000001 net>=-0.000018566 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.162867128 remainder<=0.007342460 endpoint<=0.000000001 net>=0.000440381 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162325658 remainder<=0.007845449 endpoint<=0.000000001 net>=0.000478861 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.161801114 remainder<=0.008391561 endpoint<=0.000000001 net>=0.000457293 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.160607692 remainder<=0.009635287 endpoint<=0.000000001 net>=0.000406989 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.160080209 remainder<=0.010330810 endpoint<=0.000000001 net>=0.000238949 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158451653 remainder<=0.012732788 endpoint<=0.000000001 net>=-0.000534474 double=0 hybrid=6
+[65.219,65.227] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999474020 half-upper=0.828243253 squares=0.000426971 end=0.000006678 switch budget=0.170797119
+  theta=0.3740 cutoff=8.0000 main<=0.166587626 remainder<=0.004987174 endpoint<=0.000000001 net>=-0.000777679 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.164788929 remainder<=0.006017717 endpoint<=0.000000001 net>=-0.000009526 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.163014622 remainder<=0.007328232 endpoint<=0.000000001 net>=0.000454265 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162472662 remainder<=0.007829878 endpoint<=0.000000001 net>=0.000494580 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.161947644 remainder<=0.008374507 endpoint<=0.000000001 net>=0.000474970 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.160753140 remainder<=0.009615096 endpoint<=0.000000001 net>=0.000428883 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.160225180 remainder<=0.010308698 endpoint<=0.000000001 net>=0.000263242 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158595149 remainder<=0.012704231 endpoint<=0.000000001 net>=-0.000502260 double=0 hybrid=6
+[65.227,65.234] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999475001 half-upper=0.828097504 squares=0.000426866 end=0.000006679 switch budget=0.170943953
+  theta=0.3740 cutoff=8.0000 main<=0.166750169 remainder<=0.004978691 endpoint<=0.000000001 net>=-0.000784906 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.164949717 remainder<=0.006006765 endpoint<=0.000000001 net>=-0.000012528 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.163173679 remainder<=0.007314053 endpoint<=0.000000001 net>=0.000456222 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162631190 remainder<=0.007814361 endpoint<=0.000000001 net>=0.000498403 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.162105659 remainder<=0.008357510 endpoint<=0.000000001 net>=0.000480785 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.160909990 remainder<=0.009594974 endpoint<=0.000000001 net>=0.000438990 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.160381515 remainder<=0.010286659 endpoint<=0.000000001 net>=0.000275780 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158749893 remainder<=0.012675770 endpoint<=0.000000001 net>=-0.000481709 double=0 hybrid=6
+[65.234,65.242] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999475977 half-upper=0.827951373 squares=0.000426760 end=0.000006680 switch budget=0.171091166
+  theta=0.3740 cutoff=8.0000 main<=0.166901029 remainder<=0.004970238 endpoint<=0.000000001 net>=-0.000780101 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.165098948 remainder<=0.005995850 endpoint<=0.000000001 net>=-0.000003631 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.163321303 remainder<=0.007299922 endpoint<=0.000000001 net>=0.000469942 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162778323 remainder<=0.007798891 endpoint<=0.000000001 net>=0.000513953 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.162252317 remainder<=0.008340571 endpoint<=0.000000001 net>=0.000498279 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.161055566 remainder<=0.009574919 endpoint<=0.000000001 net>=0.000460682 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.160526613 remainder<=0.010264694 endpoint<=0.000000001 net>=0.000299860 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.158893515 remainder<=0.012647404 endpoint<=0.000000001 net>=-0.000449751 double=0 hybrid=6
+[65.242,65.250] logz=6.0000 logy=22.7500 K_-= 255 Vlo=0.122630096 lower=0.999476950 half-upper=0.827805012 squares=0.000426655 end=0.000006681 switch budget=0.171238603
+  theta=0.3740 cutoff=8.0000 main<=0.167051861 remainder<=0.004961814 endpoint<=0.000000001 net>=-0.000775071 double=0 hybrid=6
+  theta=0.3780 cutoff=8.1250 main<=0.165248151 remainder<=0.005984973 endpoint<=0.000000001 net>=0.000005481 double=0 hybrid=6
+  theta=0.3820 cutoff=8.2500 main<=0.163468899 remainder<=0.007285840 endpoint<=0.000000001 net>=0.000483866 double=0 hybrid=6
+  theta=0.3840 cutoff=8.2500 main<=0.162925428 remainder<=0.007783471 endpoint<=0.000000001 net>=0.000529705 double=0 hybrid=6
+  theta=0.3860 cutoff=8.2500 main<=0.162398947 remainder<=0.008323690 endpoint<=0.000000001 net>=0.000515968 double=0 hybrid=6
+  theta=0.3880 cutoff=8.3750 main<=0.161201114 remainder<=0.009554932 endpoint<=0.000000001 net>=0.000482559 double=0 hybrid=6
+  theta=0.3900 cutoff=8.3750 main<=0.160671683 remainder<=0.010242803 endpoint<=0.000000001 net>=0.000324119 double=0 hybrid=6
+  theta=0.3940 cutoff=8.5000 main<=0.159037108 remainder<=0.012619133 endpoint<=0.000000001 net>=-0.000417637 double=0 hybrid=6
+PASS [65.125, 65.25] on 16 closed cells. Minimum margin 0.000442151.
+elapsed 173.09s
+
+exit 0

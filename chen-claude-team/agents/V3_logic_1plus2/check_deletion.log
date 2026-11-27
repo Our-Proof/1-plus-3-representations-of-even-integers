@@ -1,0 +1,5 @@
+(17) phi, F=1: max(lhs-rhs) = -5.900520833333333 ok
+(17) phi, F=1/f: max(lhs-rhs) = -0.09049183455433456 ok
+(17) phi*, F nondecreasing: max(lhs-rhs) = -11.552083333333334 ok
+(17) phi*, F=1/f (NOT claimed): max(lhs-rhs) = -0.028563011063011064 ok
+(28) max(lhs-rhs) = 0.0 ok

@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Chen's theorem for all even integers under Dirichlet GRH},
+  pdfauthor={Nero Ziyu Li and Zihao Shen},
+  pdfsubject={Explicit sieve bounds for a prime plus a semiprime},
+  pdfkeywords={Chen's theorem, Goldbach problem, linear sieve, generalized Riemann hypothesis}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dirichletgrh}{Dirichlet--GRH}
+\DeclareMathOperator{\li}{li}
+\allowdisplaybreaks[2]
+
+\title{Chen's theorem for all even integers\\under Dirichlet GRH}
+\author{Nero Ziyu Li\\[-1pt]\small Imperial College London
+  \and Zihao Shen\\[-1pt]\small University of Oxford}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assume the generalized Riemann hypothesis for primitive Dirichlet
+\(L\)-functions. We prove that every even integer \(N\geq4\) is the sum of
+a prime and an integer with at most two prime factors, counted with
+multiplicity. A finite Chen sieve with directed rounding covers
+\(42.83\leq\log N\leq4600\). At the lower end we use quadratic smoothing
+and combine signed sieve coefficients before estimating the contributions
+of primitive characters. A separate explicit linear sieve, with a
+bilinear large-sieve estimate for the switched sequence, covers
+\(\log N\geq4600\). The published verification of binary Goldbach up to
+\(4\cdot10^{18}\) overlaps the finite sieve.
+\end{abstract}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11P32, 11N36. Secondary 11N13, 11M20.
+
+\section{Introduction}
+
+For a positive integer \(m\), let \(\Omega(m)\) count its prime factors
+with multiplicity. Chen proved that every sufficiently large even
+integer is the sum of a prime and an integer \(m\geq2\) with
+\(\Omega(m)\leq2\) \cite{Chen}. Explicit versions give a starting point
+for this conclusion. Bordignon, Johnston and Starichkova obtained
+\(\exp(\exp(32.7))\) unconditionally, and the first version of Bordignon
+and Starichkova's conditional work gave \(\exp(\exp(15.85))\) under
+GRH \cite{BJS,BS}. Johnston and Starichkova gave a bound of 31 prime
+factors for all even \(N\geq4\) under GRH \cite{JS}.
+
+\begin{theorem}\label{thm:main}
+Assume GRH for all primitive Dirichlet \(L\)-functions, including
+\(\zeta(s)\). Every even integer \(N\geq4\) has a representation
+\[
+  N=p+m,\qquad p\ \text{prime},\qquad m\geq2,\qquad \Omega(m)\leq2.
+\]
+\end{theorem}
+
+Throughout, logarithms are natural and primes may repeat in the
+factorization of \(m\). Write \(L=\log N\). Our finite bound applies to
+each even \(N\) throughout a closed interval in \(L\) with a common set
+of parameters. The computation evaluates bounds for these intervals.
+Its smallest parameter intervals occur where the ordinary and switched
+sieve estimates leave little margin. The half-line argument verifies
+a product condition for every subinterval of the large-prime
+sieve and error bounds that decrease with \(L\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Oliveira e Silva, Herzog and Pardi verified binary Goldbach for every
+even \(4\leq N\leq4\cdot10^{18}\) \cite{Goldbach}. We have
+\[
+  42.832826035012 < \log(4\cdot10^{18}) < 42.832826035013 .
+\]
+The lower endpoint \(42.83\) of Proposition~\ref{prop:finite} is smaller
+than this logarithm. That proposition reaches \(4600\), and
+Proposition~\ref{prop:tail} applies for every \(L\geq4600\). Both sieve
+propositions give a positive count or weight supported on the required
+representations.
+\end{proof}
+
+\section{The finite sieve}\label{sec:finite}
+
+\begin{proposition}\label{prop:finite}
+Assume \dirichletgrh. The conclusion of Theorem~\ref{thm:main} holds
+when \(42.83\leq L\leq4600\).
+\end{proposition}
+
+Let \(w(x)\) be either \(1-x\) or \(x(1-x)\) on \([0,1]\). Associate to
+\(m=N-n\) the nonnegative weight
+\(a_n=\Lambda(n)w(n/N)\one_{(n,N)=1}\) for \(1\leq n<N\).
+Write \(X=N\int_0^1w(x)\dd x\). For a given prime cutoff \(z\), let
+\(S(\A_d,z)\) be the sum of these weights over \(m\) divisible by \(d\)
+and free of odd primes at most \(z\). The case \(d=1\) is \(S(\A,z)\).
+The normalization is \(XV_N(z)\), where
+\[
+ V_N(z)=\prod_{\substack{3\leq p\leq z\\p\nmid N}}
+ \left(1-\frac{1}{p-1}\right)>0.
+\]
+On a closed cell \([a,b]\) we choose \(z<y\) with \(zy^3>\ee^b\). The
+ordinary part of the bound is
+\begin{equation}\label{eq:finite-score}
+ S(\A,z)-\frac12\sum_{z<q\leq y}S(\A_q,z)
+              -\sum_{q>z}S(\A_{q^2},z).
+\end{equation}
+The square subtraction removes positive contributions from
+nonsquarefree \(m\). A surviving squarefree \(m\) with at least four
+prime factors has at least two factors at most \(y\), by \(zy^3>N\).
+Its coefficient in \eqref{eq:finite-score} is nonpositive. For a
+squarefree triple \(q<r<s\) of primes exceeding \(z\), the coefficient
+is \(1/2\) if exactly one prime is at most \(y\), and \(1\) if all three
+exceed \(y\). The switched upper sieve bounds these two contributions
+with those multiplicities. We also subtract bounds for the unit
+complement, the proper prime powers in \(n\), and the small primes in
+the switched sequence. For every desired representation the
+coefficient left in the ordinary part is at most \(1\).
+
+\subsection{Ordinary and switched estimates}
+
+The finite sieve uses upper and lower Rosser weights with integer
+logarithmic costs for the primes. A failed test for a decreasing prime
+prefix deletes that prefix and all its descendants. The parity of the
+test gives the pointwise sieve inequality. For fixed costs, positive
+recurrences bound both the normalized differences from the product
+\(V_N(z)\) and the number of supported moduli. Applying the same
+recurrences to all odd primes bounds the differences for any set of
+prime divisors of \(N\). The prime bins are enumerated where feasible.
+Prime counts and reciprocal masses in the remaining bins use the
+explicit prime-number estimates of Lee and Nosal \cite{LN}.
+
+On the smallest cells the ordinary sieve uses \(w(x)=x(1-x)\).
+For a primitive character \(\chi\) of conductor \(D_\chi\), its zero
+sum for the ordinary explicit formula is bounded by
+\begin{equation}\label{eq:ordinary-zero}
+  \sum_\rho\frac{1}{|(\rho+1)(\rho+2)|}
+   \ \leq\ \frac{50}{193}\log D_\chi-\frac1{16}
+                   +\frac35\one_{\chi\ {\rm principal}} .
+\end{equation}
+The bound comes from the real Hadamard identity at \(243/100\).
+An Euler-product estimate retains a negative constant even after
+allowing for either character parity. We first collect signed
+contributions of all sieve moduli that induce the same primitive
+character on a selected block of small primes. For a squarefree
+conductor \(u\) on that block, the resulting coefficient is charged
+against \(\prod_{p\mid u}(p-2)\) primitive characters. This factor and
+\eqref{eq:ordinary-zero} enter the budget for the first cell. The
+explicit-formula details, omitted prime-power chains, and sign
+regrouping are given in Appendix~\ref{app:finite}.
+
+For the switched sequence we sum over products \(qrs\). The Mellin
+transform of a nonnegative majorant for their weights separates the
+three prime sums. Character orthogonality separates the principal
+term from the remainder. Smooth endpoints on the \(s\)-sum give
+summable zero weights, and primitive-character orthogonality bounds
+the means of the remaining prime sums. The signed coefficients are
+again collected by conductor before taking absolute values. For a
+specified first-factor range the verifier can choose its own switched
+sieve level. The ranges are disjoint as sets of first primes, so the
+charges add. The Mellin kernels, principal terms, and character bounds
+used in this computation are given in Appendix~\ref{app:finite}.
+
+\subsection{The interval calculation}
+
+For each cell the program computes a lower bound for
+\eqref{eq:finite-score} after the unconverted endpoint charges and
+upper bounds for the principal, remainder, and endpoint terms of the
+switched upper sieve. All four quantities are normalized by
+\(XV_N(z)\). The first cell gives the following directed bounds.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity on \(42.83\leq L\leq43\) & Bound\\
+\midrule
+Available ordinary weight, lower & \(0.188893433\)\\
+Switched principal term, upper & \(0.173043844\)\\
+Switched character remainder, upper & \(0.010285678\)\\
+Switched endpoint correction, upper & \(0.000000001\)\\
+Net weight, lower & \(0.005563912\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Individual displayed terms are rounded outwards. The net is rounded
+after subtraction of the interval bounds at their working precision.
+
+The source package supplies the rational endpoints, parameters, and
+log for each row of the calculation. Its coverage checker reconstructs
+the exact endpoints of all 2,020 cells from the declared widths and
+matches each cell to its positive bound. The smallest recorded margin
+is \(2.078\cdot10^{-6}\) in the normalization of its cell.
+Arithmetic for the finite sieve uses integer
+intervals on a \(10^{-28}\) grid. For the exponential and logarithm,
+the inputs are rounded outwards in 60-digit decimal arithmetic.
+Adjacent decimal values enclose the correctly rounded function
+values before conversion back to the integer grid.
+The full replay regenerates the bounds from the listed parameters.
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Apply the pointwise inequality underlying \eqref{eq:finite-score} and
+subtract the switched and exceptional terms. The sieve and analytic
+inequalities in Appendix~\ref{app:finite} show that each recorded cell
+margin bounds the remaining weight from below. The cells are closed
+and cover \([42.83,4600]\). Each margin is positive, and
+\(XV_N(z)>0\), so at least one term with \(n\) prime,
+\(N-n\geq2\), and \(\Omega(N-n)\leq2\) has positive weight.
+\end{proof}
+
+\input{tail-proof}
+
+\appendix
+\input{finite-proof}
+
+\section{Reproducibility}
+
+The accompanying certificate contains the finite-sieve sources,
+the complete table and parameter list in \texttt{COVERAGE.md},
+the recorded output, and the three numerical inputs for
+Section~\ref{sec:tail}. With Python assertions enabled,
+\texttt{python -B check\_coverage.py} checks the joins and the logged
+margins. The script \texttt{check\_primitive.py} checks the
+finite character and sieve identities on exact test cases. To
+regenerate the arithmetic bounds, run the finite commands in
+\texttt{COVERAGE.md} and the half-line commands in the package's
+\texttt{README.md}. The Goldbach computation is used as the published
+result of Oliveira e Silva, Herzog and Pardi \cite{Goldbach}.
+
+\begin{thebibliography}{10}
+
+\bibitem{Chen}
+J. Chen, \emph{On the representation of a larger even integer as the
+sum of a prime and the product of at most two primes},
+Sci. Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{BJS}
+M. Bordignon, D. R. Johnston and V. Starichkova,
+\emph{An explicit version of Chen's theorem and the linear sieve},
+\href{https://arxiv.org/abs/2207.09452v6}{arXiv:2207.09452v6}, 2025.
+
+\bibitem{BS}
+M. Bordignon and V. Starichkova,
+\emph{An explicit version of Chen's theorem assuming the Generalized
+Riemann Hypothesis}, \href{https://arxiv.org/abs/2211.08844v1}{arXiv:2211.08844v1},
+2022. We use Lemmas 3 and 5 of this version.
+
+\bibitem{GM}
+L. Greni\'e and G. Molteni,
+\emph{An effective Chebotarev density theorem under GRH},
+J. Number Theory \textbf{200} (2019), 441--485.
+Corrected version, \href{https://arxiv.org/abs/1709.07609v3}{arXiv:1709.07609v3}.
+
+\bibitem{JS}
+D. R. Johnston and V. V. Starichkova,
+\emph{Some explicit results on the sum of a prime and an almost prime},
+\href{https://arxiv.org/abs/2208.01229v3}{arXiv:2208.01229v3}, 2025.
+
+\bibitem{LN}
+E. S. Lee and P. Nosal,
+\emph{Sharper bounds for the error in the prime number theorem assuming
+the Riemann hypothesis}, \href{https://arxiv.org/abs/2312.05628v4}{arXiv:2312.05628v4},
+2025.
+
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}{Author's copy}.
+
+\bibitem{Goldbach}
+T. Oliveira e Silva, S. Herzog and S. Pardi,
+\emph{Empirical verification of the even Goldbach conjecture and
+computation of prime gaps up to \(4\cdot10^{18}\)},
+Math. Comp. \textbf{83} (2014), 2033--2060.
+\href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{DOI}.
+
+\bibitem{Schoenfeld}
+L. Schoenfeld, \emph{Sharper bounds for the Chebyshev functions
+\(\theta(x)\) and \(\psi(x)\). II}, Math. Comp. \textbf{30} (1976),
+337--360.
+
+\end{thebibliography}
+\end{document}

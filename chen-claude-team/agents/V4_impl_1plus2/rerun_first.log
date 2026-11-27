@@ -1,0 +1,12 @@
+[42.830,43.000] logz=4.0625 logy=15.1875 K_-= 336 Vlo=0.180325436 lower=0.999610606 half-upper=0.804223513 squares=0.006344166 end=0.000149496 switch budget=0.188893433
+  theta=0.3000 cutoff=4.2500 main<=0.179690143 remainder<=0.004024630 endpoint<=0.000000001 net>=0.005178660 double=0 hybrid=2 full=8
+  theta=0.3150 cutoff=4.4375 main<=0.181376035 remainder<=0.006376658 endpoint<=0.000000001 net>=0.001140740 double=0 hybrid=2 full=8
+  theta=0.3375 cutoff=4.7500 main<=0.174159425 remainder<=0.012499788 endpoint<=0.000000001 net>=0.002234220 double=0 hybrid=2 full=8
+  theta=0.3525 cutoff=5.0000 main<=0.168495065 remainder<=0.018531978 endpoint<=0.000000001 net>=0.001866390 double=0 hybrid=1 full=9
+  theta=mixed cutoff=5.0000,4.2500,4.2500,4.2500,4.2500 main<=0.173043844 remainder<=0.010285678 endpoint<=0.000000001 net>=0.005563912 double=0 hybrid=1 full=9 levels=0.3525,0.3000,0.3000,0.3000,0.3000
+PASS [42.83, 43] on 1 closed cells. Minimum margin 0.005563912.
+elapsed 61.17s
+
+real	1m1.434s
+user	0m0.000s
+sys	0m0.000s

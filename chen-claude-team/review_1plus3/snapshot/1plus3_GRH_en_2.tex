@@ -1,0 +1,878 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={A prime plus a product of at most three primes under Dirichlet GRH},
+  pdfauthor={Nero Ziyu Li and Zihao Shen},
+  pdfsubject={An explicit Goldbach-type theorem under Dirichlet GRH},
+  pdfkeywords={Goldbach problem, almost primes, weighted sieve, Dirichlet GRH}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+
+\title{A prime plus a product of at most three primes\\
+under Dirichlet GRH}
+\author{Nero Ziyu Li\\[-1pt]\small Imperial College London
+  \and Zihao Shen\\[-1pt]\small University of Oxford}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
+We prove that every even integer \(N\ge4\) is a sum \(p+m\), where \(p\)
+is prime, \(m\ge2\), and \(m\) has at most three prime factors counted
+with multiplicity. For \(\log N\ge42.83\), the number of such
+representations exceeds \(0.40N/(\log N)^2\). We combine a triangularly
+smoothed estimate for primes in arithmetic progressions with Richert's
+weighted sieve. On \(42.83\le\log N\le12000\), a recursion bounds both
+the main terms and the number of moduli in the error terms for finite
+Rosser weights. Above this range we verify the product condition for an
+explicit linear sieve. The computations use outward rounding and are
+reproduced by the accompanying programs. The published Goldbach
+verification supplies the range below the analytic bounds.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11P32, 11N36. Secondary 11N13.
+
+\noindent\textbf{Keywords.}
+Goldbach problem, almost primes, weighted sieve, Dirichlet GRH.
+
+\section{Introduction}
+
+Let \(\Omega(m)\) denote the number of prime factors of \(m\), counted
+with multiplicity, and put \(\Omega(1)=0\). R\'enyi~\cite{renyi} showed
+that there is an absolute \(k\) such that every even integer at least
+four is the sum of a prime and an integer \(m\ge2\) with
+\(\Omega(m)\le k\). Chen~\cite{chen} proved that \(k=2\) suffices for
+all sufficiently large even integers. Under the generalized Riemann
+hypothesis for Dirichlet \(L\)-functions, Bordignon and
+Starichkova~\cite{bs} gave the explicit threshold \(\exp(\exp(14))\)
+for the conclusion with \(k=2\). Hubbard~\cite{hubbard} reports a
+lower threshold, \(\exp(\exp(13.375))\), in a preprint.
+For the assertion over every even integer \(N\ge4\), Johnston and
+Starichkova~\cite[Theorem~1.4]{js} obtained \(k=31\) under Dirichlet GRH.
+Johnston's thesis announcement~\cite[Theorem~2]{johnston} reports \(k=16\),
+and Aquila's preprint~\cite[Theorem~3]{aquila} reports \(k=9\) under the
+same hypothesis.
+
+For an even \(N\ge4\), write
+\[
+ R_3(N)=\#\{p:\ p\ \text{prime},\ N-p\ge2,\ \Omega(N-p)\le3\}.
+\]
+
+\begin{theorem}\label{thm:main}
+Assume that the nontrivial zeros of all primitive Dirichlet
+\(L\)-functions, including \(\zeta(s)\), are on the critical line. Then
+\(R_3(N)\ge1\) for every even \(N\ge4\). In addition, if \(\log N\ge42.83\),
+then
+\[
+ R_3(N)>0.40\,\frac{N}{(\log N)^2}.
+\]
+\end{theorem}
+
+The computation of Oliveira e Silva, Herzog and Pardi~\cite{oes}
+covers the even integers up to and including \(4\cdot10^{18}\).
+This overlaps the range starting at \(\log N=42.83\). The analytic
+argument uses a triangular weight on the prime summand and a Richert
+weight on its complement. The triangular weight makes the zero sum
+absolutely convergent and yields a progression error of size
+\(O(\sqrt N\log N)\) for the reduced progressions that occur, with odd
+moduli up to \(\sqrt N\).
+In the intermediate range we fix the sieve parameters on each of 166
+closed intervals in \(\log N\). The recursion in
+Section~\ref{sec:finite} bounds the finite sieve main terms by grouping
+primes into logarithmic bins. In the lower part of this range, the
+same bins give upper bounds for the number of moduli contributing to
+the progression errors. For the remaining half-line we verify the
+product condition of the explicit linear sieve of Bordignon, Johnston
+and Starichkova~\cite{bjs} at all pairs of sifting cutoffs.
+
+Throughout the proof, \(N\) is even, logarithms are natural, and the
+generalized Riemann hypothesis in Theorem~\ref{thm:main} is in force.
+The weight normalization used below is \(X=N/2\).
+
+\section{Smoothed progressions}\label{sec:progressions}
+
+Let \(L=\log N\), \(X=N/2\), and define
+\[
+ a_t=\left(1-\frac{t}{N}\right)\Lambda(t)\one_{\gcd(t,N)=1}
+ \qquad (1\le t<N).
+\]
+Here \(\Lambda\) is the von Mangoldt function, with \(\Lambda(1)=0\).
+For \(d\ge1\) let \(A_d=\sum_{1\le t<N,\ d\mid N-t}a_t\).
+
+\begin{lemma}\label{lem:progressions}
+If \(L\ge42.83\), \(d\) is odd, \(d\le\sqrt N\), and \(\gcd(d,N)=1\),
+then
+\begin{equation}\label{eq:progressions}
+ \left|A_d-\frac{X}{\varphi(d)}\right|\le E,
+ \qquad E=0.27L\sqrt N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(d>1\), take \(K=\Q(\zeta_d)\), of degree \(n=\varphi(d)\) and discriminant
+\(\Delta_K\). The residue \(N\bmod d\) gives a singleton Frobenius
+class \(C\) in \(\operatorname{Gal}(K/\Q)\). The Dedekind zeta function
+of \(K\) is a product of primitive Dirichlet \(L\)-functions whose
+conductors divide \(d\). In particular it satisfies RH, and the
+conductor--discriminant formula gives
+\(\log|\Delta_K|/n\le\log d\).
+
+Use the integrated explicit formula of Greni\'e and
+Molteni~\cite[(2.4), (4.3), and Lemmas~3.1--3.5, arXiv version~3]{gm}.
+In their notation \(\psi^{(1)}(C;N)/N\) is the triangular sum with
+weight \(\theta(C;t)\) on prime powers. The formula has leading term
+\(N^2/2\) before division by \(nN\). The zero contribution after that
+division is bounded by \(B_0\sqrt N\), where
+\[
+ B_0=\frac1n\sum_\rho \frac1{|\rho(\rho+1)|}.
+\]
+The sum is over the nontrivial zeros of \(\zeta_K\) with their
+multiplicities. This bound uses the unit modulus of the zero
+coefficients and \(\Re\rho=1/2\).
+By~\cite[Lemma~3.10, arXiv version~3]{gm},
+\[
+ B_0\le 0.5375\log d-1.0355+\frac{5.3879}{n}.
+\]
+For \(n\ge6\) the last two terms have negative sum. The odd moduli
+under consideration with \(n<6\) are \(3,5\), for which
+\(B_0\le0.5375\log 5+5.3879\). Together with \(\log d\le L/2\), these
+bounds give \(B_0\le0.26875L\) throughout the claimed range.
+
+After division by \(nN\), the three remaining terms of the integrated
+formula have absolute values at most
+\begin{equation}\label{eq:smoothedsecondary}
+ 2B_0+7,\qquad \frac{\log d+4}{N},\qquad 3L+3,
+\end{equation}
+respectively. For the first bound in~\eqref{eq:smoothedsecondary},
+apply Lemma~3.3 of~\cite{gm} using
+\(|2-\rho|=|\rho+1|\), \(0\le\mathbf S\le n\), and
+\[
+ \left|\frac{\zeta'}{\zeta}(2)\right|
+ \le\sum_{j\ge2}\frac{\log j}{j^2}
+ \le\frac{\log2}{4}+\frac{\log2+1}{2}<1.1.
+\]
+The second bound follows from their Lemma~3.4 and
+\(\log(2\pi)+\gamma-1<2\), where \(\gamma\) is Euler's constant.
+For their \(R_C(N)\) in Lemma~3.5, the two integral terms divided by
+\(nN\) are bounded respectively by \(L\) and \(L+1\). The last term is
+bounded by \((2L+4)/(2N)\le L+2\), using
+\(N\log((N+1)/(N-1))\le4\).
+
+At an unramified prime, \(\theta(C;p^j)=\one_{p^j\equiv N\bmod d}\).
+At the remaining primes its values lie in \([0,1]\). For each base
+prime the entire chain of prime powers has total triangular weight
+at most \(L\). Passing to ordinary residue classes and discarding the
+chains with base prime dividing \(N\) therefore costs at most
+\((\omega(d)+\omega(N))L\le1.5L^2/\log 2\), where \(\omega\) counts
+distinct prime factors. Adding this cost to~\eqref{eq:smoothedsecondary}
+gives a bound of \(3L^2+10L+30\) for everything outside the main term
+and zero sum.
+
+For \(d=1\), use the integrated formula for \(\psi_1(N)\)
+in~\cite[(13), arXiv version~4]{ln}. The identity extends to integer
+arguments by continuity. The zero sum after division by \(N\) is
+bounded by \(B_0\sqrt N\) with \(B_0\le5.3879\), by
+\cite[Lemma~3.10, arXiv version~3]{gm} for \(K=\Q\).
+Thus \(B_0\le0.26875L\) here as well. The other terms cost at most
+\(2+3/N\) after division by \(N\), and the deleted prime-power chains
+cost at most \(\omega(N)L\). This is again below \(3L^2+10L+30\).
+
+Finally,
+\[
+ (3L+10+30/L)\e^{-L/2}<1/800\qquad(L\ge42.83).
+\]
+The left side decreases on this range, and its value at \(42.83\)
+is checked in the certificate. Thus the error is at most
+\((0.26875+1/800)L\sqrt N=0.27L\sqrt N\).
+\end{proof}
+
+\section{A uniform weighted reduction}\label{sec:weighted}
+
+Fix \(2\le z<y\). In the finite range let \(P\) be the product of odd
+primes \(q\le z\), and let \(\W=\{q:\ q\text{ odd prime},\ z<q\le y\}\).
+In the unbounded range use \(q<z\) for \(P\) and \(z\le q<y\) for
+\(\W\). In either case, put
+\[
+ g(q)=\frac1{q-1},\qquad
+ w(q)=1-\frac{\log q}{\log y},\qquad
+ 1<\lambda\le4-\frac{L}{\log y},
+\]
+and extend \(g\) multiplicatively on squarefree odd integers.
+
+For each \(t\) with \(a_t>0\), put \(m=N-t\). Then \(m\) is odd and
+coprime to \(N\). For each odd prime \(q\le y\) dividing \(N\),
+independently multiply \(m\) by \(q\) with probability \(g(q)\).
+Denote the resulting integer by \(m^*\). Each possible \(m^*\)
+receives \(a_t\) times its probability, and weights on equal integers
+are added to define a finite nonnegative sequence \(\A\).
+This construction allows us to use the same \(g\) for every \(N\).
+If \(d\) is squarefree, \(d\le\sqrt N\), and its prime divisors are
+odd and at most \(y\), write \(d=d_0d_1\) with
+\(d_1=\gcd(d,N)\). Then \(\A_d\), the part of \(\A\) divisible by \(d\),
+satisfies
+\begin{equation}\label{eq:completed}
+ |\A_d|=g(d_1)A_{d_0}=Xg(d)+r_d,\qquad |r_d|\le E .
+\end{equation}
+Indeed, \(d_0\mid m^*\) is equivalent to \(d_0\mid m\), and all the
+factors of \(d_1\) must be inserted. Apply
+Lemma~\ref{lem:progressions} to \(d_0\) and use \(g(d_1)\le1\).
+
+For a weighted sequence \(\mathcal B\), write \(S(\mathcal B,P)\) for
+the total weight on integers coprime to \(P\). Define
+\begin{equation}\label{eq:richert}
+ \mathscr W=S(\A,P)-\frac1\lambda\sum_{q\in\W}w(q)S(\A_q,P).
+\end{equation}
+This is the sieve expression to which we apply Richert's
+logarithmic weight~\cite{richert}.
+
+\begin{lemma}\label{lem:weighted}
+With the definitions above and \(L\ge42.83\), one has
+\begin{equation}\label{eq:score}
+ L R_3(N)\ge \mathscr W-X\left(\sum_{q\in\W}\frac1{q(q-1)}+J(L)\right),
+\end{equation}
+where
+\begin{equation}\label{eq:J}
+ J(L)=0.54L\e^{-L/4}+\frac{2L}{\e^{L/4}-1}+4L\e^{-L/2}.
+\end{equation}
+In particular \(J(L)\) is decreasing on this range.
+\end{lemma}
+
+\begin{proof}
+For an individual \(t\) and outcome \(m^*\), consider the score
+\[
+ \one_{\gcd(m^*,P)=1}
+ \left(1-\frac1\lambda\sum_{\substack{q\in\W\\q\mid m^*}} w(q)\right)
+ -\sum_{q\in\W}\one_{q^2\mid m}.
+\]
+It is at most \(1\), and is nonpositive if \(m^*\) fails the first
+sift or if \(q^2\mid m\) for some \(q\in\W\). In the remaining case,
+all real prime factors in \(\W\) occur to the first power. The
+inserted primes only increase the sum being subtracted. Every real
+prime factor outside the two sieve ranges has
+\(1-\log q/\log y\le0\). Hence the weighted sum being subtracted,
+before division by \(\lambda\), is at least
+\[
+ \sum_{q\mid m}v_q(m)\left(1-\frac{\log q}{\log y}\right)
+ =\Omega(m)-\frac{\log m}{\log y}.
+\]
+If \(\Omega(m)\ge4\), this exceeds \(\lambda\) since \(m<N\). The
+score for an inadmissible complement is thereby nonpositive, apart
+from the case \(m=1\).
+
+The total weight of \(t\) that are proper prime powers is at most
+\(L\sqrt N\), since their base primes are at most \(\sqrt N\) and
+each chain contributes at most \(L\). The endpoint \(m=1\) costs at
+most another \(L\). For a true prime, \(a_t\le L\). Taking the
+weighted expectation of the score therefore gives
+\[
+ L R_3(N)\ge\mathscr W-\sum_{q\in\W}A_{q^2}-2L\sqrt N.
+\]
+For \(q\le N^{1/4}\) with \(q\nmid N\), bound \(A_{q^2}\) by
+\(X/[q(q-1)]+E\) from Lemma~\ref{lem:progressions}. If \(q\mid N\)
+then \(A_{q^2}=0\). There are at most \(N^{1/4}\) primes in this
+part. For \(q>N^{1/4}\) there are at most \(N/q^2\) available
+multiples and each has weight at most \(L\). The sum of \(q^{-2}\)
+over this part is at most \(1/(N^{1/4}-1)\) by comparison with the
+sum over integers. Dividing these costs by \(X\) gives~\eqref{eq:score}.
+The three terms of \(J\) decrease for \(L\ge42.83\) by differentiation.
+\end{proof}
+
+\section{The finite range}\label{sec:finite}
+
+\subsection{Sieve weights and modulus counts}
+
+Let \([a,b]\subset[42.83,12000]\) be a closed interval for \(L\).
+On it we fix a positive rational \(h\) and integers \(0<Z<Y\le K\)
+with \(Kh\le a/2\). Put
+\begin{equation}\label{eq:cell}
+ z=\e^{Zh},\qquad y=\e^{Yh},\qquad
+ D=\e^{Kh},\qquad \lambda=4-\frac{b}{Yh}.
+\end{equation}
+The choices below have \(Zh\ge3.75\) and \(\lambda>1\).
+Let \(j(p)\) be the integer
+\(j\) for which \(\e^{(j-1)h}<p\le\e^{jh}\), so
+\(\log p\le j(p)h\).
+
+We use finite Rosser weights (cf.~\cite[Section~3]{iwaniec}) with
+these integer costs. For a squarefree \(d\mid P\), visit its prime
+factors in decreasing order. The initial capacity is \(k\). Each
+accepted prime of cost \(j\) consumes \(j\) units. At odd positions
+for the upper weight, and even positions for the lower weight,
+require that the capacity just before acceptance exceed \(3j\).
+The coefficient \(\lambda_k^{\pm}(d)\) equals \(\mu(d)\) if all
+the required tests pass, and is zero otherwise. In particular the
+coefficient of \(d=1\) is \(1\). The initial capacity of a lower
+weight must be at least the largest cost in its prime set.
+An unchecked position at the root then has sufficient capacity.
+Every subsequent unchecked position follows a successful check,
+which leaves more than twice the preceding cost. Thus every
+retained \(d\) is at most \(\e^{kh}\).
+
+To see the pointwise sieve inequalities, expand
+\(\one_{\gcd(n,P)=1}\) by full inclusion--exclusion on the small
+primes dividing \(n\). The subsets with a given first rejected
+prefix \(d\) have total contribution \(\mu(d)\) times the indicator
+that no smaller available prime remains. Their contribution is
+nonpositive for the upper sieve, where the first failed position
+is odd, and nonnegative for the lower sieve. Therefore
+\begin{equation}\label{eq:pointwise}
+ \sum_{\substack{d\mid P\\d\mid n}}\lambda_k^-(d)
+ \ \le\ \one_{\gcd(n,P)=1}\
+ \le\sum_{\substack{d\mid P\\d\mid n}}\lambda_k^+(d)
+\end{equation}
+whenever the relevant initial capacity is valid.
+
+In~\eqref{eq:richert} use the lower weight of capacity \(K\) for
+the first term and the upper weight of capacity \(K-j(q)\) for
+the term indexed by \(q\in\W\). The resulting moduli are \(d\)
+and \(qd\), respectively, and are at most \(D\le\sqrt N\).
+Moreover, \(q\) is the largest prime factor of each \(qd\), while
+the first term has only small primes in its moduli. The supports
+are therefore disjoint. If \(C^\pm(k)\) denotes the corresponding
+support size for \(P\), the sum of absolute coefficients with
+which errors from~\eqref{eq:completed} enter is at most
+\begin{equation}\label{eq:cost}
+ \mathcal C=\min\left(D,\
+ C^-(K)+\frac1\lambda\sum_{j=Z+1}^{Y}w_j\,\pi_j C^+(K-j)\right),
+ \qquad w_j=\frac{Y-j+1}{Y},
+\end{equation}
+where \(\pi_j\) counts odd primes in the cost interval indexed by
+\(j\). The first bound uses \(w(q)/\lambda\le1\), and the second
+uses \(w(q)\le w_{j(q)}\). Any certified upper bound for the
+second argument of the minimum may be used in~\eqref{eq:cost}.
+
+\subsection{Finite main terms by recursion}\label{sec:recursion}
+
+For any initial segment of the small primes in increasing order,
+put
+\[
+ V=\prod_p(1-g(p)),\qquad
+ V^\pm(k)=\sum_d\lambda_k^\pm(d)g(d),\qquad
+ T^+(k)=V^+(k)-V,\quad T^-(k)=V-V^-(k).
+\]
+The gaps \(T^\pm(k)\) are nonnegative at valid capacities by
+taking the expectation of~\eqref{eq:pointwise} under independent
+selection of the primes with probabilities \(g(p)\). Start with
+\(V=1\), \(T^\pm=0\), and \(C^\pm=1\) before any primes are
+included. Appending a prime \(p\) of cost \(j\) multiplies \(V\) by
+\(1-g(p)\). The terms containing \(p\) then use the opposite
+sieve with initial capacity \(k-j\) on the preceding primes.
+Their M\"obius sign is reversed. It follows that the gaps update by
+\begin{align}
+ T^+_{\rm new}(k)&= T^+_{\rm old}(k)+g(p)
+ \begin{cases}
+ T^-_{\rm old}(k-j),& k>3j,\\
+ V_{\rm old},& k\le3j ,
+ \end{cases}\label{eq:upperupdate}\\
+ T^-_{\rm new}(k)&= T^-_{\rm old}(k)+g(p)T^+_{\rm old}(k-j)
+ \qquad (k\ge j).\label{eq:lowerupdate}
+\end{align}
+The call in~\eqref{eq:upperupdate} always uses a valid lower
+capacity. Lower states at capacities below \(j\) are immaterial
+for this and all subsequent intervals.
+
+To process an entire cost interval at once, divide the gaps by
+the volume at the beginning of that interval. In
+\eqref{eq:upperupdate} replace each driving term \(V_{\rm old}\)
+by that initial volume. Each update is now bounded componentwise
+by \(I+g(p)B_j\), where \(B_j\) acts on the pair of gap arrays and
+an additional constant coordinate. Its upper row transfers from
+the lower state at \(k-j\) if \(k>3j\), and otherwise takes the
+constant coordinate, which is \(1\). Its lower row transfers from
+the upper state at \(k-j\) when \(k\ge j\). The constant row of
+\(B_j\) is zero. All these operators have nonnegative entries,
+and their product is
+\begin{equation}\label{eq:binoperator}
+ \prod_{p:\,j(p)=j}(I+g(p)B_j)
+    =\sum_{r\ge0} e_r B_j^r ,
+\end{equation}
+where \(e_r\) is the \(r\)-th elementary symmetric sum of the
+\(g(p)\) in the interval. After the update, dividing by a lower
+bound for \(\prod_{p:\,j(p)=j}(1-g(p))\) gives upper bounds for
+the gaps relative to the new volume.
+
+For clarity, the capacity thresholds for \(r\) consecutive
+transfers in~\eqref{eq:binoperator} are
+\[
+ m_+(r,j)=\bigl(2\lfloor(r-1)/2\rfloor+3\bigr)j+1,\quad
+ m_-(1,j)=j,\quad
+ m_-(r,j)=\bigl(2\lfloor(r-2)/2\rfloor+4\bigr)j+1\quad(r\ge2).
+\]
+They follow by testing the last checked position among the \(r\)
+transfers. Define \(m_\pm(0,j)=0\). A contribution from the
+constant coordinate at step \(r\) requires
+\(m_\pm(r-1,j)\le k\le(r+2)j\). It occurs for odd \(r\) from an
+upper state and even \(r\) from a lower state. This describes
+all nonzero entries required for the update. When the largest
+capacity is \(K_{\max}\), it suffices to use
+\(r\le\lfloor K_{\max}/j\rfloor+1\). For support counts, omit
+the constant-coordinate contributions and replace \(e_r\) by
+\(\binom{\pi_j}{r}\), since each accepted subset contributes
+one to the total.
+
+\subsection{Inputs for the cost intervals}\label{sec:bininput}
+
+For \(e^u<p\le e^v\) in a cost interval, the odd primes at most
+\(\e^{18}\) are enumerated by the sieve of Eratosthenes.
+The part at \(p\le8192\) is small enough to compute its elementary
+symmetric sums with the elementary recursion for
+\(\prod_p(1+g(p)x)\). For the remaining part, write
+\(H=\sum_pg(p)\) and let \(g_{\max}\) be an upper bound for its
+largest \(g(p)\). For \(r\ge2\),
+\begin{equation}\label{eq:moments}
+ \frac{H^r}{r!}-\frac{g_{\max}H^{r-1}}{2(r-2)!}
+ \le e_r\le\frac{H^r}{r!}.
+\end{equation}
+Indeed, the contribution with distinct indices in the ordered
+expansion of \(H^r\) is \(r!e_r\). The total with a repeated
+index is bounded by
+\(\binom r2\bigl(\sum_pg(p)^2\bigr)H^{r-2}\).
+Use \(e_0=1\), \(e_1=H\), and convolve the symmetric sums of
+the two parts. For the volume, multiply the small-prime factors
+directly and use
+\(-\log(1-g(p))\le g(p)/(1-g_{\max})\) on the remaining part.
+
+Define \(\rho(u)=0.12u\e^{-u/2}\) for \(u>0\). When \(v>u\ge18\),
+Lee and Nosal~\cite[Corollary~1.3, (5), arXiv version~4]{ln} give
+\begin{equation}\label{eq:primebins}
+ \left|\sum_{\e^u<p\le\e^v}\frac1p-\log(v/u)\right|
+ \le \rho(u)+\rho(v).
+\end{equation}
+To bound the sum with \(g(p)\) instead, add \(1/(\e^u-1)\) to
+the upper endpoint and use the same lower endpoint. This uses
+\(\sum_{n>\e^u}1/[n(n-1)]\le1/(\e^u-1)\).
+The same constant also bounds \(g_{\max}\) on this part.
+For the upper bound on the prime count we use
+\[
+ \pi(\e^v)-\pi(\e^u)\le
+ \frac{\e^v-\e^u+(v^2\e^{v/2}+u^2\e^{u/2})/25}{u}.
+\]
+This follows from
+\(|\vartheta(x)-x|\le\sqrt{x}(\log x)^2/25\) for \(x\ge2657\),
+where \(\vartheta(x)=\sum_{p\le x}\log p\). This bound is weaker
+than~\cite[Theorem~1.2(3), arXiv version~4]{ln}. A cost
+interval crossing \(18\) in logarithmic coordinates is split there.
+
+\subsection{Closed-interval certificates}\label{sec:cells}
+
+Write \(\overline T^\pm(k)\) for the computed upper bounds for
+\(T^\pm(k)/V\) at the complete small-prime set and \(V_{\rm lo}\)
+for the computed lower bound for \(V\). Let \(\overline G_j\)
+bound the sum of \(g(p)\) in interval \(j\) from above. Define
+\begin{equation}\label{eq:bracket}
+ B_{\rm cell}=1-\overline T^-(K)-
+ \frac1\lambda\sum_{j=Z+1}^{Y}
+      w_j\overline G_j\bigl(1+\overline T^+(K-j)\bigr).
+\end{equation}
+The certificate checks \(B_{\rm cell}>0\) before replacing the
+factor \(V\) by \(V_{\rm lo}\). Apply~\eqref{eq:completed} to
+\eqref{eq:pointwise} with the sieve levels above, and combine
+\eqref{eq:richert}, \eqref{eq:score}, and~\eqref{eq:cost}.
+With \(M_2\ge\sum_{q>z}1/[q(q-1)]\), this gives
+\begin{equation}\label{eq:finitecertificate}
+ \frac{L R_3(N)}{X}\ \ge\
+ V_{\rm lo}B_{\rm cell}-M_2-J(a)-0.54a\e^{-a/2}\mathcal C.
+\end{equation}
+Here \(J(a)\) and \(0.54a\e^{-a/2}\) bound the corresponding
+quantities throughout \([a,b]\) by monotonicity, and the sieve
+parameters are constant on the interval. When \(Zh<9\), calculate
+\(M_2\) by summing the primes up to \(10^4\) and adding
+\(10^{-4}\). Otherwise use \(1/(z-1)\). Both bounds follow by
+summing \(1/[n(n-1)]\) over the remaining integers.
+
+Table~\ref{tab:cells} specifies the certificate. In a row with
+right endpoint \(b_*\), start \(a\) at the row's left endpoint.
+At each step take
+\[
+ b=\min\!\left(b_*,\frac{\lfloor100ca\rfloor}{100}\right),\qquad
+ (Z,Y,K)=\left(\left\lfloor\frac{z_*a}{h}\right\rfloor,
+               \left\lfloor\frac{y_*a}{h}\right\rfloor,
+               \left\lfloor\frac{d_*a}{h}\right\rfloor\right),
+\]
+and use \(b\) for the next left endpoint if \(b<b_*\).
+The first three rows use both upper bounds in~\eqref{eq:cost}.
+The other rows use \(D\). The procedure checks all inequalities in
+\eqref{eq:cell} and the successive endpoints with rational
+arithmetic.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Range of \(L\)&Cells&\(c\)&\(h\)&\(z_*\)&\(y_*\)&\(d_*\)&Lower bound\\
+\midrule
+\([42.83,60]\)    &19&1.018&0.0625&0.089&0.412&0.486&0.058278598\\
+\([60,130]\)      &32&1.025&0.125 &0.092&0.408&0.477&0.027098546\\
+\([130,220]\)     &20&1.027&0.125 &0.096&0.402&0.461&0.014201086\\
+\([220,440]\)     &24&1.030&0.25  &0.105&0.388&0.440&0.005282095\\
+\([440,1000]\)    &19&1.045&0.5   &0.105&0.388&0.440&0.002173301\\
+\([1000,2500]\)   &19&1.050&1     &0.105&0.388&0.440&0.000846726\\
+\([2500,6000]\)   &18&1.050&2     &0.105&0.388&0.440&0.000343590\\
+\([6000,12000]\)  &15&1.050&4     &0.105&0.388&0.440&0.000155156\\
+\bottomrule
+\end{tabular}
+\caption{Parameters and certified lower bounds for the right side of
+\eqref{eq:finitecertificate}. In each row the bound applies to
+every cell in that row.}
+\label{tab:cells}
+\end{table}
+
+If \(a_*\) is the left endpoint of a row and \(\delta_*\)
+its displayed lower bound, then~\eqref{eq:finitecertificate}
+gives \(R_3(N)\ge(\delta_*a_*/2)N/L^2\) in that range.
+Every row has \(\delta_*a_*/2>0.42\).
+For example, the first cell \([42.83,43.60]\) uses
+\((Z,Y,K)=(60,282,333)\) and gives a lower bound of
+\(0.073098270\) in~\eqref{eq:finitecertificate}.
+
+\section{The unbounded range}\label{sec:tail}
+
+For \(L\ge L_0=12000\) take
+\begin{equation}\label{eq:tailparameters}
+ (\alpha,\beta,\theta)=(0.06,0.425,0.47),\qquad
+ z=N^\alpha,\quad y=N^\beta,\quad D=N^\theta,\quad
+ \lambda=4-\frac1\beta.
+\end{equation}
+Here \(P(v)\) denotes the product of odd primes less than \(v\) and
+\(V(v)=\prod_{3\le p<v}(1-g(p))\), with products over primes.
+We use the explicit linear sieve of Bordignon, Johnston and
+Starichkova~\cite[Theorem~6 and Table~1, arXiv version~6]{bjs}.
+Set \(\varepsilon=1/76\) and \(C_1=C_2=559\). We first verify
+its product premise uniformly in the cutoffs.
+
+\subsection{The product condition}\label{sec:product}
+
+Take \(T=320\), \(Q_0=\prod_{3\le p<T}p\). The needed inequality is
+\begin{equation}\label{eq:product}
+ \prod_{T\le p,\ u\le p<v}(1-g(p))^{-1}
+ < (1+\varepsilon)\frac{\log v}{\log u}
+ \qquad (1<u<v).
+\end{equation}
+For \(x\ge T\), define
+\[
+ H(x)=\sum_{T\le p\le x}\log\!\left(\frac{p-1}{p-2}\right)
+       -\log\log x.
+\]
+The program bounds the range of \(H\) up to \(B=10^6\) by listing
+the primes and checking both sides of their jumps as well as the
+endpoints \(T\) and \(B\). Between primes \(H\) is decreasing.
+
+For \(x\ge B\), the inverse Mertens product estimate
+\cite[Corollary~1.3, (7), arXiv version~4]{ln} gives
+\begin{equation}\label{eq:mtime}
+ H(x)=\gamma+\sum_{p<T}\log(1-1/p)
+   +\sum_{T\le p\le x}\log\!\left(1+\frac1{p(p-2)}\right)
+   +\log(1+\delta_x),\qquad |\delta_x|\le\rho(\log B).
+\end{equation}
+The conversion uses
+\((1-g(p))^{-1}=(1-1/p)^{-1}(1+1/[p(p-2)])\).
+The part of the third term beyond \(B\) is between \(0\) and
+\(1/(B-1)\), by \(\log(1+t)\le t\) and comparison with the
+telescoping sum of \(1/[(n-2)(n-1)]\) over \(n>B\).
+To enclose \(\gamma\) we use
+\[
+ H_n-\log n-\frac1n<\gamma<H_n-\log n,\qquad n=10^5,
+\]
+where \(H_n=\sum_{j=1}^n1/j\).
+The resulting enclosures give
+\[
+ \exp\bigl(\sup_{x\ge T}H(x)-\inf_{x\ge T}H(x)\bigr)-1
+ \le0.012869396<1/76,\qquad
+ \log Q_0\le299.303610519.
+\]
+For \(T\le u<v\), the logarithm of the quotient of the product
+in~\eqref{eq:product} by \(\log v/\log u\) is \(H(v^-)-H(u^-)\).
+For \(u<T<v\), replacing \(u\) with \(T\) keeps the product
+and decreases the right side. For \(v\le T\) the product is empty.
+These cases prove~\eqref{eq:product}.
+
+\subsection{The lower and upper sieve bounds}
+
+For a weighted sequence \(\mathcal B\) set
+\(\widehat r_d(\mathcal B)=|\mathcal B_d|-g(d)|\mathcal B|\).
+Under~\eqref{eq:product}, the explicit sieve applied at cutoff \(v\)
+and level \(D'\) has main term
+\[
+ \bigl(f(s)-\varepsilon C_2 \e^2 h_{\mathrm{lin}}(s)\bigr)
+ V(v)|\mathcal B|
+ \quad\text{or}\quad
+ \bigl(F(s)+\varepsilon C_1 \e^2 h_{\mathrm{lin}}(s)\bigr)
+ V(v)|\mathcal B|
+\]
+for the lower and upper bounds, respectively, with
+\(s=\log D'/\log v\). The remainder to subtract or add is
+\(\sum_{d\mid P(v),\,d<Q_0D'}|\widehat r_d(\mathcal B)|\).
+The level conditions are \(D'\ge v^2\) for the lower bound
+and \(D'\ge v\) for the upper bound.
+We use \(h_{\mathrm{lin}}(s)=3\e^{-s}/s\) for \(s\ge3\).
+The functions \(f\) and \(F\) are respectively nondecreasing and
+nonincreasing~\cite{iwaniec}.
+
+For \(\mathcal B=\A\) use \(v=z\) and \(D'=D\), so
+\(s=\theta/\alpha>4\). The lower main term is at least
+\(\ell V(z)|\A|\), where
+\[
+ \ell=f(4)-\varepsilon C_2 \e^2
+                  h_{\mathrm{lin}}(\theta/\alpha).
+\]
+For each \(q\in\W\), use \(D'=D/q\) and
+\[
+ z_q=\min\bigl(z,(D/q)^{1/r}\bigr),\qquad r=23/4.
+\]
+Since \(z_q\le z\), \(S(\A_q,P(z_q))\) is an upper bound for
+\(S(\A_q,P(z))\). We have \(\log(D/q)/\log z_q\ge r\), so the
+upper sieve gives a main term at most \(u_* V(z_q)|\A_q|\), with
+\[
+ u_*=F(4)+\varepsilon C_1\e^2 h_{\mathrm{lin}}(r).
+\]
+The delay equations for \(f,F\) give
+\[
+ f(4)=\frac{\e^\gamma}{2}\log 3,\qquad
+ F(4)=\frac{\e^\gamma}{2}
+       \left(1+\int_2^3\frac{\log(t-1)}t\,\dd t\right).
+\]
+For the integral in \(F(4)\), an upper rectangle on each of 512
+equal subintervals uses the logarithm at the right endpoint
+and the denominator at the left endpoint. The certificate gives
+\(\ell>0\) and \(u_*<2\), and \(f(4)<1\) gives \(\ell<1\).
+
+Both sieve levels satisfy the required level conditions.
+Moreover \(Q_0D\le\sqrt N\), since
+\((1/2-\theta)L_0>\log Q_0\) and \(L\ge L_0\).
+All moduli in the error sums thus satisfy~\eqref{eq:completed}.
+For \(\mathcal B=\A\), use
+\(\widehat r_d(\A)=r_d-g(d)r_1\). For \(\mathcal B=\A_q\) use
+\(\widehat r_d(\A_q)=r_{qd}-g(d)r_q\), since \(q\ge z\) and
+the prime factors of \(d\) are below \(z_q\). These cost at
+most \(2E\) per modulus. Replacing \(|\A|\) by \(X\) or
+\(|\A_q|\) by \(Xg(q)\) in the main terms costs at most another
+\(2E\) in each application, by \(0<\ell<1\), \(u_*<2\), and
+\(V(v)\le1\). Since \(d=1\) is present in every remainder sum,
+\(4E\) times its number of moduli covers both costs.
+The moduli \(d\mid P(z)\) for the lower sieve and the moduli
+\(qd\) for the various upper sieves are disjoint, grouped by
+their largest prime factors. The total error in \(\mathscr W\)
+is therefore at most \(4E Q_0D\).
+
+\subsection{The positive margin}
+
+Put \(x=\log q/L\). For every \(q\in\W\) we have \(z_q>T\),
+as \(\min(\alpha,(\theta-\beta)/r)L_0>\log T\).
+Equation~\eqref{eq:product} gives
+\begin{equation}\label{eq:ratios}
+ \frac{V(z_q)}{V(z)}
+ \le(1+\varepsilon)\max\!\left(1,\frac{r\alpha}{\theta-x}\right).
+\end{equation}
+This bound also holds when \(z_q=z\).
+Divide \([\alpha,\beta]\) into 1024 intervals \([a,b)\) of equal
+length. On each, bound \(w(q)\) by \(1-a/\beta\), and use the
+right endpoint \(x=b\) in~\eqref{eq:ratios}. The sum of \(g(q)\)
+over the interval is at most
+\begin{equation}\label{eq:tailmass}
+ \log(b/a)+\rho(aL_0)+\rho(bL_0)+\frac1{\e^{aL_0}-1}.
+\end{equation}
+Here~\eqref{eq:primebins} is used at left limits to cover the
+half-open interval, and the error terms at \(aL_0,bL_0\) bound
+the errors for \(L\ge L_0\) by monotonicity. Combining
+\eqref{eq:ratios} and~\eqref{eq:tailmass}, the certificate gives
+\[
+ \frac{u_*}{\lambda}\sum_{q\in\W}
+ w(q)g(q)\frac{V(z_q)}{V(z)}
+ \le0.905108811,\qquad \ell\ge0.970100376.
+\]
+
+For the remaining costs we use \(V(z)\ge c_V/(\alpha L)\), where
+\(c_V=0.74\). For each odd prime \(p\),
+\[
+ 1-g(p)=\left(1-\frac1p\right)\left(1-\frac1{(p-1)^2}\right).
+\]
+Removing the factor at \(2\) contributes a factor of \(2\) in
+the Mertens product. The other product satisfies
+\[
+ \prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+ \ge \left(1-\frac1{999}\right)
+       \prod_{3\le p\le1000}\left(1-\frac1{(p-1)^2}\right).
+\]
+Indeed, the sum of \((p-1)^{-2}\) over \(p>1000\) is at most
+\(\int_{999}^{\infty}t^{-2}\,\dd t=1/999\).
+Apply~\cite[Corollary~1.3, (6), arXiv version~4]{ln} at the left
+limit at \(z\). Multiplying this product bound by
+\(2\e^{-\gamma}(1-\rho(\alpha L_0))\) gives a lower bound for
+\(\alpha L V(z)\). The certificate verifies that this lower bound is
+at least \(0.74065662097448>c_V\).
+The progression error divided by \(XV(z)\) is therefore at most
+\[
+ \frac{2.16\alpha Q_0}{c_V} L^2\e^{-(1/2-\theta)L}.
+\]
+The square and endpoint costs in~\eqref{eq:score}, divided by
+the same quantity, are at most
+\[
+ \frac{\alpha L}{c_V}\left(J(L)+\frac1{\e^{\alpha L}-1}\right).
+\]
+All terms here are positive multiples of \(L^j\e^{-cL}\)
+or \(L^j\e^{-cL}/(1-\e^{-cL})\) with \(j\in\{1,2\}\) and \(cL_0>2\).
+Each is decreasing on \(L\ge L_0\). Evaluating them at \(L_0\)
+and combining all the bounds with their directed interval endpoints
+gives
+\[
+ \frac{L R_3(N)}{XV(z)}\ge0.064991566\qquad (L\ge12000).
+\]
+In particular \(R_3(N)\ge(0.064991566\,c_V/(2\alpha))N/L^2\),
+and \(0.064991566\,c_V/(2\alpha)>0.40\).
+
+\section{Completion of the proof and reproducibility}
+
+The finite and unbounded ranges meet at \(L=12000\), and both
+give the quantitative assertion of Theorem~\ref{thm:main}.
+For \(N\le4\cdot10^{18}\), the published Goldbach verification
+\cite{oes} gives a representation with prime complement.
+The inequality \(\e^{42.83}<4\cdot10^{18}\) is part of the
+finite certificate, so these ranges cover every even \(N\ge4\).
+
+The supplementary directory \texttt{certificate} accompanies
+this article. From that directory run
+\begin{verbatim}
+python -B finite.py
+python -B tail.py
+python -B crosscheck.py
+\end{verbatim}
+The first two programs reproduce the finite and unbounded
+certificates, including the comparisons of the computed margins
+with the quantitative lower bound in Theorem~\ref{thm:main}.
+The \texttt{--detail} option of
+\texttt{finite.py} prints the bound for every cell. In
+\texttt{crosscheck.py} the first cell is tested by direct
+enumeration of subsets of its 12 sifting primes. It checks
+the support sizes, normalized main-term gaps, and pointwise
+sieve inequalities for both signs. The same program computes
+the all-cutoff product bound using directed products instead of
+the logarithmic sums in Section~\ref{sec:product}.
+
+The programs use only the Python standard library. Sieve capacities,
+cell endpoints, and support counts use integer or rational arithmetic.
+For numerical enclosures, interval endpoints are scaled integers
+in units of \(10^{-28}\), and arithmetic rounds outward.
+Rational arguments to \(\exp\) and \(\log\) are first enclosed
+with 60-digit directed decimal division. Python's \texttt{decimal}
+implementation provides correctly rounded values of these functions.
+Taking the adjacent representable value on the outside of each
+endpoint gives an enclosure before conversion to scaled integers.
+Products of large support counts with exponentials are enclosed in
+decimal arithmetic before conversion, retaining relative precision
+when the exponential is small. Prime enumeration uses an integer
+Eratosthenes sieve. The sample output records the bounds and the
+Python version used.
+
+\section*{Use of generative AI}
+Anthropic Claude Code assisted with exploratory sieve work.
+OpenAI Codex assisted with deriving and checking the proof,
+implementing and testing the numerical certificates, and
+preparing the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{aquila}
+W. Aquila,
+\emph{Every even integer greater than \(2\) is a prime plus a product
+of at most \(18\) primes},
+Hexagon preprint 2611.00415v1 (2026).
+\url{https://hexagonmath.org/2611.00415v1}.
+
+\bibitem{bjs}
+M. Bordignon, D. R. Johnston and V. Starichkova,
+\emph{An explicit version of Chen's theorem and the linear sieve},
+Int. J. Number Theory \textbf{21} (2025), 2497--2572.
+\href{https://doi.org/10.1142/S1793042125501192}{doi:10.1142/S1793042125501192}.
+\href{https://arxiv.org/abs/2207.09452v6}{arXiv:2207.09452v6}.
+
+\bibitem{bs}
+M. Bordignon and V. Starichkova,
+\emph{An explicit version of Chen's theorem assuming the Generalized
+Riemann Hypothesis},
+Ramanujan J. \textbf{64} (2024), 1213--1242.
+\href{https://doi.org/10.1007/s11139-024-00866-x}{doi:10.1007/s11139-024-00866-x}.
+
+\bibitem{chen}
+J. R. Chen,
+\emph{On the representation of a larger even integer as the sum of a
+prime and the product of at most two primes},
+Sci. Sinica \textbf{16} (1973), 157--176.
+\href{https://doi.org/10.1360/YA1973-16-2-157}{doi:10.1360/YA1973-16-2-157}.
+
+\bibitem{gm}
+L. Greni\'e and G. Molteni,
+\emph{An explicit Chebotarev density theorem under GRH},
+J. Number Theory \textbf{200} (2019), 441--485.
+\href{https://doi.org/10.1016/j.jnt.2018.12.005}{doi:10.1016/j.jnt.2018.12.005}.
+\href{https://arxiv.org/abs/1709.07609v3}{arXiv:1709.07609v3}.
+
+\bibitem{hubbard}
+S. Hubbard, \emph{A lower explicit threshold for Chen's theorem under
+GRH}, Hexagon preprint 2610.00560v4 (2026).
+\url{https://hexagonmath.org/2610.00560v4}.
+
+\bibitem{iwaniec}
+H. Iwaniec, \emph{Rosser's sieve},
+Acta Arith. \textbf{36} (1980), 171--202.
+\href{https://doi.org/10.4064/aa-36-2-171-202}{doi:10.4064/aa-36-2-171-202}.
+
+\bibitem{johnston}
+D. R. Johnston, \emph{New explicit and asymptotic results in sieve theory},
+Bull. Aust. Math. Soc. \textbf{113} (2026), 372--374.
+\href{https://doi.org/10.1017/S0004972725100828}{doi:10.1017/S0004972725100828}.
+
+\bibitem{js}
+D. R. Johnston and V. Starichkova,
+\emph{Some explicit results on the sum of a prime and an almost prime},
+Acta Math. Hungar. \textbf{177} (2025), 163--192.
+\href{https://arxiv.org/abs/2208.01229v3}{arXiv:2208.01229v3}.
+
+\bibitem{ln}
+E. S. Lee and P. Nosal,
+\emph{Sharper bounds for the error in the prime number theorem
+assuming the Riemann hypothesis},
+J. Number Theory \textbf{283} (2026), 241--258.
+\href{https://doi.org/10.1016/j.jnt.2025.12.003}{doi:10.1016/j.jnt.2025.12.003}.
+\href{https://arxiv.org/abs/2312.05628v4}{arXiv:2312.05628v4}.
+
+\bibitem{oes}
+T. Oliveira e Silva, S. Herzog and S. Pardi,
+\emph{Empirical verification of the even Goldbach conjecture and
+computation of prime gaps up to \(4\cdot10^{18}\)},
+Math. Comp. \textbf{83} (2014), 2033--2060.
+\href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{doi:10.1090/S0025-5718-2013-02787-1}.
+
+\bibitem{renyi}
+A. A. R\'enyi,
+\emph{On the representation of an even number as the sum of a single
+prime and single almost-prime number},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{12} (1948), 57--78.
+\url{https://www.mathnet.ru/eng/im3018}.
+
+\bibitem{richert}
+H.-E. Richert, \emph{Selberg's sieve with weights},
+Mathematika \textbf{16} (1969), 1--22.
+\href{https://doi.org/10.1112/S0025579300004563}{doi:10.1112/S0025579300004563}.
+
+\end{thebibliography}
+\end{document}

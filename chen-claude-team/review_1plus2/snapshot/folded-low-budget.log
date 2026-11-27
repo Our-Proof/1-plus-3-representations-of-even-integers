@@ -1,0 +1,19 @@
+[42.830,43.000] logz=4.0625 logy=14.1250 K_-= 329 Vlo=0.180325436 lower=0.999448858 half-upper=0.780209104 squares=0.005526082 end=0.000202555 switch budget=0.213511118
+  theta=0.4200 cutoff=5.9375 main<=0.230463767 remainder<=23.711538048 endpoint<=0.000000001 net>=-23.728490696 double=0
+  theta=0.4400 cutoff=6.2500 main<=0.220105087 remainder<=29.599731971 endpoint<=0.000000001 net>=-29.606325939 double=0
+  theta=0.4600 cutoff=6.5000 main<=0.211352200 remainder<=37.338820249 endpoint<=0.000000001 net>=-37.336661330 double=0
+  theta=0.4800 cutoff=6.8125 main<=0.203357818 remainder<=49.445802318 endpoint<=0.000000001 net>=-49.435649017 double=0
+  theta=0.5000 cutoff=7.0625 main<=0.195997314 remainder<=68.337180422 endpoint<=0.000000001 net>=-68.319666617 double=0
+[100.000,100.170] logz=9.5000 logy=33.0000 K_-= 389 Vlo=0.077959603 lower=0.998871993 half-upper=0.777454648 squares=0.000008709 end=0.000000002 switch budget=0.221408636
+  theta=0.4200 cutoff=13.8750 main<=0.216160310 remainder<=0.160049559 endpoint<=0.000000001 net>=-0.154801232 double=2
+  theta=0.4400 cutoff=14.6250 main<=0.205825875 remainder<=0.475697041 endpoint<=0.000000001 net>=-0.460114279 double=0
+  theta=0.4600 cutoff=15.2500 main<=0.197234374 remainder<=1.294453221 endpoint<=0.000000001 net>=-1.270278958 double=0
+  theta=0.4800 cutoff=15.8750 main<=0.189333060 remainder<=3.982466876 endpoint<=0.000000001 net>=-3.950391299 double=0
+  theta=0.5000 cutoff=16.6250 main<=0.181853854 remainder<=15.491511205 endpoint<=0.000000001 net>=-15.451956423 double=0
+[120.000,120.170] logz=11.5000 logy=39.5000 K_-= 468 Vlo=0.064444475 lower=0.998706394 half-upper=0.773772402 squares=0.000000991 end=0.000000001 switch budget=0.224933002
+  theta=0.4200 cutoff=16.7500 main<=0.219691763 remainder<=0.030749814 endpoint<=0.000000001 net>=-0.025508575 double=2
+  theta=0.4400 cutoff=17.5000 main<=0.209605672 remainder<=0.150230158 endpoint<=0.000000001 net>=-0.134902827 double=0
+  theta=0.4600 cutoff=18.2500 main<=0.201000715 remainder<=0.507411166 endpoint<=0.000000001 net>=-0.483478879 double=0
+  theta=0.4800 cutoff=19.1250 main<=0.193157100 remainder<=2.088282562 endpoint<=0.000000001 net>=-2.056506660 double=0
+  theta=0.5000 cutoff=19.8750 main<=0.185570667 remainder<=12.224494750 endpoint<=0.000000001 net>=-12.185132415 double=0
+elapsed 14.62s
